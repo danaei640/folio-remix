@@ -1,0 +1,252 @@
+// Prisma Schema for Folio — Self-Hosted Editorial & Obsidian Studio
+// Supports both SQLite (instant local/preview) and PostgreSQL (Docker Compose production)
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  EDITOR
+  READER
+}
+
+enum PostStatus {
+  DRAFT
+  PENDING_REVIEW
+  REJECTED
+  RELEASED
+}
+
+enum TextDirection {
+  LTR
+  RTL
+  AUTO
+}
+
+enum FieldType {
+  STRING
+  NUMBER
+  DATE
+  KEYWORD
+}
+
+model User {
+  id               String           @id @default(cuid())
+  username         String           @unique
+  displayName      String
+  passwordHash     String
+  role             Role             @default(EDITOR)
+  isActive         Boolean          @default(true)
+  linkedCookieHash String?
+  createdAt        DateTime         @default(now())
+  updatedAt        DateTime         @updatedAt
+  posts            Post[]
+  locks            DocumentLock[]
+  auditLogs        AuditLog[]
+  visitorProfiles  VisitorProfile[]
+  readerNotes      ReaderNote[]
+}
+
+model FieldDefinition {
+  id          String           @id @default(cuid())
+  name        String           @unique
+  label       String
+  type        FieldType
+  isDefault   Boolean          @default(false)
+  isRequired  Boolean          @default(false)
+  options     String?          // JSON array for suggested keyword values
+  createdAt   DateTime         @default(now())
+  fieldValues PostFieldValue[]
+}
+
+model Tag {
+  id          String    @id @default(cuid())
+  name        String    @unique
+  slug        String    @unique
+  color       String    @default("#9A3412")
+  description String    @default("")
+  createdAt   DateTime  @default(now())
+  posts       PostTag[]
+}
+
+model Post {
+  id                String                  @id @default(cuid())
+  slug              String                  @unique
+  title             String
+  coverImage        String?
+  status            PostStatus              @default(DRAFT)
+  direction         TextDirection           @default(LTR)
+  justifyParagraphs Boolean                 @default(false)
+  contentBlocks     String                  // JSON serialized Plate.js / Obsidian AST blocks
+  rawMarkdown       String                  // Synchronized Obsidian Markdown source
+  obsidianFolder    String?                 // Source vault folder name if imported
+  authorId          String
+  author            User                    @relation(fields: [authorId], references: [id])
+  reviewNote        String?
+  reviewedBy        String?
+  reviewedAt        DateTime?
+  submittedAt       DateTime?
+  fieldValues       PostFieldValue[]
+  mediaLinks        PostMediaLink[]
+  tags              PostTag[]
+  lock              DocumentLock?
+  readingHistory    VisitorReadingHistory[]
+  readerNotes       ReaderNote[]
+  createdAt         DateTime                @default(now())
+  updatedAt         DateTime                @updatedAt
+  publishedAt       DateTime?
+
+  @@index([status, publishedAt])
+  @@index([status, updatedAt])
+  @@index([authorId])
+}
+
+model PostFieldValue {
+  id                String          @id @default(cuid())
+  postId            String
+  fieldDefinitionId String
+  stringValue       String?
+  numberValue       Float?
+  dateValue         String?
+  keywordValue      String?
+  post              Post            @relation(fields: [postId], references: [id], onDelete: Cascade)
+  fieldDefinition   FieldDefinition @relation(fields: [fieldDefinitionId], references: [id], onDelete: Cascade)
+
+  @@unique([postId, fieldDefinitionId])
+  @@index([postId])
+  @@index([fieldDefinitionId, keywordValue])
+  @@index([fieldDefinitionId, dateValue])
+  @@index([fieldDefinitionId, numberValue])
+}
+
+model MediaAsset {
+  id           String          @id @default(cuid())
+  sha256Hash   String          @unique // Smart deduplication key in MinIO
+  originalName String
+  mimeType     String
+  sizeBytes    Int
+  storageKey   String          // MinIO object key (e.g., vault/sha256-ext)
+  publicUrl    String
+  width        Int?
+  height       Int?
+  uploadedBy   String
+  createdAt    DateTime        @default(now())
+  postLinks    PostMediaLink[]
+}
+
+model PostMediaLink {
+  id           String     @id @default(cuid())
+  postId       String
+  mediaAssetId String
+  usageContext String     @default("attachment") // cover | attachment | media-group
+  caption      String?
+  post         Post       @relation(fields: [postId], references: [id], onDelete: Cascade)
+  mediaAsset   MediaAsset @relation(fields: [mediaAssetId], references: [id], onDelete: Cascade)
+
+  @@unique([postId, mediaAssetId, usageContext])
+}
+
+model PostTag {
+  postId String
+  tagId  String
+  post   Post   @relation(fields: [postId], references: [id], onDelete: Cascade)
+  tag    Tag    @relation(fields: [tagId], references: [id], onDelete: Cascade)
+
+  @@id([postId, tagId])
+  @@index([tagId])
+  @@index([postId])
+}
+
+model DocumentLock {
+  id          String   @id @default(cuid())
+  postId      String   @unique
+  userId      String
+  username    String
+  displayName String
+  acquiredAt  DateTime @default(now())
+  expiresAt   DateTime
+  post        Post     @relation(fields: [postId], references: [id], onDelete: Cascade)
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  userId    String?
+  username  String
+  action    String
+  details   String
+  ipAddress String?
+  createdAt DateTime @default(now())
+  user      User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+}
+
+model VisitorProfile {
+  cookieHash        String                  @id
+  consentAccepted   Boolean                 @default(false)
+  consentAcceptedAt DateTime?
+  preferencesJson   String                  @default("{}")
+  tagAffinityJson   String                  @default("{}")
+  firstSeenAt       DateTime                @default(now())
+  lastSeenAt        DateTime                @default(now())
+  userId            String?
+  user              User?                   @relation(fields: [userId], references: [id], onDelete: SetNull)
+  readingHistory    VisitorReadingHistory[]
+  events            VisitorEvent[]
+  readerNotes       ReaderNote[]
+}
+
+model VisitorReadingHistory {
+  cookieHash        String
+  postId            String
+  viewCount         Int            @default(1)
+  totalDwellSeconds Int            @default(0)
+  maxScrollPct      Int            @default(0)
+  lastScrollPct     Int            @default(0)
+  isLiked           Boolean        @default(false)
+  isReadLater       Boolean        @default(false)
+  readLaterAddedAt  DateTime?
+  firstReadAt       DateTime       @default(now())
+  lastReadAt        DateTime       @default(now())
+  visitor           VisitorProfile @relation(fields: [cookieHash], references: [cookieHash], onDelete: Cascade)
+  post              Post           @relation(fields: [postId], references: [id], onDelete: Cascade)
+
+  @@id([cookieHash, postId])
+}
+
+model VisitorEvent {
+  id           String         @id @default(cuid())
+  cookieHash   String
+  category     String
+  action       String
+  targetId     String?
+  metadataJson String         @default("{}")
+  createdAt    DateTime       @default(now())
+  visitor      VisitorProfile @relation(fields: [cookieHash], references: [cookieHash], onDelete: Cascade)
+}
+
+model ReaderNote {
+  id           String         @id @default(cuid())
+  cookieHash   String
+  userId       String?
+  postId       String
+  selectedText String
+  noteText     String         @default("")
+  color        String         @default("amber")
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+  visitor      VisitorProfile @relation(fields: [cookieHash], references: [cookieHash], onDelete: Cascade)
+  user         User?          @relation(fields: [userId], references: [id], onDelete: SetNull)
+  post         Post           @relation(fields: [postId], references: [id], onDelete: Cascade)
+}
+
+model TeamSetting {
+  key       String   @id
+  value     String
+  updatedAt DateTime @updatedAt
+}

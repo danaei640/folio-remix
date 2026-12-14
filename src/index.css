@@ -1,0 +1,394 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ============================================================================
+   FARHANG DISPLAY FONT (Headings & Titles: 500, 600, 700, 800, 900)
+   ============================================================================ */
+@font-face {
+  font-family: 'Farhang';
+  src: url('/Farhang2-Medium.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Farhang';
+  src: url('/Farhang2-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Farhang';
+  src: url('/Farhang2-DemiBold.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Farhang';
+  src: url('/Farhang2-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Farhang';
+  src: url('/Farhang2-ExtraBold.woff2') format('woff2');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Farhang';
+  src: url('/Farhang2-Black.woff2') format('woff2');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme inline {
+  --font-sans: "Vazirmatn", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-serif: "Farhang", "Vazirmatn", Georgia, serif;
+  --font-display: "Farhang", "Vazirmatn", Georgia, serif;
+  --font-farhang: "Farhang", "Vazirmatn", sans-serif;
+  --font-mono: "JetBrains Mono", "Vazirmatn", monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-surface: var(--surface);
+  --color-surface-alt: var(--surface-alt);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-danger: var(--danger);
+  --color-danger-foreground: var(--danger-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+}
+
+:root {
+  /* Cool Persian Blue & Slate-Tinted Alabaster — shadcn + editorial tokens */
+  --background: #F8FAFC;
+  --foreground: #0F172A;
+  --card: #FFFFFF;
+  --card-foreground: #0F172A;
+  --popover: #FFFFFF;
+  --popover-foreground: #0F172A;
+  --surface: #F1F5F9;
+  --surface-alt: #E2E8F0;
+  --secondary: #F1F5F9;
+  --secondary-foreground: #0F172A;
+  --muted: #F1F5F9;
+  --muted-foreground: #64748B;
+  --border: #E2E8F0;
+  --input: #CBD5E1;
+  --border-subtle: #CBD5E1;
+  --text-secondary: #475569;
+  --text-muted: #64748B;
+  --primary: #1E40AF;
+  --primary-hover: #1E3A8A;
+  --primary-foreground: #F8FAFC;
+  --accent: #E0F2FE;
+  --accent-foreground: #1E3A8A;
+  --destructive: #DC2626;
+  --destructive-foreground: #FFFFFF;
+  --warning: #CA8A04;
+  --warning-foreground: #A16207;
+  --danger: #DC2626;
+  --danger-foreground: #B91C1C;
+  --success: #059669;
+  --success-foreground: #047857;
+  --ring: #1E40AF;
+  --radius: 0.5rem;
+}
+
+.dark {
+  /* Deep Midnight Cobalt & Sky Blue — shadcn + editorial tokens */
+  --background: #0B111E;
+  --foreground: #F1F5F9;
+  --card: #111A2E;
+  --card-foreground: #F1F5F9;
+  --popover: #111A2E;
+  --popover-foreground: #F1F5F9;
+  --surface: #111A2E;
+  --surface-alt: #1E293B;
+  --secondary: #1E293B;
+  --secondary-foreground: #F1F5F9;
+  --muted: #111A2E;
+  --muted-foreground: #94A3B8;
+  --border: #1E293B;
+  --input: #334155;
+  --border-subtle: #334155;
+  --text-secondary: #94A3B8;
+  --text-muted: #64748B;
+  --primary: #38BDF8;
+  --primary-hover: #0284C7;
+  --primary-foreground: #0B111E;
+  --accent: #1E293B;
+  --accent-foreground: #E0F2FE;
+  --destructive: #EF4444;
+  --destructive-foreground: #FFFFFF;
+  --warning: #EAB308;
+  --warning-foreground: #FACC15;
+  --danger: #EF4444;
+  --danger-foreground: #F87171;
+  --success: #10B981;
+  --success-foreground: #34D399;
+  --ring: #38BDF8;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    box-sizing: border-box;
+  }
+  html {
+    font-family: "Vazirmatn", -apple-system, BlinkMacSystemFont, sans-serif;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground antialiased selection:bg-[#1E40AF]/15 selection:text-[#1E40AF] dark:selection:bg-[#38BDF8]/25 dark:selection:text-[#38BDF8];
+    font-family: 'Vazirmatn', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size-adjust: from-font;
+    font-feature-settings: "kern" 1, "liga" 1, "cv02", "cv03", "cv04", "cv11";
+    line-height: 1.7;
+    direction: rtl;
+    text-align: right;
+  }
+
+  /* Headings & Article Titles use Farhang with Step-by-Step Bold Weights and High Contrast */
+  h1, h2, h3, h4, h5, h6 {
+    text-align: start;
+    text-justify: none;
+    letter-spacing: normal;
+  }
+
+  h1 {
+    font-family: 'Farhang', 'Vazirmatn', sans-serif;
+    font-weight: 900;
+    font-size-adjust: from-font;
+    line-height: 1.25;
+  }
+
+  h2 {
+    font-family: 'Farhang', 'Vazirmatn', sans-serif;
+    font-weight: 800;
+    font-size-adjust: from-font;
+    line-height: 1.3;
+  }
+
+  h3 {
+    font-family: 'Farhang', 'Vazirmatn', sans-serif;
+    font-weight: 700;
+    font-size-adjust: from-font;
+    line-height: 1.35;
+  }
+
+  h4 {
+    font-family: 'Farhang', 'Vazirmatn', sans-serif;
+    font-weight: 700;
+    font-size-adjust: from-font;
+    line-height: 1.4;
+  }
+
+  h5, h6 {
+    font-family: 'Farhang', 'Vazirmatn', sans-serif;
+    font-weight: 600;
+    font-size-adjust: from-font;
+    line-height: 1.45;
+  }
+
+  .font-serif-display,
+  .font-title,
+  .font-farhang {
+    font-family: 'Farhang', 'Vazirmatn', sans-serif;
+    font-size-adjust: from-font;
+  }
+
+  /* Subtitles and Sub-subtitles using Farhang for distinct editorial hierarchy */
+  .font-subtitle {
+    font-family: 'Farhang', 'Vazirmatn', sans-serif;
+    font-weight: 700;
+  }
+
+  .font-sub-subtitle {
+    font-family: 'Farhang', 'Vazirmatn', sans-serif;
+    font-weight: 600;
+  }
+
+  /* Body & Long-form Content use Vazirmatn */
+  .font-serif-prose,
+  .font-content,
+  .font-vazirmatn {
+    font-family: 'Vazirmatn', 'Plus Jakarta Sans', -apple-system, sans-serif;
+    font-size-adjust: from-font;
+    line-height: 1.85;
+    text-wrap: pretty;
+  }
+
+  .font-sans-ui {
+    font-family: 'Vazirmatn', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size-adjust: from-font;
+  }
+}
+
+/* Custom Editorial Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.25);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(30, 64, 175, 0.45);
+}
+
+/* Editorial Prose Typography */
+.editorial-prose {
+  font-size: 1.125rem;
+  line-height: 2;
+  letter-spacing: 0;
+}
+
+.editorial-prose h1,
+.editorial-prose h2,
+.editorial-prose h3,
+.editorial-prose h4,
+.editorial-prose h5,
+.editorial-prose h6 {
+  text-align: start;
+  text-justify: none;
+  letter-spacing: normal;
+}
+
+.editorial-prose h1 {
+  font-family: 'Farhang', 'Vazirmatn', sans-serif;
+  font-weight: 900;
+  font-size: clamp(1.85rem, 3vw, 2.5rem);
+  line-height: 1.35;
+  margin-top: 2.5rem;
+  margin-bottom: 1rem;
+  color: #0F172A;
+}
+
+.dark .editorial-prose h1 {
+  color: #F8FAFC;
+}
+
+.editorial-prose h2 {
+  font-family: 'Farhang', 'Vazirmatn', sans-serif;
+  font-weight: 800;
+  font-size: clamp(1.45rem, 2.2vw, 1.85rem);
+  line-height: 1.4;
+  margin-top: 2.25rem;
+  margin-bottom: 0.85rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.editorial-prose h3 {
+  font-family: 'Farhang', 'Vazirmatn', sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.2rem, 1.8vw, 1.4rem);
+  line-height: 1.5;
+  margin-top: 1.75rem;
+  margin-bottom: 0.65rem;
+}
+
+.editorial-prose h4,
+.editorial-prose h5,
+.editorial-prose h6 {
+  font-family: 'Farhang', 'Vazirmatn', sans-serif;
+}
+
+.editorial-prose p {
+  margin-bottom: 1.4rem;
+}
+
+/* Editorial Dropcap with Farhang */
+.editorial-dropcap::first-letter {
+  float: right;
+  font-family: 'Farhang', 'Vazirmatn', sans-serif;
+  font-size: 3.75rem;
+  line-height: 0.85;
+  padding-top: 4px;
+  padding-left: 14px;
+  padding-right: 2px;
+  padding-bottom: 2px;
+  font-weight: 800;
+  color: inherit;
+}
+
+.mira-compact-input {
+  height: 2rem;
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+}
+
+/* KaTeX RTL Protection */
+.katex,
+.katex-display {
+  direction: ltr !important;
+  unicode-bidi: isolate !important;
+  text-align: center;
+}
+
+/* Code Block LTR Isolation */
+.ltr-code {
+  direction: ltr !important;
+  text-align: left !important;
+  unicode-bidi: embed;
+  font-family: "JetBrains Mono", monospace;
+}
+
+/* Highlight flash animation for outline/continue-reading jump */
+@keyframes folioHighlightPulse {
+  0% {
+    background-color: rgba(202, 138, 4, 0.28);
+    box-shadow: 0 0 0 6px rgba(202, 138, 4, 0.16);
+  }
+  70% {
+    background-color: rgba(30, 64, 175, 0.14);
+    box-shadow: 0 0 0 4px rgba(30, 64, 175, 0.08);
+  }
+  100% {
+    background-color: transparent;
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+.folio-jump-highlight {
+  border-radius: 0.375rem;
+  animation: folioHighlightPulse 2.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}

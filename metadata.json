@@ -1,0 +1,8 @@
+{
+  "name": "Remix Folio — Editorial Publishing \u0026 Obsidian Studio",
+  "description": "Self-hosted, air-gapped editorial blog platform, Obsidian folder importer, and Plate.js collaborative knowledge studio with MinIO content-addressed deduplication and dynamic schema fields.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

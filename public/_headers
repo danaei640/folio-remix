@@ -1,0 +1,16 @@
+# Cloudflare Pages Custom HTTP Headers
+# See: https://developers.cloudflare.com/pages/configuration/headers/
+
+# Cache static assets with content hashes indefinitely
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Cache custom woff2 fonts
+/*.woff2
+  Cache-Control: public, max-age=31536000, immutable
+
+# Global security & MIME headers
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin

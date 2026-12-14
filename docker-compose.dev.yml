@@ -1,0 +1,28 @@
+services:
+  folio-dev:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    container_name: folio-development
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    dns:
+      - 212.115.104.0
+      - 1.1.1.1
+      - 8.8.8.8
+    environment:
+      - NODE_ENV=development
+      - PORT=3000
+      - AUTH_SECRET=folio_dev_secret_key_2026
+    volumes:
+      # Mount current project directory for live code changes and Vite HMR
+      - .:/app
+      # Anonymous volume so container's Linux-native node_modules are preserved
+      - /app/node_modules
+      # Persistent development data directory
+      - folio_dev_data:/app/data
+
+volumes:
+  folio_dev_data:
+    name: folio_development_data

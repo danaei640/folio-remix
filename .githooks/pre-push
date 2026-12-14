@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+echo "[folio pre-push] Running TypeScript typecheck (lint)..."
+npm run lint
+
+echo "[folio pre-push] Running automated test suite..."
+npm run test
+
+echo "[folio pre-push] Running production Vite build..."
+npm run build
+
+echo "[folio pre-push] All checks passed. Proceeding with push."

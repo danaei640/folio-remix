@@ -1,0 +1,9 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Default capability for Folio Desktop (Windows, Linux, macOS) and Android offline application",
+  "windows": ["main"],
+  "permissions": [
+    "core:default"
+  ]
+}

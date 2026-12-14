@@ -1,0 +1,23 @@
+services:
+  folio:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: folio-production
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    dns:
+      - 212.115.104.0
+      - 1.1.1.1
+      - 8.8.8.8
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - AUTH_SECRET=folio_airgapped_hmac_secret_key_2026
+    volumes:
+      - folio_data:/app/data
+
+volumes:
+  folio_data:
+    name: folio_production_data
