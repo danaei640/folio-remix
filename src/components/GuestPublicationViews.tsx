@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo, useRef, useCallback } from 'react';
+import React, { useState, useEffect, useMemo, useRef, useCallback, Suspense, lazy } from 'react';
 import {
   Search,
   SlidersHorizontal,
@@ -46,10 +46,17 @@ import {
   stripOutlineMarkdown,
 } from './BlockRenderer';
 import { ImageWithFallback } from './MediaGroupAndLightbox';
-import { KnowledgeGraphView } from './KnowledgeGraphView';
+import { BacklinksPanel } from './BacklinksPanel';
 import { LoadMoreButton, useLoadMore } from './Pagination';
+import { AnimatedPresence, usePrefersReducedMotion } from './MotionPrimitives';
+import { computeListItemMotionProps } from '../lib/motion';
+
+const LazyKnowledgeGraphView = lazy(() =>
+  import('./KnowledgeGraphView').then((m) => ({ default: m.KnowledgeGraphView }))
+);
 import { Button } from './ui/button';
 import { Input } from './ui/input';
+import { Textarea } from './ui/textarea';
 import {
   Dialog,
   DialogContent,
@@ -165,6 +172,7 @@ export const GuestPostsIndexView: React.FC<GuestPostsIndexProps> = ({
   onOpenTag,
   onOpenTagsDirectory,
 }) => {
+  const reducedMotion = usePrefersReducedMotion();
   const [heroSearchQuery, setHeroSearchQuery] = useState<string>('');
   const [isSearchHelpDialogOpen, setIsSearchHelpDialogOpen] = useState<boolean>(false);
   const heroSearchInputRef = useRef<HTMLInputElement | null>(null);
@@ -210,7 +218,7 @@ export const GuestPostsIndexView: React.FC<GuestPostsIndexProps> = ({
           target.tagName === 'TEXTAREA' ||
           target.isContentEditable);
 
-      if ((e.key === '/' && !isInputFocused) || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k')) {
+      if (e.key === '/' && !isInputFocused) {
         e.preventDefault();
         heroSearchInputRef.current?.focus();
       } else if (e.altKey && !e.ctrlKey && !e.metaKey && (e.key.toLowerCase() === 'g' || e.code === 'KeyG')) {
@@ -224,8 +232,18 @@ export const GuestPostsIndexView: React.FC<GuestPostsIndexProps> = ({
         }
       }
     };
+    const onOpenGraphEvent = () => {
+      setShowGlobalGraph(true);
+      setTimeout(() => {
+        archiveSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 60);
+    };
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    window.addEventListener('folio-open-global-graph', onOpenGraphEvent);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('folio-open-global-graph', onOpenGraphEvent);
+    };
   }, [heroSearchQuery, isSearchHelpDialogOpen]);
 
   const [archivePosts, setArchivePosts] = useState<PostRecord[]>([]);
@@ -2154,23 +2172,31 @@ export const GuestPostsIndexView: React.FC<GuestPostsIndexProps> = ({
                 </div>
               </div>
 
-              {/* OPTIONAL GLOBAL KNOWLEDGE GRAPH */}
-              {showGlobalGraph && (
+              {/* OPTIONAL GLOBAL KNOWLEDGE GRAPH (Lazy-loaded Cytoscape chunk) */}
+              <AnimatedPresence present={showGlobalGraph} variant="panel">
                 <div className="pt-1">
-                  <KnowledgeGraphView
-                    posts={graphPosts || []}
-                    onNavigatePost={onOpenPost}
-                    onNavigateTag={onOpenTag}
-                    visitorProfile={visitorProfile}
-                    heightClass="h-[460px]"
-                  />
+                  <Suspense
+                    fallback={
+                      <div className="h-[460px] rounded-xl border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F1F5F9]/60 dark:bg-[#111A2E]/60 flex items-center justify-center text-xs text-[#64748B]">
+                        {t('common.loading')}
+                      </div>
+                    }
+                  >
+                    <LazyKnowledgeGraphView
+                      posts={graphPosts || []}
+                      onNavigatePost={onOpenPost}
+                      onNavigateTag={onOpenTag}
+                      visitorProfile={visitorProfile}
+                      heightClass="h-[460px]"
+                    />
+                  </Suspense>
                   {graphLoading && (
                     <p className="py-2 text-center text-[11px] text-[#64748B]">
                       {t('common.loading')}
                     </p>
                   )}
                 </div>
-              )}
+              </AnimatedPresence>
 
               {/* MONOGRAPH CARDS GRID */}
               {archiveLoading && archivePosts.length === 0 ? (
@@ -2240,13 +2266,17 @@ export const GuestPostsIndexView: React.FC<GuestPostsIndexProps> = ({
                       isFilterMenuOpen ? 'lg:grid-cols-2 xl:grid-cols-3' : 'lg:grid-cols-3'
                     } gap-7`}
                   >
-                    {archivePosts.map((post) => {
-                    return (
-                      <article
-                        key={post.id}
-                        onClick={() => onOpenPost(post.id)}
-                        className="group cursor-pointer flex flex-col justify-between border-b border-[#E2E8F0] dark:border-[#1E293B] pb-6"
-                      >
+                    {archivePosts.map((post, idx) => {
+                      const itemMotion = computeListItemMotionProps(idx, {
+                        reducedMotion,
+                      });
+                      return (
+                        <article
+                          key={post.id}
+                          onClick={() => onOpenPost(post.id)}
+                          style={itemMotion.style}
+                          className={`group cursor-pointer flex flex-col justify-between border-b border-[#E2E8F0] dark:border-[#1E293B] pb-6 ${itemMotion.className}`}
+                        >
                         <div className="space-y-3 min-w-0">
                           <div className="aspect-[16/10] w-full overflow-hidden rounded-md border border-[#E2E8F0] dark:border-[#1E293B] bg-[#E2E8F0] dark:bg-[#1E293B]">
                             <ImageWithFallback
@@ -2443,11 +2473,15 @@ export const GuestPostsIndexView: React.FC<GuestPostsIndexProps> = ({
         </div>
 
         {/* RESPONSIVE FILTER MENU FORMS */}
-        {isFilterMenuOpen && !isHeroSearchActive && (
-          <aside className="hidden lg:block w-80 xl:w-84 shrink-0 sticky top-[84px] rounded-xl border border-border bg-background shadow-sm overflow-hidden font-sans-ui">
+        <AnimatedPresence
+          present={isFilterMenuOpen && !isHeroSearchActive && isDesktopLg}
+          variant="sidebar"
+          className="hidden lg:block w-80 xl:w-84 shrink-0 sticky top-[84px]"
+        >
+          <aside className="rounded-xl border border-border bg-background shadow-sm overflow-hidden font-sans-ui">
             {renderCollapsibleFilterMenuContent(false)}
           </aside>
-        )}
+        </AnimatedPresence>
 
         <Sheet
           open={isFilterMenuOpen && !isHeroSearchActive && !isDesktopLg}
@@ -3149,7 +3183,9 @@ export const GuestPostDetailView: React.FC<GuestPostDetailProps> = ({
                 <div key={fieldDef.id}>
                   <dt className="text-[#64748B] dark:text-[#94A3B8]">{fieldDef.label}</dt>
                   <dd className="font-medium  text-[#0F172A] dark:text-[#F8FAFC] mt-0.5">
-                    {toPersianDigits(String(post.fields[fieldDef.name]))}
+                    {fieldDef.type === 'DATE'
+                      ? formatDateShort(String(post.fields[fieldDef.name]))
+                      : toPersianDigits(String(post.fields[fieldDef.name]))}
                   </dd>
                 </div>
               ))}
@@ -3267,26 +3303,29 @@ export const GuestPostDetailView: React.FC<GuestPostDetailProps> = ({
                 </button>
               </div>
             ) : (
-              <div className="w-80 sm:w-96 p-3.5 rounded-xl border border-[#CBD5E1] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#111A2E] text-[#0F172A] dark:text-[#F8FAFC] shadow-2xl space-y-2.5">
+              <div className="w-80 sm:w-96 p-3.5 rounded-xl border border-border bg-card text-foreground shadow-2xl space-y-2.5">
                 <div className="flex items-center justify-between gap-2 text-xs">
                   <span className="font-bold text-[#1E40AF] dark:text-[#38BDF8] inline-flex items-center gap-1.5">
                     <MessageSquareText className="w-3.5 h-3.5" />
                     <span>{t('post.selection.add_note')}</span>
                   </span>
-                  <button
+                  <Button
                     type="button"
+                    variant="ghost"
+                    size="iconSm"
                     onClick={() => setSelectionMenu(null)}
-                    className="p-1 rounded text-[#64748B] hover:text-[#0F172A] dark:hover:text-white"
+                    aria-label={t('common.close')}
+                    className="h-6 w-6 rounded text-muted-foreground hover:text-foreground"
                   >
                     <X className="w-3.5 h-3.5" />
-                  </button>
+                  </Button>
                 </div>
 
-                <div className="p-2 rounded border-r-2 border-[#CA8A04] bg-[#CA8A04]/12 text-[11px] font-serif-prose text-[#334155] dark:text-[#CBD5E1] line-clamp-2">
+                <div className="p-2 rounded border-r-2 border-[#CA8A04] bg-[#CA8A04]/12 text-[11px] font-serif-prose text-text-secondary line-clamp-2">
                   «{selectionMenu.text}»
                 </div>
 
-                <textarea
+                <Textarea
                   autoFocus
                   rows={3}
                   value={selectionMenu.noteDraft}
@@ -3296,19 +3335,21 @@ export const GuestPostDetailView: React.FC<GuestPostDetailProps> = ({
                     )
                   }
                   placeholder={t('post.selection.note_placeholder')}
-                  className="w-full p-2.5 rounded-lg border border-[#CBD5E1] dark:border-[#1E293B] bg-[#F1F5F9] dark:bg-[#0B111E] text-xs text-[#0F172A] dark:text-[#F8FAFC] leading-relaxed focus:outline-none focus:border-[#1E40AF]"
+                  className="min-h-[76px] p-2.5 bg-surface text-xs leading-relaxed"
                 />
 
                 <div className="flex items-center justify-end gap-2">
-                  <button
+                  <Button
                     type="button"
+                    variant="ghost"
+                    size="sm"
                     onClick={() => setSelectionMenu(null)}
-                    className="px-3 py-1.5 rounded-lg text-xs text-[#64748B] hover:text-[#0F172A]"
                   >
                     {t('common.cancel')}
-                  </button>
-                  <button
+                  </Button>
+                  <Button
                     type="button"
+                    size="sm"
                     onClick={() => {
                       onCreateReaderNote?.(
                         post.id,
@@ -3318,11 +3359,11 @@ export const GuestPostDetailView: React.FC<GuestPostDetailProps> = ({
                       window.getSelection()?.removeAllRanges();
                       setSelectionMenu(null);
                     }}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#1E40AF] hover:bg-[#1E3A8A] text-white text-xs font-semibold transition-colors shadow-xs"
+                    className="font-semibold"
                   >
                     <Check className="w-3.5 h-3.5" />
                     <span>{t('post.selection.save_note')}</span>
-                  </button>
+                  </Button>
                 </div>
               </div>
             )}
@@ -3383,16 +3424,32 @@ export const GuestPostDetailView: React.FC<GuestPostDetailProps> = ({
           </section>
         )}
 
-        {/* INTERACTIVE LOCAL KNOWLEDGE GRAPH VIEW */}
+        {/* BACKLINKS & OUTGOING WIKILINKS PANEL */}
+        <BacklinksPanel
+          currentPost={post}
+          allPosts={allPosts.filter((p) => p.status === 'RELEASED' || p.id === post.id || canEdit)}
+          onNavigatePost={onNavigatePost}
+          showEmptyState={false}
+        />
+
+        {/* INTERACTIVE LOCAL KNOWLEDGE GRAPH VIEW (Lazy-loaded Cytoscape chunk) */}
         <section className="mt-14 pt-10 border-t border-[#E2E8F0] dark:border-[#1E293B]">
-          <KnowledgeGraphView
-            posts={allPosts.filter((p) => p.status === 'RELEASED' || p.id === post.id || canEdit)}
-            centerPostId={post.id}
-            onNavigatePost={onNavigatePost}
-            onNavigateTag={onOpenTag}
-            visitorProfile={visitorProfile}
-            heightClass="h-[420px]"
-          />
+          <Suspense
+            fallback={
+              <div className="h-[420px] rounded-xl border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F1F5F9]/60 dark:bg-[#111A2E]/60 flex items-center justify-center text-xs text-[#64748B]">
+                {t('common.loading')}
+              </div>
+            }
+          >
+            <LazyKnowledgeGraphView
+              posts={allPosts.filter((p) => p.status === 'RELEASED' || p.id === post.id || canEdit)}
+              centerPostId={post.id}
+              onNavigatePost={onNavigatePost}
+              onNavigateTag={onOpenTag}
+              visitorProfile={visitorProfile}
+              heightClass="h-[420px]"
+            />
+          </Suspense>
         </section>
 
         {/* PERSONALIZED ARTICLE FOOTER RECOMMENDATIONS */}

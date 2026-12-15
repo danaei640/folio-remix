@@ -17,7 +17,7 @@ export const SheetOverlay = React.forwardRef<
   <DialogPrimitive.Overlay
     ref={ref}
     className={cn(
-      'fixed inset-0 z-50 bg-slate-950/50 backdrop-blur-[2px] transition-opacity duration-150',
+      'fixed inset-0 z-50 bg-slate-950/50 backdrop-blur-[2px] folio-overlay-anim',
       className
     )}
     {...props}
@@ -26,15 +26,15 @@ export const SheetOverlay = React.forwardRef<
 SheetOverlay.displayName = DialogPrimitive.Overlay.displayName;
 
 const sheetVariants = cva(
-  'fixed z-50 bg-background text-foreground shadow-2xl font-sans-ui flex flex-col focus:outline-none transition-transform duration-200',
+  'fixed z-50 bg-background text-foreground shadow-2xl font-sans-ui flex flex-col focus:outline-none',
   {
     variants: {
       side: {
-        right: 'inset-y-0 right-0 h-full w-full max-w-md border-l border-border',
-        left: 'inset-y-0 left-0 h-full w-full max-w-md border-r border-border',
+        right: 'inset-y-0 right-0 h-full w-full max-w-md border-l border-border folio-sheet-anim-right',
+        left: 'inset-y-0 left-0 h-full w-full max-w-md border-r border-border folio-sheet-anim-left',
         bottom:
-          'inset-x-0 bottom-0 max-h-[82vh] w-full rounded-t-2xl border-t border-border',
-        top: 'inset-x-0 top-0 max-h-[82vh] w-full rounded-b-2xl border-b border-border',
+          'inset-x-0 bottom-0 max-h-[82vh] w-full rounded-t-2xl border-t border-border folio-sheet-anim-bottom',
+        top: 'inset-x-0 top-0 max-h-[82vh] w-full rounded-b-2xl border-b border-border folio-sheet-anim-top',
       },
     },
     defaultVariants: {

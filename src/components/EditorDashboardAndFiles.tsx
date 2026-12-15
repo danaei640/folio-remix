@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState, Suspense, lazy } from 'react';
 import {
   Plus,
   FolderUp,
@@ -23,7 +23,10 @@ import type {
   UserRecord,
 } from '../types/folio';
 import { ImageWithFallback } from './MediaGroupAndLightbox';
-import { KnowledgeGraphView } from './KnowledgeGraphView';
+
+const LazyKnowledgeGraphView = lazy(() =>
+  import('./KnowledgeGraphView').then((m) => ({ default: m.KnowledgeGraphView }))
+);
 import {
   apiFetch,
   formatBytes,
@@ -308,11 +311,19 @@ export const EditorDashboardView: React.FC<EditorDashboardProps> = ({
             {t('common.loading')}
           </div>
         ) : (
-          <KnowledgeGraphView
-            posts={graphPosts || []}
-            onNavigatePost={onOpenEditor}
-            heightClass="h-[440px]"
-          />
+          <Suspense
+            fallback={
+              <div className="rounded-lg border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F1F5F9]/70 dark:bg-[#111A2E] px-5 py-10 text-center text-xs text-[#64748B] dark:text-[#94A3B8]">
+                {t('common.loading')}
+              </div>
+            }
+          >
+            <LazyKnowledgeGraphView
+              posts={graphPosts || []}
+              onNavigatePost={onOpenEditor}
+              heightClass="h-[440px]"
+            />
+          </Suspense>
         )
       )}
 

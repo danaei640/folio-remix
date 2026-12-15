@@ -26,6 +26,8 @@ import type {
 import { MediaGroupGrid, ImageWithFallback } from './MediaGroupAndLightbox';
 import { formatDateShort } from '../lib/utils';
 import { t, toPersianDigits } from '../lib/i18n';
+import { Button } from './ui/button';
+import { Textarea } from './ui/textarea';
 
 interface BlockRendererProps {
   blocks: PlateBlock[];
@@ -421,83 +423,92 @@ const ReaderHighlightMark: React.FC<ReaderHighlightMarkProps> = ({
 
             <span className="inline-flex items-center gap-1">
               {onUpdateReaderNote && (
-                <button
+                <Button
                   type="button"
+                  variant="ghost"
+                  size="iconSm"
                   onClick={() => {
                     setDraftNote(note.noteText || '');
                     setEditing((prev) => !prev);
                   }}
-                  className="p-1 rounded hover:bg-[#E2E8F0] dark:hover:bg-[#1E293B] text-[#64748B] hover:text-[#0F172A] dark:hover:text-white transition-colors"
+                  className="h-6 w-6 rounded text-muted-foreground hover:text-foreground"
                   title={t('reader.note.edit')}
+                  aria-label={t('reader.note.edit')}
                 >
                   <Edit3 className="w-3.5 h-3.5" />
-                </button>
+                </Button>
               )}
               {onDeleteReaderNote && (
-                <button
+                <Button
                   type="button"
+                  variant="ghost"
+                  size="iconSm"
                   onClick={() => {
                     onDeleteReaderNote(note.id);
                     setHovered(false);
                   }}
-                  className="p-1 rounded hover:bg-red-500/10 text-[#64748B] hover:text-red-600 transition-colors"
+                  className="h-6 w-6 rounded hover:bg-red-500/10 text-muted-foreground hover:text-red-600"
                   title={t('reader.note.delete')}
+                  aria-label={t('reader.note.delete')}
                 >
                   <Trash2 className="w-3.5 h-3.5" />
-                </button>
+                </Button>
               )}
             </span>
           </span>
 
           {editing ? (
             <span className="block space-y-2">
-              <textarea
+              <Textarea
                 rows={3}
                 value={draftNote}
                 onChange={(e) => setDraftNote(e.target.value)}
                 placeholder={t('reader.selection.note_placeholder')}
-                className="w-full p-2 rounded-lg border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F1F5F9] dark:bg-[#0B111E] text-xs text-[#0F172A] dark:text-[#F1F5F9] leading-relaxed focus:outline-none focus:border-[#1E40AF]"
+                className="min-h-[72px] p-2 bg-surface text-xs leading-relaxed"
               />
               <span className="flex items-center justify-end gap-1.5">
-                <button
+                <Button
                   type="button"
+                  variant="ghost"
+                  size="xs"
                   onClick={() => setEditing(false)}
-                  className="px-2.5 py-1 rounded text-[11px] text-[#64748B] hover:text-[#0F172A]"
                 >
                   {t('common.cancel')}
-                </button>
-                <button
+                </Button>
+                <Button
                   type="button"
+                  size="xs"
                   onClick={() => {
                     if (onUpdateReaderNote) {
                       onUpdateReaderNote(note.id, draftNote);
                     }
                     setEditing(false);
                   }}
-                  className="px-3 py-1 rounded bg-[#1E40AF] hover:bg-[#1E3A8A] text-white text-[11px] font-semibold"
                 >
                   {t('reader.selection.save_note')}
-                </button>
+                </Button>
               </span>
             </span>
           ) : hasHandwrittenNote ? (
-            <span className="block p-2.5 rounded-lg bg-[#F1F5F9] dark:bg-[#0B111E] border border-[#E2E8F0] dark:border-[#1E293B] text-xs text-[#0F172A] dark:text-[#F1F5F9] leading-relaxed whitespace-pre-wrap">
+            <span className="block p-2.5 rounded-lg bg-surface border border-border text-xs text-foreground leading-relaxed whitespace-pre-wrap">
               {toPersianDigits(note.noteText)}
             </span>
           ) : (
-            <span className="flex items-center justify-between gap-2 text-[11px] text-[#64748B]">
+            <span className="flex items-center justify-between gap-2 text-[11px] text-muted-foreground">
               <span>{t('reader.note.highlighted_only')}</span>
               {onUpdateReaderNote && (
-                <button
+                <Button
                   type="button"
+                  variant="link"
+                  size="xs"
                   onClick={() => {
                     setDraftNote('');
                     setEditing(true);
                   }}
-                  className="text-[#1E40AF] dark:text-[#38BDF8] font-semibold hover:underline"
+                  className="text-[11px] font-semibold"
                 >
                   + {t('reader.selection.add_note')}
-                </button>
+                </Button>
               )}
             </span>
           )}

@@ -36,7 +36,17 @@ import {
   type GraphNodeMeta,
   type PositionedGraphNode,
 } from '../lib/knowledgeGraphEngine';
-import { Portal } from './Portal';
+import { Badge } from './ui/badge';
+import { Button } from './ui/button';
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogTitle,
+} from './ui/dialog';
+import { Input } from './ui/input';
+import { Tabs, TabsList, TabsTrigger } from './ui/tabs';
+import { Tooltip, TooltipContent, TooltipTrigger } from './ui/tooltip';
 
 export { extractWikiLinkTargets };
 
@@ -278,6 +288,11 @@ export const KnowledgeGraphView: React.FC<KnowledgeGraphViewProps> = ({
 }) => {
   const inlineCyRef = useRef<HTMLDivElement | null>(null);
   const modalCyRef = useRef<HTMLDivElement | null>(null);
+  const [modalContainer, setModalContainer] = useState<HTMLDivElement | null>(null);
+  const setModalCyNode = useCallback((node: HTMLDivElement | null) => {
+    modalCyRef.current = node;
+    setModalContainer(node);
+  }, []);
   const cyInstance = useRef<Core | null>(null);
   const activeLayoutRef = useRef<cytoscape.Layouts | null>(null);
   const lastTopologySigRef = useRef<string>('');
@@ -537,7 +552,7 @@ export const KnowledgeGraphView: React.FC<KnowledgeGraphViewProps> = ({
 
   // 3a. Mount Cytoscape ONCE per active container (inline vs expanded modal)
   useEffect(() => {
-    const container = isExpandedModal ? modalCyRef.current : inlineCyRef.current;
+    const container = isExpandedModal ? modalContainer : inlineCyRef.current;
     if (!container) return;
 
     const cy = cytoscape({
@@ -644,7 +659,14 @@ export const KnowledgeGraphView: React.FC<KnowledgeGraphViewProps> = ({
     };
     // Intentionally mount only when container switches (inline <-> modal) or compact changes
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isExpandedModal, compact, navigateToPostId, navigateToTagName, scheduleViewportCulling]);
+  }, [
+    isExpandedModal,
+    modalContainer,
+    compact,
+    navigateToPostId,
+    navigateToTagName,
+    scheduleViewportCulling,
+  ]);
 
   // 3b. Isolated Topology & Layout Synchronization (ONLY runs when node/edge topology changes!)
   useEffect(() => {
@@ -789,7 +811,7 @@ export const KnowledgeGraphView: React.FC<KnowledgeGraphViewProps> = ({
     });
     layout.run();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [filteredGraph.topologySignature, layoutRunCounter, isExpandedModal, compact]);
+  }, [filteredGraph.topologySignature, layoutRunCounter, isExpandedModal, modalContainer, compact]);
 
   // 3c. Lightweight Style, Color, Search & Theme Sync (ZERO layout re-runs or canvas teardown!)
   useEffect(() => {
@@ -851,6 +873,7 @@ export const KnowledgeGraphView: React.FC<KnowledgeGraphViewProps> = ({
     searchTerm,
     compact,
     isExpandedModal,
+    modalContainer,
     runViewportCullingNow,
   ]);
 
@@ -979,12 +1002,12 @@ export const KnowledgeGraphView: React.FC<KnowledgeGraphViewProps> = ({
         data-graph-nodes={filteredGraph.nodes.length}
         data-graph-total-nodes={filteredGraph.totalCandidateNodes}
         data-graph-layout={filteredGraph.recommendedLayout}
-        className={`relative w-full rounded-sm border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#0B111E] overflow-hidden shadow-xs transition-all ${
+        className={`relative w-full rounded-sm border border-border bg-background overflow-hidden shadow-xs transition-all ${
           inModal ? 'shadow-2xl' : ''
         }`}
       >
         {/* Top Graph Control Header */}
-        <div className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 border-b border-[#E2E8F0] dark:border-[#1E293B] bg-[#F1F5F9]/90 dark:bg-[#111A2E]/90 backdrop-blur-md">
+        <div className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 border-b border-border bg-surface/90 backdrop-blur-md">
           <div className="flex items-center gap-2">
             <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#1E40AF] dark:text-[#38BDF8]">
               <Network className="w-3.5 h-3.5" />
@@ -993,128 +1016,149 @@ export const KnowledgeGraphView: React.FC<KnowledgeGraphViewProps> = ({
                   ? t('graph.header.local_title')
                   : t('graph.header.global_title'))}
             </span>
-            <span className="text-[11px] font-mono text-[#64748B] dark:text-[#94A3B8] bg-[#F8FAFC] dark:bg-[#0B111E] px-2 py-0.5 rounded-sm border border-[#E2E8F0] dark:border-[#1E293B]">
+            <Badge
+              variant="secondary"
+              className="font-mono text-[11px] bg-background text-muted-foreground rounded-sm"
+            >
               {t('graph.header.stats', {
                 nodes: filteredGraph.nodes.length,
                 edges: filteredGraph.edges.length,
               })}
-            </span>
+            </Badge>
           </div>
 
           {/* Quick Depth & Mode Switchers */}
           <div className="flex flex-wrap items-center gap-1.5">
             {/* Ego Depth Selector */}
-            <div
-              className="inline-flex items-center rounded-sm border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#0B111E] p-0.5 text-[11px]"
+            <Tabs
+              dir="rtl"
+              value={String(depth)}
+              onValueChange={(value) => setDepth(Number(value) as 1 | 2 | 3)}
               title={t('graph.depth.tooltip')}
             >
-              <button
-                type="button"
-                onClick={() => setDepth(1)}
-                className={`px-2 py-0.5 rounded-sm transition-colors ${
-                  depth === 1
-                    ? 'bg-[#1E40AF] dark:bg-[#38BDF8] text-white dark:text-[#0B111E] font-bold'
-                    : 'text-[#64748B] hover:text-[#0F172A] dark:hover:text-[#F1F5F9]'
-                }`}
-              >
-                {t('graph.depth.hop1')}
-              </button>
-              <button
-                type="button"
-                onClick={() => setDepth(2)}
-                className={`px-2 py-0.5 rounded-sm transition-colors ${
-                  depth === 2
-                    ? 'bg-[#1E40AF] dark:bg-[#38BDF8] text-white dark:text-[#0B111E] font-bold'
-                    : 'text-[#64748B] hover:text-[#0F172A] dark:hover:text-[#F1F5F9]'
-                }`}
-              >
-                {t('graph.depth.hop2')}
-              </button>
-              <button
-                type="button"
-                onClick={() => setDepth(3)}
-                className={`px-2 py-0.5 rounded-sm transition-colors ${
-                  depth === 3
-                    ? 'bg-[#1E40AF] dark:bg-[#38BDF8] text-white dark:text-[#0B111E] font-bold'
-                    : 'text-[#64748B] hover:text-[#0F172A] dark:hover:text-[#F1F5F9]'
-                }`}
-              >
-                {t('graph.depth.all')}
-              </button>
-            </div>
+              <TabsList className="h-7 rounded-sm border border-border bg-background p-0.5 gap-0.5">
+                <TabsTrigger
+                  value="1"
+                  className="h-6 rounded-sm px-2 py-0.5 text-[11px] data-[state=active]:bg-[#1E40AF] dark:data-[state=active]:bg-[#38BDF8] data-[state=active]:text-white dark:data-[state=active]:text-[#0B111E] data-[state=active]:font-bold"
+                >
+                  {t('graph.depth.hop1')}
+                </TabsTrigger>
+                <TabsTrigger
+                  value="2"
+                  className="h-6 rounded-sm px-2 py-0.5 text-[11px] data-[state=active]:bg-[#1E40AF] dark:data-[state=active]:bg-[#38BDF8] data-[state=active]:text-white dark:data-[state=active]:text-[#0B111E] data-[state=active]:font-bold"
+                >
+                  {t('graph.depth.hop2')}
+                </TabsTrigger>
+                <TabsTrigger
+                  value="3"
+                  className="h-6 rounded-sm px-2 py-0.5 text-[11px] data-[state=active]:bg-[#1E40AF] dark:data-[state=active]:bg-[#38BDF8] data-[state=active]:text-white dark:data-[state=active]:text-[#0B111E] data-[state=active]:font-bold"
+                >
+                  {t('graph.depth.all')}
+                </TabsTrigger>
+              </TabsList>
+            </Tabs>
 
             {/* Filter Drawer Toggle */}
-            <button
+            <Button
               type="button"
+              variant={showControlsDrawer ? 'subtlePrimary' : 'outline'}
+              size="xs"
+              aria-pressed={showControlsDrawer}
               onClick={() => setShowControlsDrawer((v) => !v)}
-              className={`inline-flex items-center gap-1 px-2.5 py-1 text-[11px] rounded-sm border transition-colors ${
+              className={`h-7 gap-1 rounded-sm text-[11px] ${
                 showControlsDrawer
-                  ? 'border-[#1E40AF] dark:border-[#38BDF8] bg-[#1E40AF]/10 text-[#1E40AF] dark:text-[#38BDF8] font-semibold'
-                  : 'border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#0B111E] text-[#64748B]'
+                  ? 'border border-[#1E40AF] dark:border-[#38BDF8] font-semibold'
+                  : 'bg-background text-muted-foreground'
               }`}
             >
               <SlidersHorizontal className="w-3 h-3" />
               {t('graph.controls.filters_btn')}
-            </button>
+            </Button>
 
             {/* Zoom & Fit Controls */}
-            <div className="inline-flex items-center rounded-sm border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#0B111E]">
-              <button
-                type="button"
-                onClick={() => handleZoom(1.25)}
-                className="p-1.5 text-[#64748B] hover:text-[#0F172A] dark:hover:text-[#F1F5F9]"
-                title={t('graph.controls.zoom_in')}
-                aria-label={t('graph.controls.zoom_in')}
-              >
-                <ZoomIn className="w-3.5 h-3.5" />
-              </button>
-              <button
-                type="button"
-                onClick={() => handleZoom(0.8)}
-                className="p-1.5 text-[#64748B] hover:text-[#0F172A] dark:hover:text-[#F1F5F9] border-x border-[#E2E8F0] dark:border-[#1E293B]"
-                title={t('graph.controls.zoom_out')}
-                aria-label={t('graph.controls.zoom_out')}
-              >
-                <ZoomOut className="w-3.5 h-3.5" />
-              </button>
-              <button
-                type="button"
-                onClick={handleResetView}
-                className="p-1.5 text-[#64748B] hover:text-[#0F172A] dark:hover:text-[#F1F5F9]"
-                title={t('graph.controls.reset_view')}
-                aria-label={t('graph.controls.reset_view')}
-              >
-                <RotateCcw className="w-3.5 h-3.5" />
-              </button>
+            <div className="inline-flex items-center rounded-sm border border-border bg-background overflow-hidden">
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="iconSm"
+                    onClick={() => handleZoom(1.25)}
+                    className="h-7 w-7 rounded-none text-muted-foreground hover:text-foreground"
+                    aria-label={t('graph.controls.zoom_in')}
+                  >
+                    <ZoomIn className="w-3.5 h-3.5" />
+                  </Button>
+                </TooltipTrigger>
+                <TooltipContent>{t('graph.controls.zoom_in')}</TooltipContent>
+              </Tooltip>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="iconSm"
+                    onClick={() => handleZoom(0.8)}
+                    className="h-7 w-7 rounded-none border-x border-border text-muted-foreground hover:text-foreground"
+                    aria-label={t('graph.controls.zoom_out')}
+                  >
+                    <ZoomOut className="w-3.5 h-3.5" />
+                  </Button>
+                </TooltipTrigger>
+                <TooltipContent>{t('graph.controls.zoom_out')}</TooltipContent>
+              </Tooltip>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="iconSm"
+                    onClick={handleResetView}
+                    className="h-7 w-7 rounded-none text-muted-foreground hover:text-foreground"
+                    aria-label={t('graph.controls.reset_view')}
+                  >
+                    <RotateCcw className="w-3.5 h-3.5" />
+                  </Button>
+                </TooltipTrigger>
+                <TooltipContent>{t('graph.controls.reset_view')}</TooltipContent>
+              </Tooltip>
             </div>
 
             {compact && !inModal && (
-              <button
-                type="button"
-                onClick={() => setIsExpandedModal(true)}
-                className="p-1.5 rounded-sm border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#0B111E] text-[#64748B] hover:text-[#1E40AF] dark:hover:text-[#38BDF8]"
-                title={t('graph.controls.fullscreen')}
-                aria-label={t('graph.controls.fullscreen')}
-              >
-                <Maximize2 className="w-3.5 h-3.5" />
-              </button>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="iconSm"
+                    onClick={() => setIsExpandedModal(true)}
+                    className="h-7 w-7 rounded-sm bg-background text-muted-foreground hover:text-[#1E40AF] dark:hover:text-[#38BDF8]"
+                    aria-label={t('graph.controls.fullscreen')}
+                  >
+                    <Maximize2 className="w-3.5 h-3.5" />
+                  </Button>
+                </TooltipTrigger>
+                <TooltipContent>{t('graph.controls.fullscreen')}</TooltipContent>
+              </Tooltip>
             )}
             {inModal && (
-              <button
+              <Button
                 type="button"
+                variant="outline"
+                size="xs"
                 onClick={() => setIsExpandedModal(false)}
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-sm border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#0B111E] text-xs text-[#0F172A] dark:text-[#F1F5F9]"
+                className="h-7 gap-1 rounded-sm bg-background text-xs text-foreground"
               >
                 <Minimize2 className="w-3.5 h-3.5" />
                 {t('common.close')}
-              </button>
+              </Button>
             )}
           </div>
         </div>
 
         {/* Progressive Neighborhood Loading Bar (appears automatically on large 180+ node graphs) */}
         {showProgressiveBar && (
-          <div className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-1.5 border-b border-[#E2E8F0] dark:border-[#1E293B] bg-[#EFF6FF]/80 dark:bg-[#0F172A]/80 text-[11px]">
+          <div className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-1.5 border-b border-border bg-[#EFF6FF]/80 dark:bg-[#0F172A]/80 text-[11px]">
             <span className="text-[#1E3A8A] dark:text-[#93C5FD] font-medium">
               {t('graph.progressive.summary', {
                 shown: toPersianDigits(filteredGraph.nodes.length),
@@ -1124,15 +1168,16 @@ export const KnowledgeGraphView: React.FC<KnowledgeGraphViewProps> = ({
             <div className="flex items-center gap-1.5">
               {filteredGraph.isProgressivelyCapped && (
                 <>
-                  <button
+                  <Button
                     type="button"
+                    size="xs"
                     onClick={() =>
                       setNodeBudget((prev) =>
                         (prev > 0 ? prev : DEFAULT_PROGRESSIVE_NODE_BUDGET) +
                         PROGRESSIVE_LOAD_STEP
                       )
                     }
-                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm bg-[#1E40AF] dark:bg-[#38BDF8] text-white dark:text-[#0B111E] font-semibold hover:opacity-90"
+                    className="h-6 gap-1 rounded-sm bg-[#1E40AF] dark:bg-[#38BDF8] text-white dark:text-[#0B111E] font-semibold hover:opacity-90"
                   >
                     <Plus className="w-3 h-3" />
                     {t('graph.progressive.load_more', {
@@ -1140,144 +1185,157 @@ export const KnowledgeGraphView: React.FC<KnowledgeGraphViewProps> = ({
                         Math.min(PROGRESSIVE_LOAD_STEP, filteredGraph.remainingNodesCount)
                       ),
                     })}
-                  </button>
-                  <button
+                  </Button>
+                  <Button
                     type="button"
+                    variant="outline"
+                    size="xs"
                     onClick={() => setNodeBudget(0)}
-                    className="px-2 py-0.5 rounded-sm border border-[#CBD5E1] dark:border-[#334155] bg-[#F8FAFC] dark:bg-[#111A2E] text-[#334155] dark:text-[#CBD5E1] hover:border-[#1E40AF]"
+                    className="h-6 rounded-sm"
                   >
                     {t('graph.progressive.show_all')}
-                  </button>
+                  </Button>
                 </>
               )}
               {!filteredGraph.isProgressivelyCapped && (
-                <button
+                <Button
                   type="button"
+                  variant="outline"
+                  size="xs"
                   onClick={() => setNodeBudget(DEFAULT_PROGRESSIVE_NODE_BUDGET)}
-                  className="px-2 py-0.5 rounded-sm border border-[#CBD5E1] dark:border-[#334155] bg-[#F8FAFC] dark:bg-[#111A2E] text-[#334155] dark:text-[#CBD5E1] hover:border-[#1E40AF]"
+                  className="h-6 rounded-sm"
                 >
                   {t('graph.progressive.optimize_mode')}
-                </button>
+                </Button>
               )}
-              <button
+              <Button
                 type="button"
+                variant="outline"
+                size="xs"
                 onClick={() => setLayoutRunCounter((c) => c + 1)}
-                className="px-2 py-0.5 rounded-sm border border-[#CBD5E1] dark:border-[#334155] bg-[#F8FAFC] dark:bg-[#111A2E] text-[#334155] dark:text-[#CBD5E1] hover:border-[#1E40AF]"
+                className="h-6 rounded-sm"
               >
                 {t('graph.progressive.relayout')}
-              </button>
+              </Button>
             </div>
           </div>
         )}
 
         {/* Collapsible Obsidian-Style Graph Filter & Color Bar */}
         {showControlsDrawer && (
-          <div className="px-4 py-3 border-b border-[#E2E8F0] dark:border-[#1E293B] bg-[#F1F5F9]/60 dark:bg-[#111A2E]/60 grid grid-cols-1 md:grid-cols-4 gap-3 text-xs">
+          <div
+            className={`px-4 py-3 border-b border-border bg-surface/60 grid grid-cols-1 sm:grid-cols-2 ${
+              inModal ? 'lg:grid-cols-4' : ''
+            } gap-3.5 text-xs`}
+          >
             {/* 1. Node & Edge Type Toggles */}
-            <div className="space-y-1.5">
-              <div className="text-[11px] font-bold text-[#64748B] dark:text-[#94A3B8]">
+            <div className="min-w-0 space-y-1.5">
+              <div className="text-[11px] font-bold text-muted-foreground">
                 {t('graph.filter.nodes_and_edges')}
               </div>
               <div className="flex flex-wrap gap-1.5">
-                <button
+                <Button
                   type="button"
+                  variant={showPosts ? 'subtlePrimary' : 'outline'}
+                  size="xs"
+                  aria-pressed={showPosts}
                   onClick={() => setShowPosts((v) => !v)}
-                  className={`inline-flex items-center gap-1 px-2 py-1 rounded-sm border text-[11px] ${
+                  className={`h-7 gap-1 rounded-sm text-[11px] ${
                     showPosts
-                      ? 'border-[#1E40AF] bg-[#1E40AF]/10 text-[#1E40AF] dark:text-[#38BDF8] font-medium'
-                      : 'border-[#E2E8F0] dark:border-[#1E293B] text-[#64748B] opacity-60'
+                      ? 'border border-[#1E40AF] dark:border-[#38BDF8] font-medium'
+                      : 'text-muted-foreground opacity-60'
                   }`}
                 >
                   <FileText className="w-3 h-3" />
                   {t('graph.filter.posts')}
-                </button>
-                <button
+                </Button>
+                <Button
                   type="button"
+                  variant="outline"
+                  size="xs"
+                  aria-pressed={showTags}
                   onClick={() => setShowTags((v) => !v)}
-                  className={`inline-flex items-center gap-1 px-2 py-1 rounded-sm border text-[11px] ${
+                  className={`h-7 gap-1 rounded-sm text-[11px] ${
                     showTags
                       ? 'border-[#0284C7] bg-[#0284C7]/10 text-[#0284C7] dark:text-[#60A5FA] font-medium'
-                      : 'border-[#E2E8F0] dark:border-[#1E293B] text-[#64748B] opacity-60'
+                      : 'text-muted-foreground opacity-60'
                   }`}
                 >
                   <Hash className="w-3 h-3" />
                   {t('graph.filter.tags')}
-                </button>
-                <button
+                </Button>
+                <Button
                   type="button"
+                  variant={showPostPostEdges ? 'subtlePrimary' : 'outline'}
+                  size="xs"
+                  aria-pressed={showPostPostEdges}
                   onClick={() => setShowPostPostEdges((v) => !v)}
-                  className={`inline-flex items-center gap-1 px-2 py-1 rounded-sm border text-[11px] ${
+                  className={`h-7 rounded-sm text-[11px] ${
                     showPostPostEdges
-                      ? 'border-[#1E40AF] bg-[#1E40AF]/10 text-[#1E40AF] dark:text-[#38BDF8] font-medium'
-                      : 'border-[#E2E8F0] dark:border-[#1E293B] text-[#64748B] opacity-60'
+                      ? 'border border-[#1E40AF] dark:border-[#38BDF8] font-medium'
+                      : 'text-muted-foreground opacity-60'
                   }`}
                   title={t('graph.filter.semantic_edges_tooltip')}
                 >
                   {t('graph.filter.semantic_edges')}
-                </button>
-                <button
+                </Button>
+                <Button
                   type="button"
+                  variant="outline"
+                  size="xs"
+                  aria-pressed={showTagTagEdges}
                   onClick={() => setShowTagTagEdges((v) => !v)}
-                  className={`inline-flex items-center gap-1 px-2 py-1 rounded-sm border text-[11px] ${
+                  className={`h-7 rounded-sm text-[11px] ${
                     showTagTagEdges
                       ? 'border-[#0284C7] bg-[#0284C7]/10 text-[#0284C7] dark:text-[#60A5FA] font-medium'
-                      : 'border-[#E2E8F0] dark:border-[#1E293B] text-[#64748B] opacity-60'
+                      : 'text-muted-foreground opacity-60'
                   }`}
                 >
                   {t('graph.filter.tag_cooccurrence')}
-                </button>
+                </Button>
               </div>
             </div>
 
             {/* 2. Color By Mode */}
-            <div className="space-y-1.5">
-              <div className="text-[11px] font-bold text-[#64748B] dark:text-[#94A3B8]">
+            <div className="min-w-0 space-y-1.5">
+              <div className="text-[11px] font-bold text-muted-foreground">
                 {t('graph.color.label')}
               </div>
-              <div className="inline-flex rounded-sm border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#0B111E] p-0.5">
-                <button
-                  type="button"
-                  onClick={() => setColorBy('type')}
-                  className={`px-2.5 py-1 rounded-sm text-[11px] transition-colors ${
-                    colorBy === 'type'
-                      ? 'bg-[#1E40AF] dark:bg-[#38BDF8] text-white dark:text-[#0B111E] font-bold'
-                      : 'text-[#64748B]'
-                  }`}
-                >
-                  {t('graph.color.by_type')}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setColorBy('cluster')}
-                  className={`px-2.5 py-1 rounded-sm text-[11px] transition-colors ${
-                    colorBy === 'cluster'
-                      ? 'bg-[#1E40AF] dark:bg-[#38BDF8] text-white dark:text-[#0B111E] font-bold'
-                      : 'text-[#64748B]'
-                  }`}
-                >
-                  {t('graph.color.by_cluster')}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setColorBy('activity')}
-                  className={`px-2.5 py-1 rounded-sm text-[11px] transition-colors ${
-                    colorBy === 'activity'
-                      ? 'bg-[#1E40AF] dark:bg-[#38BDF8] text-white dark:text-[#0B111E] font-bold'
-                      : 'text-[#64748B]'
-                  }`}
-                >
-                  {t('graph.color.by_activity')}
-                </button>
-              </div>
+              <Tabs
+                dir="rtl"
+                value={colorBy}
+                onValueChange={(value) => setColorBy(value as ColorByMode)}
+              >
+                <TabsList className="h-auto max-w-full flex-wrap justify-start rounded-sm border border-border bg-background p-0.5 gap-0.5">
+                  <TabsTrigger
+                    value="type"
+                    className="h-6 rounded-sm px-2 py-0.5 text-[11px] data-[state=active]:bg-[#1E40AF] dark:data-[state=active]:bg-[#38BDF8] data-[state=active]:text-white dark:data-[state=active]:text-[#0B111E] data-[state=active]:font-bold"
+                  >
+                    {t('graph.color.by_type')}
+                  </TabsTrigger>
+                  <TabsTrigger
+                    value="cluster"
+                    className="h-6 rounded-sm px-2 py-0.5 text-[11px] data-[state=active]:bg-[#1E40AF] dark:data-[state=active]:bg-[#38BDF8] data-[state=active]:text-white dark:data-[state=active]:text-[#0B111E] data-[state=active]:font-bold"
+                  >
+                    {t('graph.color.by_cluster')}
+                  </TabsTrigger>
+                  <TabsTrigger
+                    value="activity"
+                    className="h-6 rounded-sm px-2 py-0.5 text-[11px] data-[state=active]:bg-[#1E40AF] dark:data-[state=active]:bg-[#38BDF8] data-[state=active]:text-white dark:data-[state=active]:text-[#0B111E] data-[state=active]:font-bold"
+                  >
+                    {t('graph.color.by_activity')}
+                  </TabsTrigger>
+                </TabsList>
+              </Tabs>
             </div>
 
             {/* 3. Degree Threshold & Personal Activity Filter */}
-            <div className="space-y-1.5">
-              <div className="flex items-center justify-between text-[11px] font-bold text-[#64748B] dark:text-[#94A3B8]">
+            <div className="min-w-0 space-y-1.5">
+              <div className="flex items-center justify-between text-[11px] font-bold text-muted-foreground">
                 <span>{t('graph.degree.min_label')}</span>
                 <span className="font-mono">{toPersianDigits(minDegree)}</span>
               </div>
-              <div className="flex items-center gap-3">
+              <div className="flex flex-wrap items-center gap-2.5">
                 <input
                   type="range"
                   min={0}
@@ -1286,30 +1344,31 @@ export const KnowledgeGraphView: React.FC<KnowledgeGraphViewProps> = ({
                   value={minDegree}
                   onChange={(e) => setMinDegree(Number(e.target.value))}
                   aria-label={t('graph.degree.min_label')}
-                  className="w-full accent-[#1E40AF] dark:accent-[#38BDF8]"
+                  className="flex-1 min-w-[90px] accent-[#1E40AF] dark:accent-[#38BDF8]"
                 />
-                <button
+                <Button
                   type="button"
+                  variant={onlyMyActivity ? 'amber' : 'outline'}
+                  size="xs"
+                  aria-pressed={onlyMyActivity}
                   onClick={() => setOnlyMyActivity((v) => !v)}
-                  className={`shrink-0 inline-flex items-center gap-1 px-2 py-1 rounded-sm border text-[11px] ${
-                    onlyMyActivity
-                      ? 'border-[#CA8A04] bg-[#CA8A04]/15 text-[#A16207] dark:text-[#EAB308] font-bold'
-                      : 'border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#0B111E] text-[#64748B]'
+                  className={`h-7 gap-1 rounded-sm text-[11px] max-w-full ${
+                    onlyMyActivity ? 'font-bold' : 'bg-background text-muted-foreground'
                   }`}
                 >
-                  <Sparkles className="w-3 h-3" />
-                  {t('graph.activity.my_history')}
-                </button>
+                  <Sparkles className="w-3 h-3 shrink-0" />
+                  <span className="truncate">{t('graph.activity.my_history')}</span>
+                </Button>
               </div>
             </div>
 
             {/* 4. Node Spotlight Search */}
-            <div className="space-y-1.5">
-              <div className="text-[11px] font-bold text-[#64748B] dark:text-[#94A3B8]">
+            <div className="min-w-0 space-y-1.5">
+              <div className="text-[11px] font-bold text-muted-foreground">
                 {t('graph.search.label')}
               </div>
               <div className="relative">
-                <input
+                <Input
                   ref={graphSearchInputRef}
                   type="text"
                   value={searchTerm}
@@ -1317,17 +1376,19 @@ export const KnowledgeGraphView: React.FC<KnowledgeGraphViewProps> = ({
                   onKeyDown={handleSearchKeyDown}
                   placeholder={t('graph.search.placeholder')}
                   aria-label={t('graph.search.label')}
-                  className="w-full px-2.5 py-1 text-xs rounded-sm border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#0B111E] text-[#0F172A] dark:text-[#F1F5F9] focus:outline-none focus:border-[#1E40AF]"
+                  className="h-7 rounded-sm bg-background px-2.5 pl-7 text-xs"
                 />
                 {searchTerm && (
-                  <button
+                  <Button
                     type="button"
+                    variant="ghost"
+                    size="iconSm"
                     onClick={() => setSearchTerm('')}
                     aria-label={t('common.close')}
-                    className="absolute left-2 top-1/2 -translate-y-1/2 text-[#64748B] hover:text-[#0F172A]"
+                    className="h-6 w-6 absolute left-0.5 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
                   >
                     <X className="w-3 h-3" />
-                  </button>
+                  </Button>
                 )}
               </div>
             </div>
@@ -1343,14 +1404,14 @@ export const KnowledgeGraphView: React.FC<KnowledgeGraphViewProps> = ({
             } ${canvasHeightClass}`}
           >
             <div
-              ref={inModal ? modalCyRef : inlineCyRef}
+              ref={inModal ? setModalCyNode : inlineCyRef}
               data-testid="knowledge-graph-canvas"
               className="w-full h-full"
             />
 
             {/* Edge Semantic Bridge Tooltip */}
             {hoveredEdgeMeta && (
-              <div className="pointer-events-none absolute top-3 right-3 z-20 px-3 py-1.5 rounded-sm bg-[#0F172A]/90 dark:bg-[#111A2E]/95 text-[#F8FAFC] text-xs shadow-md border border-[#E2E8F0]/20 flex items-center gap-2">
+              <div className="pointer-events-none absolute top-3 right-3 z-20 px-3 py-1.5 rounded-sm bg-[#0F172A]/90 dark:bg-[#111A2E]/95 text-[#F8FAFC] text-xs shadow-md border border-border/30 flex items-center gap-2">
                 <Layers className="w-3.5 h-3.5 text-[#38BDF8]" />
                 <span>{hoveredEdgeMeta.reasonLabel}</span>
               </div>
@@ -1358,7 +1419,7 @@ export const KnowledgeGraphView: React.FC<KnowledgeGraphViewProps> = ({
 
             {/* Compact Inspector Overlay if compact mode has a selected node */}
             {compact && selectedNodeMeta && (
-              <div className="absolute bottom-3 inset-x-3 z-20 p-3 rounded-sm bg-[#F8FAFC]/95 dark:bg-[#111A2E]/95 backdrop-blur-md border border-[#E2E8F0] dark:border-[#1E293B] shadow-lg flex items-center justify-between gap-3">
+              <div className="absolute bottom-3 inset-x-3 z-20 p-3 rounded-sm bg-background/95 dark:bg-surface/95 backdrop-blur-md border border-border shadow-lg flex items-center justify-between gap-3">
                 <div className="min-w-0">
                   <div className="flex items-center gap-1.5 text-[11px] text-[#1E40AF] dark:text-[#38BDF8] font-bold">
                     {selectedNodeMeta.nodeType === 'post' ? (
@@ -1368,7 +1429,7 @@ export const KnowledgeGraphView: React.FC<KnowledgeGraphViewProps> = ({
                     )}
                     <span className="truncate">{selectedNodeMeta.label}</span>
                   </div>
-                  <p className="text-[11px] text-[#64748B] dark:text-[#94A3B8] truncate mt-0.5">
+                  <p className="text-[11px] text-muted-foreground truncate mt-0.5">
                     {selectedNodeMeta.subtitle} •{' '}
                     {t('graph.inspector.connections_count', {
                       count: selectedNodeConnections.length,
@@ -1376,28 +1437,31 @@ export const KnowledgeGraphView: React.FC<KnowledgeGraphViewProps> = ({
                   </p>
                 </div>
                 <div className="flex items-center gap-1.5 shrink-0">
-                  <button
+                  <Button
                     type="button"
+                    size="xs"
                     onClick={() => navigateToSelected(selectedNodeMeta)}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-sm bg-[#1E40AF] dark:bg-[#38BDF8] text-white dark:text-[#0B111E] text-xs font-bold hover:opacity-90"
+                    className="h-7 gap-1 rounded-sm bg-[#1E40AF] dark:bg-[#38BDF8] text-white dark:text-[#0B111E] text-xs font-bold hover:opacity-90"
                   >
                     <span>{t('graph.inspector.open_btn')}</span>
                     <ArrowUpLeft className="w-3.5 h-3.5" />
-                  </button>
-                  <button
+                  </Button>
+                  <Button
                     type="button"
+                    variant="ghost"
+                    size="iconSm"
                     onClick={() => setSelectedNodeId(null)}
                     aria-label={t('graph.inspector.close_tooltip')}
-                    className="p-1 text-[#64748B] hover:text-[#0F172A]"
+                    className="h-7 w-7 text-muted-foreground hover:text-foreground"
                   >
                     <X className="w-3.5 h-3.5" />
-                  </button>
+                  </Button>
                 </div>
               </div>
             )}
 
             {/* Bottom Legend Bar */}
-            <div className="pointer-events-none absolute bottom-2.5 right-3 z-10 flex flex-wrap items-center gap-3 px-2.5 py-1 rounded-sm bg-[#F8FAFC]/85 dark:bg-[#0B111E]/85 backdrop-blur-xs border border-[#E2E8F0] dark:border-[#1E293B] text-[10px] text-[#64748B] dark:text-[#94A3B8]">
+            <div className="pointer-events-none absolute bottom-2.5 right-3 z-10 flex flex-wrap items-center gap-3 px-2.5 py-1 rounded-sm bg-background/85 backdrop-blur-xs border border-border text-[10px] text-muted-foreground">
               <span className="inline-flex items-center gap-1">
                 <span className="w-2.5 h-2.5 rounded-full bg-[#1E40AF] dark:bg-[#38BDF8] inline-block" />
                 {t('graph.legend.post')}
@@ -1410,7 +1474,7 @@ export const KnowledgeGraphView: React.FC<KnowledgeGraphViewProps> = ({
                 <span className="w-2.5 h-2.5 rounded-full border-2 border-[#CA8A04] inline-block" />
                 {t('graph.legend.highlighted')}
               </span>
-              <span className="hidden sm:inline text-[#64748B]/80">
+              <span className="hidden sm:inline text-muted-foreground/80">
                 {t('graph.legend.hint')}
               </span>
             </div>
@@ -1418,56 +1482,61 @@ export const KnowledgeGraphView: React.FC<KnowledgeGraphViewProps> = ({
 
           {/* Side Inspector Drawer (Non-compact mode when a node is selected) */}
           {!compact && selectedNodeMeta && (
-            <div className="lg:col-span-4 border-t lg:border-t-0 lg:border-r border-[#E2E8F0] dark:border-[#1E293B] bg-[#F1F5F9]/75 dark:bg-[#111A2E]/75 p-4 flex flex-col justify-between max-h-[560px] overflow-y-auto">
+            <div className="lg:col-span-4 border-t lg:border-t-0 lg:border-r border-border bg-surface/75 p-4 flex flex-col justify-between max-h-[560px] overflow-y-auto">
               <div className="space-y-4">
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <span className="inline-flex items-center gap-1 text-[11px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-sm bg-[#1E40AF]/10 text-[#1E40AF] dark:text-[#38BDF8]">
+                    <Badge
+                      variant="default"
+                      className="font-mono uppercase tracking-wider rounded-sm border-transparent"
+                    >
                       {selectedNodeMeta.nodeType === 'post'
                         ? t('graph.inspector.type_post')
                         : t('graph.inspector.type_tag')}
-                    </span>
-                    <h4 className="mt-2 font-serif text-lg font-bold text-[#0F172A] dark:text-[#F1F5F9] leading-snug">
+                    </Badge>
+                    <h4 className="mt-2 font-serif text-lg font-bold text-foreground leading-snug">
                       {selectedNodeMeta.label}
                     </h4>
-                    <p className="text-xs text-[#64748B] dark:text-[#94A3B8] mt-0.5">
+                    <p className="text-xs text-muted-foreground mt-0.5">
                       {selectedNodeMeta.subtitle}
                     </p>
                   </div>
-                  <button
+                  <Button
                     type="button"
+                    variant="ghost"
+                    size="iconSm"
                     onClick={() => setSelectedNodeId(null)}
-                    className="p-1 rounded-sm text-[#64748B] hover:text-[#0F172A] dark:hover:text-[#F1F5F9]"
+                    className="h-7 w-7 rounded-sm text-muted-foreground hover:text-foreground"
                     title={t('graph.inspector.close_tooltip')}
                     aria-label={t('graph.inspector.close_tooltip')}
                   >
                     <X className="w-4 h-4" />
-                  </button>
+                  </Button>
                 </div>
 
                 {selectedNodeMeta.nodeType === 'post' && (
                   <div className="flex flex-wrap items-center gap-2 text-[11px]">
                     {selectedNodeMeta.hasRead && (
-                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm bg-[#1E40AF]/15 text-[#1E40AF] dark:text-[#38BDF8] font-medium">
+                      <Badge variant="default" className="rounded-sm border-transparent">
                         <Check className="w-3 h-3" />
                         {t('graph.inspector.read_badge')}
-                      </span>
+                      </Badge>
                     )}
                     {selectedNodeMeta.hasHighlight && (
-                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm bg-[#CA8A04]/15 text-[#A16207] dark:text-[#EAB308] font-medium">
+                      <Badge variant="amber" className="rounded-sm border-transparent">
                         <Bookmark className="w-3 h-3" />
                         {t('graph.inspector.highlighted_badge')}
-                      </span>
+                      </Badge>
                     )}
                     {selectedNodeMeta.readingTime && (
-                      <span className="text-[#64748B] dark:text-[#94A3B8]">
+                      <span className="text-muted-foreground">
                         {t('post.reading_time', {
                           minutes: selectedNodeMeta.readingTime,
                         })}
                       </span>
                     )}
                     {selectedNodeMeta.createdAt && (
-                      <span className="text-[#64748B] dark:text-[#94A3B8]">
+                      <span className="text-muted-foreground">
                         • {formatDateShort(selectedNodeMeta.createdAt)}
                       </span>
                     )}
@@ -1475,15 +1544,15 @@ export const KnowledgeGraphView: React.FC<KnowledgeGraphViewProps> = ({
                 )}
 
                 {selectedNodeMeta.excerpt && (
-                  <p className="text-xs leading-relaxed text-[#0F172A]/85 dark:text-[#F1F5F9]/85 bg-[#F8FAFC] dark:bg-[#0B111E] p-3 rounded-sm border border-[#E2E8F0] dark:border-[#1E293B]">
+                  <p className="text-xs leading-relaxed text-foreground/85 bg-background p-3 rounded-sm border border-border">
                     {selectedNodeMeta.excerpt}
                   </p>
                 )}
 
-                <button
+                <Button
                   type="button"
                   onClick={() => navigateToSelected(selectedNodeMeta)}
-                  className="w-full inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-sm bg-[#1E40AF] dark:bg-[#38BDF8] text-white dark:text-[#0B111E] text-xs font-bold hover:opacity-95 transition-opacity shadow-xs"
+                  className="w-full h-9 gap-2 rounded-sm bg-[#1E40AF] dark:bg-[#38BDF8] text-white dark:text-[#0B111E] text-xs font-bold hover:opacity-95 shadow-xs"
                 >
                   <span>
                     {selectedNodeMeta.nodeType === 'post'
@@ -1491,12 +1560,12 @@ export const KnowledgeGraphView: React.FC<KnowledgeGraphViewProps> = ({
                       : t('graph.inspector.view_tag_page')}
                   </span>
                   <ArrowUpLeft className="w-4 h-4" />
-                </button>
+                </Button>
 
-                <div className="pt-2 border-t border-[#E2E8F0] dark:border-[#1E293B]">
-                  <div className="flex items-center justify-between text-xs font-bold text-[#0F172A] dark:text-[#F1F5F9] mb-2">
+                <div className="pt-2 border-t border-border">
+                  <div className="flex items-center justify-between text-xs font-bold text-foreground mb-2">
                     <span>{t('graph.inspector.semantic_bridges')}</span>
-                    <span className="font-mono text-[11px] text-[#64748B]">
+                    <span className="font-mono text-[11px] text-muted-foreground">
                       {t('graph.inspector.bridges_count', {
                         count: selectedNodeConnections.length,
                       })}
@@ -1504,7 +1573,7 @@ export const KnowledgeGraphView: React.FC<KnowledgeGraphViewProps> = ({
                   </div>
 
                   {selectedNodeConnections.length === 0 ? (
-                    <p className="text-xs text-[#64748B]">
+                    <p className="text-xs text-muted-foreground">
                       {t('graph.inspector.no_connections')}
                     </p>
                   ) : (
@@ -1512,14 +1581,14 @@ export const KnowledgeGraphView: React.FC<KnowledgeGraphViewProps> = ({
                       {selectedNodeConnections.map(({ node, edge }) => (
                         <div
                           key={edge.id}
-                          className="group p-2 rounded-sm bg-[#F8FAFC] dark:bg-[#0B111E] border border-[#E2E8F0] dark:border-[#1E293B] hover:border-[#1E40AF] dark:hover:border-[#38BDF8] transition-colors flex items-center justify-between gap-2"
+                          className="group p-2 rounded-sm bg-background border border-border hover:border-[#1E40AF] dark:hover:border-[#38BDF8] transition-colors flex items-center justify-between gap-2"
                         >
                           <button
                             type="button"
                             onClick={() => handleFocusNode(node.id)}
-                            className="text-right min-w-0 flex-1"
+                            className="text-right min-w-0 flex-1 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-xs"
                           >
-                            <div className="flex items-center gap-1.5 text-xs font-semibold text-[#0F172A] dark:text-[#F1F5F9] group-hover:text-[#1E40AF] dark:group-hover:text-[#38BDF8]">
+                            <div className="flex items-center gap-1.5 text-xs font-semibold text-foreground group-hover:text-[#1E40AF] dark:group-hover:text-[#38BDF8]">
                               {node.nodeType === 'post' ? (
                                 <FileText className="w-3 h-3 shrink-0 text-[#1E40AF] dark:text-[#38BDF8]" />
                               ) : (
@@ -1527,19 +1596,21 @@ export const KnowledgeGraphView: React.FC<KnowledgeGraphViewProps> = ({
                               )}
                               <span className="truncate">{node.label}</span>
                             </div>
-                            <div className="text-[10px] text-[#64748B] dark:text-[#94A3B8] mt-0.5 truncate">
+                            <div className="text-[10px] text-muted-foreground mt-0.5 truncate">
                               {edge.reasonLabel}
                             </div>
                           </button>
-                          <button
+                          <Button
                             type="button"
+                            variant="ghost"
+                            size="iconSm"
                             onClick={() => navigateToSelected(node)}
-                            className="p-1 rounded-sm text-[#64748B] hover:text-[#1E40AF] dark:hover:text-[#38BDF8]"
+                            className="h-7 w-7 rounded-sm text-muted-foreground hover:text-[#1E40AF] dark:hover:text-[#38BDF8]"
                             title={t('graph.inspector.open_direct')}
                             aria-label={t('graph.inspector.open_direct')}
                           >
                             <ArrowUpLeft className="w-3.5 h-3.5" />
-                          </button>
+                          </Button>
                         </div>
                       ))}
                     </div>
@@ -1553,17 +1624,31 @@ export const KnowledgeGraphView: React.FC<KnowledgeGraphViewProps> = ({
     );
   };
 
+  const graphAccessibleTitle =
+    title ||
+    (centerPostId || centerTag
+      ? t('graph.header.local_title')
+      : t('graph.header.global_title'));
+
   return (
     <>
       {renderGraphWorkspace(false)}
 
-      {isExpandedModal && (
-        <Portal>
-          <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4 md:p-8">
-            <div className="w-full max-w-6xl">{renderGraphWorkspace(true)}</div>
-          </div>
-        </Portal>
-      )}
+      <Dialog open={isExpandedModal} onOpenChange={setIsExpandedModal}>
+        <DialogContent
+          hideCloseButton
+          className="max-w-6xl w-[calc(100%-2rem)] border-0 bg-transparent p-0 shadow-none overflow-visible"
+        >
+          <DialogTitle className="sr-only">{graphAccessibleTitle}</DialogTitle>
+          <DialogDescription className="sr-only">
+            {t('graph.header.stats', {
+              nodes: filteredGraph.nodes.length,
+              edges: filteredGraph.edges.length,
+            })}
+          </DialogDescription>
+          {renderGraphWorkspace(true)}
+        </DialogContent>
+      </Dialog>
     </>
   );
 };

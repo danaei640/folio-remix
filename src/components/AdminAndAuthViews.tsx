@@ -1471,8 +1471,10 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
                           </span>
                         </div>
                         <div className="flex items-center gap-2">
-                          <button
+                          <Button
                             type="button"
+                            variant="outline"
+                            size="xs"
                             onClick={() => {
                               if (isEditingThis) {
                                 setEditingTagId(null);
@@ -1481,41 +1483,44 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
                                 setEditingTagDesc(tagItem.description || '');
                               }
                             }}
-                            className="px-2 py-0.5 rounded border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#0B111E] text-[11px] text-[#1E40AF] dark:text-[#38BDF8] hover:border-[#1E40AF]"
+                            className="h-6 px-2 text-[11px] text-[#1E40AF] dark:text-[#38BDF8]"
                           >
                             {isEditingThis ? t('common.cancel') : t('common.edit')}
-                          </button>
-                          <button
+                          </Button>
+                          <Button
                             type="button"
+                            variant="ghost"
+                            size="iconSm"
                             onClick={() => handleDeleteTag(tagItem.id)}
-                            className="text-[#64748B] hover:text-red-600 px-1"
+                            className="h-6 w-6 text-muted-foreground hover:text-destructive"
                             title={t('common.delete')}
+                            aria-label={t('common.delete')}
                           >
                             ×
-                          </button>
+                          </Button>
                         </div>
                       </div>
 
                       {isEditingThis ? (
                         <div className="space-y-2 pt-1">
-                          <textarea
+                          <Textarea
                             rows={2}
                             value={editingTagDesc}
                             onChange={(e) => setEditingTagDesc(e.target.value)}
-                            className="w-full p-2 rounded-lg border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#0B111E] text-xs leading-relaxed"
+                            className="min-h-[60px] p-2 bg-background text-xs leading-relaxed"
                           />
                           <div className="flex justify-end">
-                            <button
+                            <Button
                               type="button"
+                              size="xs"
                               onClick={() => handleSaveTagDescription(tagItem.id)}
-                              className="px-3 py-1 rounded-lg bg-[#1E40AF] text-white text-xs font-medium hover:bg-[#1E3A8A]"
                             >
                               {t('common.save')}
-                            </button>
+                            </Button>
                           </div>
                         </div>
                       ) : (
-                        <p className="text-[11px] text-[#475569] dark:text-[#94A3B8] leading-relaxed">
+                        <p className="text-[11px] text-text-secondary leading-relaxed">
                           {tagItem.description || '—'}
                         </p>
                       )}

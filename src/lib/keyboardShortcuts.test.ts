@@ -46,6 +46,12 @@ describe('keyboardShortcuts', () => {
     expect(matchGlobalShortcut({ key: 'ی', code: 'KeyD', altKey: true, target: { tagName: 'BODY' } })).toBe(
       'TOGGLE_THEME'
     );
+    expect(matchGlobalShortcut({ key: 'k', ctrlKey: true, target: { tagName: 'INPUT' } })).toBe(
+      'OPEN_COMMAND_PALETTE'
+    );
+    expect(matchGlobalShortcut({ key: 'ن', code: 'KeyK', metaKey: true, target: { tagName: 'BODY' } })).toBe(
+      'OPEN_COMMAND_PALETTE'
+    );
   });
 
   it('matches knowledge graph keyboard navigation shortcuts cleanly', () => {

@@ -136,6 +136,8 @@ export interface PostRecord {
   blockCount?: number;
   inlineTags?: string[];
   inlineTagCounts?: Record<string, number>;
+  outgoingWikiLinks?: string[];
+  outgoingWikiSnippets?: Record<string, string>;
   obsidianFolder?: string | null;
   authorId: string;
   authorName: string;

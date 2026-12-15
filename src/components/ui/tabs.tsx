@@ -41,7 +41,7 @@ export const TabsContent = React.forwardRef<
   <TabsPrimitive.Content
     ref={ref}
     className={cn(
-      'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-lg',
+      'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-lg folio-tab-anim',
       className
     )}
     {...props}

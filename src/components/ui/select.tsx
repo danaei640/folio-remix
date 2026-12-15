@@ -37,7 +37,7 @@ export const SelectContent = React.forwardRef<
       dir="rtl"
       position={position}
       className={cn(
-        'relative z-50 max-h-72 min-w-[8rem] overflow-hidden rounded-lg border border-border bg-popover text-popover-foreground shadow-xl font-sans-ui',
+        'relative z-50 max-h-72 min-w-[8rem] overflow-hidden rounded-lg border border-border bg-popover text-popover-foreground shadow-xl font-sans-ui folio-popover-anim',
         position === 'popper' && 'translate-y-1',
         className
       )}

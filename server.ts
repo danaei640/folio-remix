@@ -62,7 +62,18 @@ import type {
 
 export { ensureSystemDefaults, seedMockData };
 
-const PORT = parseInt(process.env.PORT || '3000', 10);
+function readCliArg(flag: string): string | undefined {
+  const idx = process.argv.indexOf(flag);
+  if (idx !== -1 && idx + 1 < process.argv.length) {
+    return process.argv[idx + 1];
+  }
+  const prefixed = process.argv.find((arg) => arg.startsWith(`${flag}=`));
+  return prefixed ? prefixed.slice(flag.length + 1) : undefined;
+}
+
+const parsedPort = parseInt(readCliArg('--port') || process.env.PORT || '3000', 10);
+const PORT = Number.isFinite(parsedPort) && parsedPort > 0 ? parsedPort : 3000;
+const HOST = readCliArg('--host') || process.env.HOST || '0.0.0.0';
 
 // ============================================================================
 // 4. HELPER QUERIES TO HYDRATE POSTS & MEDIA ASSETS
@@ -215,13 +226,60 @@ function hydratePostRows(
       : 0;
 
     const inlineTagCounts: Record<string, number> = {};
+    const outgoingWikiLinksSet = new Set<string>();
+    const outgoingWikiSnippets: Record<string, string> = {};
     if (includeMeta) {
+      const scanTexts: string[] = [];
       for (const block of parsedBlocks) {
         const content = typeof block?.content === 'string' ? block.content : '';
-        if (!content) continue;
-        for (const match of content.matchAll(/(?:^|\s)#([a-zA-Z0-9_\u0600-\u06FF-]+)/g)) {
-          const tagName = match[1];
-          if (tagName) inlineTagCounts[tagName] = (inlineTagCounts[tagName] || 0) + 1;
+        if (content) {
+          scanTexts.push(content);
+          for (const match of content.matchAll(/(?:^|\s)#([a-zA-Z0-9_\u0600-\u06FF-]+)/g)) {
+            const tagName = match[1];
+            if (tagName) inlineTagCounts[tagName] = (inlineTagCounts[tagName] || 0) + 1;
+          }
+        }
+        if (typeof block?.calloutTitle === 'string' && block.calloutTitle) {
+          scanTexts.push(block.calloutTitle);
+        }
+        if (Array.isArray(block?.listItems)) {
+          for (const li of block.listItems) {
+            if (typeof li?.text === 'string' && li.text) scanTexts.push(li.text);
+          }
+        }
+        if (Array.isArray(block?.tableRows)) {
+          for (const row of block.tableRows) {
+            if (Array.isArray(row)) {
+              for (const cell of row) {
+                if (typeof cell === 'string' && cell) scanTexts.push(cell);
+              }
+            }
+          }
+        }
+      }
+      if (typeof fields.resources === 'string' && fields.resources) {
+        scanTexts.push(fields.resources);
+      }
+      for (const segment of scanTexts) {
+        const cleanSegment = segment.replace(/\s+/g, ' ').trim();
+        for (const wm of cleanSegment.matchAll(/(?<!!)\[\[([^[\]]+)\]\]/g)) {
+          const inner = (wm[1] || '').trim();
+          if (!inner) continue;
+          const targetPart = inner.split('|')[0].split('#')[0].trim();
+          if (!targetPart) continue;
+          outgoingWikiLinksSet.add(targetPart);
+          if (!outgoingWikiSnippets[targetPart]) {
+            const idx = wm.index ?? 0;
+            if (cleanSegment.length <= 160) {
+              outgoingWikiSnippets[targetPart] = cleanSegment;
+            } else {
+              const start = Math.max(0, idx - 55);
+              const end = Math.min(cleanSegment.length, idx + wm[0].length + 85);
+              outgoingWikiSnippets[targetPart] = `${start > 0 ? '…' : ''}${cleanSegment
+                .slice(start, end)
+                .trim()}${end < cleanSegment.length ? '…' : ''}`;
+            }
+          }
         }
       }
     }
@@ -240,6 +298,8 @@ function hydratePostRows(
       blockCount: includeMeta ? parsedBlocks.length : 0,
       inlineTags: includeMeta ? Object.keys(inlineTagCounts) : [],
       inlineTagCounts,
+      outgoingWikiLinks: includeMeta ? Array.from(outgoingWikiLinksSet) : [],
+      outgoingWikiSnippets: includeMeta ? outgoingWikiSnippets : {},
       obsidianFolder: r.obsidian_folder,
       authorId: r.author_id,
       authorName: r.author_name,
@@ -3660,6 +3720,33 @@ export function createFolioApiApp() {
     })
   );
 
+  // Centralized JSON error handler (malformed JSON payloads & unexpected route exceptions)
+  app.use((err: unknown, req: Request, res: Response, next: NextFunction) => {
+    if (res.headersSent) {
+      next(err);
+      return;
+    }
+    const statusErr = err as { status?: number; statusCode?: number; type?: string; message?: string };
+    const status =
+      typeof statusErr?.status === 'number'
+        ? statusErr.status
+        : typeof statusErr?.statusCode === 'number'
+          ? statusErr.statusCode
+          : 500;
+    if (req.path.startsWith('/api/')) {
+      res.status(status).json({
+        error:
+          statusErr?.type === 'entity.parse.failed'
+            ? 'Invalid JSON request payload'
+            : status >= 500
+              ? 'Internal server error'
+              : statusErr?.message || 'Request failed',
+      });
+      return;
+    }
+    next(err);
+  });
+
   return app;
 }
 
@@ -3681,11 +3768,19 @@ async function startServer() {
     });
   }
 
-  app.listen(PORT, '0.0.0.0', () => {
-    console.log(`Folio Full-Stack Server listening on http://localhost:${PORT}`);
+  const server = app.listen(PORT, HOST, () => {
+    console.log(`Folio Full-Stack Server listening on http://${HOST === '0.0.0.0' ? 'localhost' : HOST}:${PORT}`);
+  });
+
+  server.on('error', (err: NodeJS.ErrnoException) => {
+    console.error(`Folio server failed to bind ${HOST}:${PORT}:`, err.message);
+    process.exit(1);
   });
 }
 
 if (process.env.FOLIO_TEST_MODE !== '1') {
-  startServer();
+  startServer().catch((err: unknown) => {
+    console.error('Folio server startup failed:', err);
+    process.exit(1);
+  });
 }

@@ -28,6 +28,20 @@ import {
 import { apiFetch, formatDateShort } from '../lib/utils';
 import { t, toPersianDigits } from '../lib/i18n';
 import { LoadMoreButton, useLoadMore } from './Pagination';
+import { usePrefersReducedMotion } from './MotionPrimitives';
+import { computeListItemMotionProps } from '../lib/motion';
+import { useTagsDirectoryController } from '../logic/controllers/useTagsDirectoryController';
+import { Button } from './ui/button';
+import { Card } from './ui/card';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from './ui/dropdown-menu';
+import { Input } from './ui/input';
+import { Tabs, TabsList, TabsTrigger } from './ui/tabs';
+import { Textarea } from './ui/textarea';
 
 export {
   countTagMentionsInText,
@@ -90,139 +104,83 @@ interface TagsDirectoryViewProps {
   onBackToPosts: () => void;
 }
 
-const TAGS_PAGE_SIZE = 24;
-
 export const TagsDirectoryView: React.FC<TagsDirectoryViewProps> = ({
   onOpenTag,
   onBackToPosts,
 }) => {
-  const [filterQuery, setFilterQuery] = useState('');
-  const [debouncedQuery, setDebouncedQuery] = useState('');
-  const [sortBy, setSortBy] = useState<TagDirectorySortMode>('PASSAGES');
-  const [items, setItems] = useState<TagDirectoryEntryDTO[]>([]);
-  const [page, setPage] = useState(1);
-  const [total, setTotal] = useState(0);
-  const [totalTags, setTotalTags] = useState(0);
-  const [loading, setLoading] = useState(true);
-  const [loadingMore, setLoadingMore] = useState(false);
-  const requestSeqRef = useRef(0);
-
-  useEffect(() => {
-    const timer = window.setTimeout(() => {
-      setDebouncedQuery(filterQuery.trim());
-    }, 220);
-    return () => window.clearTimeout(timer);
-  }, [filterQuery]);
-
-  const loadDirectoryPage = useCallback(
-    async (targetPage: number, append: boolean) => {
-      const seq = ++requestSeqRef.current;
-      if (append) setLoadingMore(true);
-      else setLoading(true);
-      try {
-        const res = await fetchTagsDirectory({
-          q: debouncedQuery,
-          sort: sortBy,
-          page: targetPage,
-          pageSize: TAGS_PAGE_SIZE,
-        });
-        if (seq !== requestSeqRef.current) return;
-        setItems((prev) => {
-          if (!append) return res.items;
-          const seen = new Set(prev.map((item) => item.id));
-          return [...prev, ...res.items.filter((item) => !seen.has(item.id))];
-        });
-        setPage(res.pagination.page);
-        setTotal(res.pagination.total);
-        setTotalTags(res.totalTags);
-      } catch {
-        if (seq === requestSeqRef.current && !append) {
-          setItems([]);
-          setTotal(0);
-        }
-      } finally {
-        if (seq === requestSeqRef.current) {
-          setLoading(false);
-          setLoadingMore(false);
-        }
-      }
-    },
-    [debouncedQuery, sortBy]
-  );
-
-  useEffect(() => {
-    void loadDirectoryPage(1, false);
-  }, [loadDirectoryPage]);
-
-  const remaining = Math.max(0, total - items.length);
-  const hasMore = remaining > 0;
+  const reducedMotion = usePrefersReducedMotion();
+  const {
+    filterQuery,
+    setFilterQuery,
+    debouncedQuery,
+    sortBy,
+    setSortBy,
+    items,
+    totalTags,
+    loading,
+    loadingMore,
+    remaining,
+    hasMore,
+    loadMore,
+  } = useTagsDirectoryController();
 
   return (
     <div className="max-w-6xl mx-auto px-6 py-8 sm:py-10 space-y-8 font-sans-ui" dir="rtl">
       {/* Header Banner */}
-      <section className="rounded-xl border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F1F5F9] dark:bg-[#111A2E] p-6 sm:p-8 space-y-5">
+      <section className="rounded-xl border border-border bg-surface p-6 sm:p-8 space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="space-y-2 max-w-3xl">
             <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#1E40AF] dark:text-[#38BDF8]">
               <Hash className="w-3.5 h-3.5" />
               <span>{t('tags.index.eyebrow')}</span>
             </div>
-            <h1 className="text-2xl sm:text-4xl font-serif-display font-black text-[#0F172A] dark:text-[#F8FAFC] leading-tight">
+            <h1 className="text-2xl sm:text-4xl font-serif-display font-black text-foreground leading-tight">
               {t('tags.index.title')}
             </h1>
-            <p className="font-serif-prose text-sm sm:text-base text-[#334155] dark:text-[#CBD5E1] leading-relaxed">
+            <p className="font-serif-prose text-sm sm:text-base text-text-secondary leading-relaxed">
               {t('tags.index.subtitle')}
             </p>
           </div>
 
-          <button
+          <Button
             type="button"
+            variant="outline"
+            size="sm"
             onClick={onBackToPosts}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#0B111E] text-xs font-medium text-[#0F172A] dark:text-[#F1F5F9] hover:border-[#1E40AF] dark:hover:border-[#38BDF8] transition-colors whitespace-nowrap shrink-0 self-start"
+            className="bg-background self-start"
           >
             <ArrowRight className="w-3.5 h-3.5" />
             <span>{t('reader.back_to_posts')}</span>
-          </button>
+          </Button>
         </div>
 
         {/* Search & Sort Controls */}
-        <div className="pt-4 border-t border-[#E2E8F0] dark:border-[#1E293B] flex flex-wrap items-center justify-between gap-4">
+        <div className="pt-4 border-t border-border flex flex-wrap items-center justify-between gap-4">
           <div className="relative flex-1 min-w-[240px] max-w-md">
-            <Search className="w-4 h-4 text-[#64748B] absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-            <input
+            <Search className="w-4 h-4 text-muted-foreground absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Input
               type="text"
               value={filterQuery}
               onChange={(e) => setFilterQuery(e.target.value)}
               placeholder={t('tags.index.search_placeholder')}
               aria-label={t('tags.index.search_placeholder')}
-              className="w-full pr-10 pl-3 py-2 rounded-lg border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#0B111E] text-xs focus:outline-none focus:border-[#1E40AF] dark:focus:border-[#38BDF8]"
+              className="h-9 pr-10 pl-3 bg-background text-xs"
             />
           </div>
 
           <div className="flex items-center gap-2 text-xs">
-            <span className="text-[#64748B] dark:text-[#94A3B8]">{t('tags.index.sort_label')}</span>
-            <div className="flex items-center gap-1 p-1 rounded-lg bg-[#E2E8F0]/70 dark:bg-[#1E293B]">
-              {(
-                [
-                  { id: 'PASSAGES', label: t('tags.index.sort_passages') },
-                  { id: 'POSTS', label: t('tags.index.sort_posts') },
-                  { id: 'ALPHA', label: t('tags.index.sort_alpha') },
-                ] as const
-              ).map((opt) => (
-                <button
-                  key={opt.id}
-                  type="button"
-                  onClick={() => setSortBy(opt.id)}
-                  className={`px-3 py-1 rounded-md text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
-                    sortBy === opt.id
-                      ? 'bg-[#F8FAFC] dark:bg-[#0B111E] text-[#1E40AF] dark:text-[#38BDF8] shadow-2xs'
-                      : 'text-[#64748B] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-white'
-                  }`}
-                >
-                  {opt.label}
-                </button>
-              ))}
-            </div>
+            <span className="text-muted-foreground">{t('tags.index.sort_label')}</span>
+            <Tabs
+              dir="rtl"
+              value={sortBy}
+              onValueChange={(value) => setSortBy(value as TagDirectorySortMode)}
+            >
+              <TabsList>
+                <TabsTrigger value="PASSAGES">{t('tags.index.sort_passages')}</TabsTrigger>
+                <TabsTrigger value="POSTS">{t('tags.index.sort_posts')}</TabsTrigger>
+                <TabsTrigger value="ALPHA">{t('tags.index.sort_alpha')}</TabsTrigger>
+              </TabsList>
+            </Tabs>
           </div>
         </div>
       </section>
@@ -246,68 +204,71 @@ export const TagsDirectoryView: React.FC<TagsDirectoryViewProps> = ({
             </p>
           </div>
           <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
-            <button
-              type="button"
-              onClick={onBackToPosts}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#1E40AF] text-white text-xs font-semibold hover:bg-[#1E3A8A] transition-colors shadow-xs"
-            >
+            <Button type="button" onClick={onBackToPosts} className="rounded-xl font-semibold">
               <ArrowRight className="w-3.5 h-3.5" />
               <span>{t('reader.back_to_posts')}</span>
-            </button>
+            </Button>
           </div>
         </div>
       ) : items.length === 0 ? (
-        <div className="py-16 px-6 text-center rounded-xl border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F1F5F9]/40 dark:bg-[#111A2E]/40 space-y-3 font-sans-ui max-w-lg mx-auto my-6">
-          <Search className="w-7 h-7 text-[#64748B] mx-auto opacity-60" />
-          <h3 className="text-base font-serif-display font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
+        <div className="py-16 px-6 text-center rounded-xl border border-border bg-surface/40 space-y-3 font-sans-ui max-w-lg mx-auto my-6">
+          <Search className="w-7 h-7 text-muted-foreground mx-auto opacity-60" />
+          <h3 className="text-base font-serif-display font-semibold text-foreground">
             {t('tags.empty_search.title')}
           </h3>
-          <p className="text-xs text-[#64748B] dark:text-[#94A3B8]">
-            {t('tags.empty_search.desc')}
-          </p>
-          <button
-            type="button"
-            onClick={() => setFilterQuery('')}
-            className="px-4 py-2 rounded-md bg-[#1E40AF] text-white text-xs font-medium hover:bg-[#1E3A8A]"
-          >
+          <p className="text-xs text-muted-foreground">{t('tags.empty_search.desc')}</p>
+          <Button type="button" size="sm" onClick={() => setFilterQuery('')}>
             {t('tags.empty_search.clear')}
-          </button>
+          </Button>
         </div>
       ) : (
         <>
           <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {items.map((tag) => (
-              <article
+            {items.map((tag, idx) => {
+              const itemMotion = computeListItemMotionProps(idx, {
+                reducedMotion,
+              });
+              return (
+              <Card
                 key={tag.id}
+                role="link"
+                tabIndex={0}
+                style={itemMotion.style}
                 onClick={() => onOpenTag(tag.name)}
-                className="group cursor-pointer rounded-xl border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#111A2E] hover:border-[#1E40AF] dark:hover:border-[#38BDF8] p-6 transition-all flex flex-col justify-between gap-5 shadow-2xs"
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    onOpenTag(tag.name);
+                  }
+                }}
+                className={`group cursor-pointer hover:border-[#1E40AF] dark:hover:border-[#38BDF8] p-6 transition-all flex flex-col justify-between gap-5 shadow-2xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${itemMotion.className}`}
               >
                 <div className="space-y-3">
-                  <div className="flex items-center justify-between gap-2 text-xs text-[#64748B] dark:text-[#94A3B8]">
+                  <div className="flex items-center justify-between gap-2 text-xs text-muted-foreground">
                     <span>
                       {t('tags.index.card_stats', {
                         passages: tag.passageCount,
                         posts: tag.sourcePostCount,
                       })}
                     </span>
-                    <ArrowUpRight className="w-4 h-4 text-[#64748B] group-hover:text-[#1E40AF] dark:group-hover:text-[#38BDF8] transition-colors" />
+                    <ArrowUpRight className="w-4 h-4 text-muted-foreground group-hover:text-[#1E40AF] dark:group-hover:text-[#38BDF8] transition-colors" />
                   </div>
 
-                  <h2 className="text-xl sm:text-2xl font-serif-display font-bold text-[#0F172A] dark:text-[#F8FAFC] group-hover:text-[#1E40AF] dark:group-hover:text-[#38BDF8] transition-colors">
+                  <h2 className="text-xl sm:text-2xl font-serif-display font-bold text-foreground group-hover:text-[#1E40AF] dark:group-hover:text-[#38BDF8] transition-colors">
                     #{tag.name}
                   </h2>
 
-                  <p className="font-serif-prose text-sm text-[#334155] dark:text-[#CBD5E1] leading-relaxed line-clamp-3">
+                  <p className="font-serif-prose text-sm text-text-secondary leading-relaxed line-clamp-3">
                     {toPersianDigits(
                       tag.description || t('tags.index.default_desc', { tag: tag.name })
                     )}
                   </p>
                 </div>
 
-                <div className="pt-4 border-t border-[#E2E8F0] dark:border-[#1E293B] space-y-3">
+                <div className="pt-4 border-t border-border space-y-3">
                   {tag.relatedTags.length > 0 && (
                     <div
-                      className="flex flex-wrap items-center gap-1.5 text-[11px] text-[#64748B] dark:text-[#94A3B8]"
+                      className="flex flex-wrap items-center gap-1.5 text-[11px] text-muted-foreground"
                       onClick={(e) => e.stopPropagation()}
                     >
                       <span>{t('tags.index.co_occurring')}</span>
@@ -316,7 +277,7 @@ export const TagsDirectoryView: React.FC<TagsDirectoryViewProps> = ({
                           key={rt}
                           type="button"
                           onClick={() => onOpenTag(rt)}
-                          className="text-[#475569] dark:text-[#94A3B8] hover:text-[#1E40AF] dark:hover:text-[#38BDF8] hover:underline"
+                          className="text-text-secondary hover:text-[#1E40AF] dark:hover:text-[#38BDF8] hover:underline cursor-pointer"
                         >
                           #{rt}
                         </button>
@@ -329,14 +290,15 @@ export const TagsDirectoryView: React.FC<TagsDirectoryViewProps> = ({
                     <ArrowLeft className="w-3.5 h-3.5" />
                   </div>
                 </div>
-              </article>
-            ))}
+              </Card>
+              );
+            })}
           </section>
           <LoadMoreButton
             hasMore={hasMore}
             remaining={remaining}
             loading={loadingMore}
-            onClick={() => void loadDirectoryPage(page + 1, true)}
+            onClick={loadMore}
           />
         </>
       )}
@@ -372,7 +334,6 @@ export const TagSynthesizedArticleView: React.FC<TagSynthesizedArticleViewProps>
 
   const [readerDirection, setReaderDirection] = useState<TextDirection>('RTL');
   const [readerJustify, setReaderJustify] = useState<boolean>(true);
-  const [moreMenuOpen, setMoreMenuOpen] = useState<boolean>(false);
   const [sortMode, setSortMode] = useState<TagSynthesisSortMode>('NEWEST');
   const [scrollProgress, setScrollProgress] = useState<number>(0);
 
@@ -509,12 +470,7 @@ export const TagSynthesizedArticleView: React.FC<TagSynthesizedArticleViewProps>
   };
 
   return (
-    <div
-      className="relative pb-24"
-      onClick={() => {
-        if (moreMenuOpen) setMoreMenuOpen(false);
-      }}
-    >
+    <div className="relative pb-24">
       {/* Thin Reading Progress Bar */}
       <div className="fixed top-0 left-0 right-0 z-40 h-0.5 bg-transparent pointer-events-none">
         <div
@@ -524,90 +480,98 @@ export const TagSynthesizedArticleView: React.FC<TagSynthesizedArticleViewProps>
       </div>
 
       {/* Reader Utility Ribbon */}
-      <div className="border-b border-[#E2E8F0] dark:border-[#1E293B] bg-[#F1F5F9]/70 dark:bg-[#111A2E]/70 px-6 py-2.5">
+      <div className="border-b border-border bg-surface/70 px-6 py-2.5">
         <div className="max-w-4xl mx-auto flex flex-wrap items-center justify-between gap-4 font-sans-ui">
-          <div className="flex items-center gap-3 text-xs">
-            <button
+          <div className="flex items-center gap-2 text-xs">
+            <Button
               type="button"
+              variant="ghost"
+              size="xs"
               onClick={onBackToTags}
-              className="inline-flex items-center gap-1.5 font-medium text-[#475569] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-white transition-colors whitespace-nowrap shrink-0"
+              className="gap-1.5 text-text-secondary hover:text-foreground px-2"
             >
               <ArrowRight className="w-3.5 h-3.5" />
               <span>{t('tags.detail.back_tags')}</span>
-            </button>
-            <span aria-hidden="true" className="text-[#64748B]">
+            </Button>
+            <span aria-hidden="true" className="text-muted-foreground">
               •
             </span>
-            <button
+            <Button
               type="button"
+              variant="ghost"
+              size="xs"
               onClick={onBackToPosts}
-              className="font-medium text-[#64748B] hover:text-[#0F172A] dark:hover:text-white transition-colors whitespace-nowrap shrink-0"
+              className="text-muted-foreground hover:text-foreground px-2"
             >
               {t('tags.detail.back_posts')}
-            </button>
+            </Button>
           </div>
 
           <div className="flex items-center gap-2">
             {isAdmin && (
-              <button
+              <Button
                 type="button"
+                variant="outline"
+                size="xs"
                 onClick={() => setIsEditingDescription((v) => !v)}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#0B111E] text-xs font-medium text-[#1E40AF] dark:text-[#38BDF8] hover:border-[#1E40AF] transition-colors whitespace-nowrap shrink-0"
+                className="gap-1.5 bg-background text-[#1E40AF] dark:text-[#38BDF8]"
               >
                 <Edit3 className="w-3.5 h-3.5" />
                 <span>{t('tags.detail.edit_overview')}</span>
-              </button>
+              </Button>
             )}
 
-            <div className="relative" onClick={(e) => e.stopPropagation()}>
-              <button
-                type="button"
-                onClick={() => setMoreMenuOpen((v) => !v)}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#0B111E] text-xs font-medium text-[#0F172A] dark:text-[#F1F5F9] hover:border-[#1E40AF] transition-colors"
-              >
-                <MoreHorizontal className="w-3.5 h-3.5 text-[#1E40AF] dark:text-[#38BDF8]" />
-                <span>{t('tags.detail.reading_options')}</span>
-              </button>
-
-              {moreMenuOpen && (
-                <div className="absolute left-0 top-full mt-1.5 z-50 w-56 rounded-lg border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#111A2E] shadow-2xl p-1.5 text-xs space-y-1">
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setReaderDirection((prev) => (prev === 'RTL' ? 'LTR' : 'RTL'))
-                    }
-                    className="w-full px-2.5 py-2 rounded hover:bg-[#E2E8F0] dark:hover:bg-[#1E293B] flex items-center justify-between"
-                  >
-                    <span className="flex items-center gap-2">
-                      <Languages className="w-3.5 h-3.5 text-[#1E40AF] dark:text-[#38BDF8]" />
-                      <span>{t('tags.detail.text_direction')}</span>
-                    </span>
-                    <span className="font-semibold text-[#1E40AF] dark:text-[#38BDF8]">
-                      {readerDirection === 'RTL'
-                        ? t('reader.direction_rtl')
-                        : t('reader.direction_ltr')}
-                    </span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setReaderJustify((prev) => !prev)}
-                    className="w-full px-2.5 py-2 rounded hover:bg-[#E2E8F0] dark:hover:bg-[#1E293B] flex items-center justify-between"
-                  >
-                    <span className="flex items-center gap-2">
-                      {readerJustify ? (
-                        <AlignJustify className="w-3.5 h-3.5 text-[#1E40AF] dark:text-[#38BDF8]" />
-                      ) : (
-                        <AlignLeft className="w-3.5 h-3.5 text-[#64748B]" />
-                      )}
-                      <span>{t('reader.justify_on')}</span>
-                    </span>
-                    <span className="font-semibold">
-                      {readerJustify ? t('common.active') : t('common.inactive')}
-                    </span>
-                  </button>
-                </div>
-              )}
-            </div>
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="xs"
+                  className="gap-1.5 bg-background"
+                >
+                  <MoreHorizontal className="w-3.5 h-3.5 text-[#1E40AF] dark:text-[#38BDF8]" />
+                  <span>{t('tags.detail.reading_options')}</span>
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="start" className="w-56">
+                <DropdownMenuItem
+                  onSelect={(e) => {
+                    e.preventDefault();
+                    setReaderDirection((prev) => (prev === 'RTL' ? 'LTR' : 'RTL'));
+                  }}
+                  className="justify-between"
+                >
+                  <span className="flex items-center gap-2">
+                    <Languages className="w-3.5 h-3.5 text-[#1E40AF] dark:text-[#38BDF8]" />
+                    <span>{t('tags.detail.text_direction')}</span>
+                  </span>
+                  <span className="font-semibold text-[#1E40AF] dark:text-[#38BDF8]">
+                    {readerDirection === 'RTL'
+                      ? t('reader.direction_rtl')
+                      : t('reader.direction_ltr')}
+                  </span>
+                </DropdownMenuItem>
+                <DropdownMenuItem
+                  onSelect={(e) => {
+                    e.preventDefault();
+                    setReaderJustify((prev) => !prev);
+                  }}
+                  className="justify-between"
+                >
+                  <span className="flex items-center gap-2">
+                    {readerJustify ? (
+                      <AlignJustify className="w-3.5 h-3.5 text-[#1E40AF] dark:text-[#38BDF8]" />
+                    ) : (
+                      <AlignLeft className="w-3.5 h-3.5 text-muted-foreground" />
+                    )}
+                    <span>{t('reader.justify_on')}</span>
+                  </span>
+                  <span className="font-semibold">
+                    {readerJustify ? t('common.active') : t('common.inactive')}
+                  </span>
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
           </div>
         </div>
       </div>
@@ -656,47 +620,44 @@ export const TagSynthesizedArticleView: React.FC<TagSynthesizedArticleViewProps>
           {isEditingDescription ? (
             <form
               onSubmit={handleSaveTagDescription}
-              className="p-4 rounded-lg border border-[#1E40AF] bg-[#F1F5F9] dark:bg-[#111A2E] space-y-3 font-sans-ui"
+              className="p-4 rounded-lg border border-[#1E40AF] bg-surface space-y-3 font-sans-ui"
             >
               <div className="flex items-center justify-between text-xs">
                 <span className="font-semibold text-[#1E40AF] dark:text-[#38BDF8]">
                   {t('tags.detail.edit_overview')} (#{activeTagName})
                 </span>
               </div>
-              <textarea
+              <Textarea
                 rows={3}
                 value={descriptionDraft}
                 onChange={(e) => setDescriptionDraft(e.target.value)}
                 placeholder={t('tags.detail.overview_placeholder')}
-                className="w-full p-3 rounded border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#0B111E] text-sm font-serif-prose leading-relaxed focus:outline-none focus:border-[#1E40AF]"
+                className="bg-background text-sm font-serif-prose leading-relaxed"
               />
               <div className="flex items-center justify-end gap-2">
-                <button
+                <Button
                   type="button"
+                  variant="ghost"
+                  size="sm"
                   onClick={() => setIsEditingDescription(false)}
-                  className="px-3 py-1.5 rounded text-xs text-[#64748B] hover:text-[#0F172A]"
                 >
                   {t('common.cancel')}
-                </button>
-                <button
-                  type="submit"
-                  disabled={savingDescription}
-                  className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded bg-[#1E40AF] text-white text-xs font-medium hover:bg-[#1E3A8A] disabled:opacity-50"
-                >
+                </Button>
+                <Button type="submit" size="sm" disabled={savingDescription}>
                   <Check className="w-3.5 h-3.5" />
                   <span>
                     {savingDescription ? t('common.saving') : t('tags.detail.save_overview')}
                   </span>
-                </button>
+                </Button>
               </div>
             </form>
           ) : (
             (tagMeta.description || descriptionDraft) && (
-              <div className="p-5 rounded-lg border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F1F5F9]/85 dark:bg-[#111A2E] space-y-1.5">
+              <div className="p-5 rounded-lg border border-border bg-surface/85 space-y-1.5">
                 <div className="text-[11px] text-[#1E40AF] dark:text-[#38BDF8] font-sans-ui font-semibold">
                   {t('tags.detail.overview_heading')}
                 </div>
-                <p className="text-base sm:text-lg font-serif-prose text-[#1E293B] dark:text-[#E2E8F0] leading-relaxed">
+                <p className="text-base sm:text-lg font-serif-prose text-foreground leading-relaxed">
                   {toPersianDigits(tagMeta.description || descriptionDraft)}
                 </p>
               </div>
@@ -705,34 +666,23 @@ export const TagSynthesizedArticleView: React.FC<TagSynthesizedArticleViewProps>
 
           {/* Paragraph Ordering / Sort Bar */}
           <div className="pt-2 flex flex-wrap items-center justify-between gap-3 font-sans-ui text-xs">
-            <div className="flex items-center gap-2 text-[#475569] dark:text-[#94A3B8]">
+            <div className="flex items-center gap-2 text-text-secondary">
               <SlidersHorizontal className="w-3.5 h-3.5 text-[#1E40AF] dark:text-[#38BDF8]" />
               <span>{t('tags.detail.sort_passages_label')}</span>
             </div>
 
-            <div className="flex flex-wrap items-center gap-1 p-1 rounded-lg bg-[#E2E8F0]/70 dark:bg-[#1E293B]">
-              {(
-                [
-                  { id: 'NEWEST', label: t('tags.detail.sort_newest') },
-                  { id: 'OLDEST', label: t('tags.detail.sort_oldest') },
-                  { id: 'BY_POST', label: t('tags.detail.sort_by_post') },
-                  { id: 'DENSITY', label: t('tags.detail.sort_density') },
-                ] as const
-              ).map((opt) => (
-                <button
-                  key={opt.id}
-                  type="button"
-                  onClick={() => setSortMode(opt.id)}
-                  className={`px-3 py-1 rounded-md text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
-                    sortMode === opt.id
-                      ? 'bg-[#F8FAFC] dark:bg-[#0B111E] text-[#1E40AF] dark:text-[#38BDF8] shadow-2xs font-semibold'
-                      : 'text-[#64748B] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-white'
-                  }`}
-                >
-                  {opt.label}
-                </button>
-              ))}
-            </div>
+            <Tabs
+              dir="rtl"
+              value={sortMode}
+              onValueChange={(value) => setSortMode(value as TagSynthesisSortMode)}
+            >
+              <TabsList className="flex-wrap h-auto">
+                <TabsTrigger value="NEWEST">{t('tags.detail.sort_newest')}</TabsTrigger>
+                <TabsTrigger value="OLDEST">{t('tags.detail.sort_oldest')}</TabsTrigger>
+                <TabsTrigger value="BY_POST">{t('tags.detail.sort_by_post')}</TabsTrigger>
+                <TabsTrigger value="DENSITY">{t('tags.detail.sort_density')}</TabsTrigger>
+              </TabsList>
+            </Tabs>
           </div>
         </header>
 

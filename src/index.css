@@ -90,6 +90,10 @@
   --color-danger-foreground: var(--danger-foreground);
   --color-success: var(--success);
   --color-success-foreground: var(--success-foreground);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
 }
 
 :root {
@@ -392,3 +396,393 @@
   border-radius: 0.375rem;
   animation: folioHighlightPulse 2.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
+
+/* ============================================================================
+   EDITORIAL MOTION SYSTEM (GPU-composited opacity + transform only)
+   Bound to Radix [data-state="open"|"closed"|"delayed-open"|"active"] and
+   route/list/panel primitives. Uses `transform` independently of Tailwind v4's
+   `translate` centering property so modals stay pixel-centered on all sizes.
+   ============================================================================ */
+
+@keyframes folio-overlay-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes folio-overlay-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes folio-dialog-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes folio-dialog-out {
+  from {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.97) translateY(4px);
+  }
+}
+
+@keyframes folio-sheet-in-left {
+  from {
+    opacity: 0.6;
+    transform: translateX(-100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes folio-sheet-out-left {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0.6;
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes folio-sheet-in-right {
+  from {
+    opacity: 0.6;
+    transform: translateX(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes folio-sheet-out-right {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0.6;
+    transform: translateX(100%);
+  }
+}
+
+@keyframes folio-sheet-in-top {
+  from {
+    opacity: 0.6;
+    transform: translateY(-100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes folio-sheet-out-top {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0.6;
+    transform: translateY(-100%);
+  }
+}
+
+@keyframes folio-sheet-in-bottom {
+  from {
+    opacity: 0.6;
+    transform: translateY(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes folio-sheet-out-bottom {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0.6;
+    transform: translateY(100%);
+  }
+}
+
+@keyframes folio-popover-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translate3d(var(--folio-slide-x, 0px), var(--folio-slide-y, -4px), 0);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes folio-popover-out {
+  from {
+    opacity: 1;
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.97) translate3d(var(--folio-slide-x, 0px), var(--folio-slide-y, -3px), 0);
+  }
+}
+
+@keyframes folio-route-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes folio-tab-enter {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes folio-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes folio-panel-out {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+@keyframes folio-banner-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes folio-banner-out {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@keyframes folio-list-item-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Backdrop overlays (Dialog, AlertDialog, Sheet) */
+.folio-overlay-anim[data-state='open'] {
+  animation: folio-overlay-in 160ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.folio-overlay-anim[data-state='closed'] {
+  animation: folio-overlay-out 130ms ease-in forwards;
+}
+
+/* Modal dialog panels (Dialog, AlertDialog) */
+.folio-dialog-anim[data-state='open'] {
+  animation: folio-dialog-in 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.folio-dialog-anim[data-state='closed'] {
+  animation: folio-dialog-out 130ms ease-in forwards;
+}
+
+/* Side-aware Sheet / Drawer panels */
+.folio-sheet-anim-left[data-state='open'] {
+  animation: folio-sheet-in-left 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.folio-sheet-anim-left[data-state='closed'] {
+  animation: folio-sheet-out-left 170ms ease-in forwards;
+}
+
+.folio-sheet-anim-right[data-state='open'] {
+  animation: folio-sheet-in-right 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.folio-sheet-anim-right[data-state='closed'] {
+  animation: folio-sheet-out-right 170ms ease-in forwards;
+}
+
+.folio-sheet-anim-top[data-state='open'] {
+  animation: folio-sheet-in-top 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.folio-sheet-anim-top[data-state='closed'] {
+  animation: folio-sheet-out-top 170ms ease-in forwards;
+}
+
+.folio-sheet-anim-bottom[data-state='open'] {
+  animation: folio-sheet-in-bottom 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.folio-sheet-anim-bottom[data-state='closed'] {
+  animation: folio-sheet-out-bottom 170ms ease-in forwards;
+}
+
+/* Floating menus, popovers, selects, tooltips */
+.folio-popover-anim[data-side='top'] {
+  --folio-slide-x: 0px;
+  --folio-slide-y: 4px;
+}
+
+.folio-popover-anim[data-side='bottom'] {
+  --folio-slide-x: 0px;
+  --folio-slide-y: -4px;
+}
+
+.folio-popover-anim[data-side='left'] {
+  --folio-slide-x: 4px;
+  --folio-slide-y: 0px;
+}
+
+.folio-popover-anim[data-side='right'] {
+  --folio-slide-x: -4px;
+  --folio-slide-y: 0px;
+}
+
+.folio-popover-anim[data-state='open'],
+.folio-popover-anim[data-state='delayed-open'],
+.folio-popover-anim[data-state='instant-open'] {
+  animation: folio-popover-in 140ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.folio-popover-anim[data-state='closed'] {
+  animation: folio-popover-out 110ms ease-in forwards;
+}
+
+/* Route viewport enter */
+.folio-route-enter {
+  animation: folio-route-enter 170ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Radix Tabs active panel enter */
+.folio-tab-anim[data-state='active'] {
+  animation: folio-tab-enter 140ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Non-Radix AnimatedPresence panels & banners */
+.folio-panel-anim[data-state='open'] {
+  animation: folio-panel-in 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.folio-panel-anim[data-state='closed'] {
+  animation: folio-panel-out 130ms ease-in forwards;
+}
+
+.folio-banner-anim[data-state='open'] {
+  animation: folio-banner-in 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.folio-banner-anim[data-state='closed'] {
+  animation: folio-banner-out 150ms ease-in forwards;
+}
+
+/* Capped list item reveal */
+.folio-list-item-enter {
+  animation: folio-list-item-enter 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* ============================================================================
+   ACCESSIBILITY: REDUCED MOTION SAFEGUARD
+   Guarantees immediate visibility (no stuck opacity: 0), disables smooth scroll,
+   and sets animation-name: none so Radix Presence unmounts immediately without
+   waiting for exit callbacks.
+   ============================================================================ */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+
+  .folio-overlay-anim,
+  .folio-dialog-anim,
+  .folio-sheet-anim-left,
+  .folio-sheet-anim-right,
+  .folio-sheet-anim-top,
+  .folio-sheet-anim-bottom,
+  .folio-popover-anim,
+  .folio-route-enter,
+  .folio-tab-anim,
+  .folio-panel-anim,
+  .folio-banner-anim,
+  .folio-list-item-enter,
+  .folio-jump-highlight {
+    animation-name: none !important;
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+

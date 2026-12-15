@@ -3,6 +3,7 @@ import { ArrowRight } from 'lucide-react';
 import type { FieldDefinition, PostRecord, TagRecord, UserRecord } from '../types/folio';
 import { fetchGraphPosts, fetchPostDetail } from '../lib/postsApi';
 import { t } from '../lib/i18n';
+import { Button } from './ui/button';
 import { PlateEditorView } from './PlateEditorView';
 
 interface StaffPostEditorLoaderProps {
@@ -59,7 +60,7 @@ export const StaffPostEditorLoader: React.FC<StaffPostEditorLoaderProps> = ({
 
   if (loading) {
     return (
-      <div className="max-w-6xl mx-auto px-6 py-16 text-center text-xs text-[#64748B] dark:text-[#94A3B8] font-sans-ui">
+      <div className="max-w-6xl mx-auto px-6 py-16 text-center text-xs text-muted-foreground font-sans-ui">
         {t('common.loading')}
       </div>
     );
@@ -68,20 +69,16 @@ export const StaffPostEditorLoader: React.FC<StaffPostEditorLoaderProps> = ({
   if (!post) {
     return (
       <div className="max-w-xl mx-auto px-6 py-20 text-center space-y-3 font-sans-ui">
-        <h1 className="text-xl font-serif-display font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
+        <h1 className="text-xl font-serif-display font-semibold text-foreground">
           {t('posts.empty.title')}
         </h1>
-        <p className="text-xs text-[#64748B] dark:text-[#94A3B8]">
+        <p className="text-xs text-muted-foreground">
           {t('posts.empty.desc')}
         </p>
-        <button
-          type="button"
-          onClick={onBackToDashboard}
-          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-[#1E40AF] text-white text-xs font-medium hover:bg-[#1E3A8A] transition-colors"
-        >
+        <Button size="sm" onClick={onBackToDashboard}>
           <ArrowRight className="w-3.5 h-3.5" />
           <span>{t('editor.action.back_to_dashboard')}</span>
-        </button>
+        </Button>
       </div>
     );
   }

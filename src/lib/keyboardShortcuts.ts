@@ -36,6 +36,9 @@ export const FOLIO_KEYBOARD_SHORTCUTS: KeyboardShortcutSpec[] = [
 
   // Block Editor
   { id: 'editor.save', category: 'editor', keys: ['Ctrl/⌘', 'S'], labelKey: 'shortcuts.editor.save' },
+  { id: 'editor.undo', category: 'editor', keys: ['Ctrl/⌘', 'Z'], labelKey: 'shortcuts.editor.undo' },
+  { id: 'editor.redo', category: 'editor', keys: ['Ctrl/⌘', 'Shift', 'Z'], labelKey: 'shortcuts.editor.redo' },
+  { id: 'editor.focus', category: 'editor', keys: ['Alt', 'Z'], labelKey: 'shortcuts.editor.focus' },
   { id: 'editor.slash', category: 'editor', keys: ['/'], labelKey: 'shortcuts.editor.slash' },
   { id: 'editor.wikilink', category: 'editor', keys: ['[['], labelKey: 'shortcuts.editor.wikilink' },
   { id: 'editor.bold', category: 'editor', keys: ['Ctrl/⌘', 'B'], labelKey: 'shortcuts.editor.bold' },
@@ -70,6 +73,7 @@ export function isEditableEventTarget(target: EventTarget | MinimalKeyTarget | n
 }
 
 export type GlobalShortcutIntent =
+  | 'OPEN_COMMAND_PALETTE'
   | 'OPEN_HELP'
   | 'NAV_POSTS'
   | 'NAV_TAGS'
@@ -88,6 +92,11 @@ export function matchGlobalShortcut(e: {
   target: EventTarget | MinimalKeyTarget | null;
 }): GlobalShortcutIntent {
   const editable = isEditableEventTarget(e.target);
+
+  // Ctrl+K or Cmd+K opens unified Command Palette from anywhere (including RTL layouts via e.code)
+  if ((e.ctrlKey || e.metaKey) && !e.altKey && (e.key.toLowerCase() === 'k' || e.code === 'KeyK')) {
+    return 'OPEN_COMMAND_PALETTE';
+  }
 
   // Ctrl+/ or Cmd+/ works anywhere; Shift+? or ? works when not typing in an input
   if ((e.ctrlKey || e.metaKey) && e.key === '/') {

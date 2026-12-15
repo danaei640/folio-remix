@@ -35,6 +35,7 @@ import { formatDateShort, formatDateTime } from '../lib/utils';
 import { t, toPersianDigits } from '../lib/i18n';
 import { exportNotesToPdf, exportNotesToMarkdown } from '../lib/notesExport';
 import { useLoadMore, LoadMoreButton } from './Pagination';
+import { AnimatedPresence } from './MotionPrimitives';
 import { Button } from './ui/button';
 import { Input } from './ui/input';
 import { Textarea } from './ui/textarea';
@@ -88,42 +89,46 @@ export const PersistentCookieBanner: React.FC<PersistentCookieBannerProps> = ({
   onAcceptConsent,
   onOpenHistoryDrawer,
 }) => {
-  if (!visitorProfile || visitorProfile.consentAccepted) {
-    return null;
-  }
+  const isVisible = Boolean(visitorProfile && !visitorProfile.consentAccepted);
 
   return (
-    <aside
-      aria-label={t('drawer.cookie.banner_title')}
-      dir="rtl"
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/95 backdrop-blur-md shadow-[0_-8px_28px_rgba(15,23,42,0.10)] px-4 sm:px-6 py-3 font-sans-ui"
+    <AnimatedPresence
+      present={isVisible}
+      variant="banner"
+      className="fixed inset-x-0 bottom-0 z-40"
     >
-      <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-        <div className="flex items-start sm:items-center gap-3 min-w-0">
-          <div className="w-8 h-8 rounded-lg border border-[#1E40AF]/20 bg-[#1E40AF]/8 text-[#1E40AF] dark:text-[#38BDF8] flex items-center justify-center shrink-0 mt-0.5 sm:mt-0">
-            <Cookie className="w-4 h-4" />
-          </div>
-          <div className="space-y-0.5 min-w-0">
-            <div className="text-xs font-semibold text-foreground">
-              {t('drawer.cookie.banner_title')}
+      <aside
+        aria-label={t('drawer.cookie.banner_title')}
+        dir="rtl"
+        className="border-t border-border bg-background/95 backdrop-blur-md shadow-[0_-8px_28px_rgba(15,23,42,0.10)] px-4 sm:px-6 py-3 font-sans-ui"
+      >
+        <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+          <div className="flex items-start sm:items-center gap-3 min-w-0">
+            <div className="w-8 h-8 rounded-lg border border-[#1E40AF]/20 bg-[#1E40AF]/8 text-[#1E40AF] dark:text-[#38BDF8] flex items-center justify-center shrink-0 mt-0.5 sm:mt-0">
+              <Cookie className="w-4 h-4" />
             </div>
-            <p className="text-[11px] sm:text-xs text-text-secondary leading-relaxed">
-              {t('drawer.cookie.banner_desc')}
-            </p>
+            <div className="space-y-0.5 min-w-0">
+              <div className="text-xs font-semibold text-foreground">
+                {t('drawer.cookie.banner_title')}
+              </div>
+              <p className="text-[11px] sm:text-xs text-text-secondary leading-relaxed">
+                {t('drawer.cookie.banner_desc')}
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-2 shrink-0 self-end sm:self-center">
+            <Button variant="outline" size="sm" onClick={onOpenHistoryDrawer}>
+              {t('drawer.cookie.manage')}
+            </Button>
+            <Button size="sm" onClick={onAcceptConsent}>
+              <Check className="w-3.5 h-3.5" />
+              <span>{t('drawer.cookie.accept')}</span>
+            </Button>
           </div>
         </div>
-
-        <div className="flex items-center gap-2 shrink-0 self-end sm:self-center">
-          <Button variant="outline" size="sm" onClick={onOpenHistoryDrawer}>
-            {t('drawer.cookie.manage')}
-          </Button>
-          <Button size="sm" onClick={onAcceptConsent}>
-            <Check className="w-3.5 h-3.5" />
-            <span>{t('drawer.cookie.accept')}</span>
-          </Button>
-        </div>
-      </div>
-    </aside>
+      </aside>
+    </AnimatedPresence>
   );
 };
 

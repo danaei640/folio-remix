@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+import React, { useState, useEffect, useRef, useCallback, useMemo, Suspense, lazy } from 'react';
 import {
   ArrowLeft,
   Save,
@@ -34,7 +34,6 @@ import {
   Quote,
   Minus,
   CheckCircle2,
-  Upload,
   FileCode,
   Users,
   ChevronDown,
@@ -48,6 +47,7 @@ import {
   Hash,
   Keyboard,
   Bug,
+  Upload,
 } from 'lucide-react';
 import type {
   CalloutVariant,
@@ -66,11 +66,61 @@ import type {
 } from '../types/folio';
 import { BlockRenderer, renderInlineObsidianContent } from './BlockRenderer';
 import { MediaGroupGrid, ImageWithFallback } from './MediaGroupAndLightbox';
-import { KnowledgeGraphView } from './KnowledgeGraphView';
-import { Portal } from './Portal';
-import { blocksToObsidianMarkdown, parseObsidianMarkdown } from '../lib/obsidianParser';
-import { apiFetch, uploadMediaFileToMinio, isVideoMedia, formatBytes } from '../lib/utils';
+import { BacklinksPanel } from './BacklinksPanel';
+import {
+  AutoResizeTextarea,
+  getCaretCoordinates,
+  computeSlashMenuPosition,
+} from './editor/caretUtils';
+import { EditorPreviewPane } from './editor/EditorPreviewPane';
+import { EditorMarkdownPane } from './editor/EditorMarkdownPane';
+import {
+  EditorMediaVaultModal,
+  type EditorMediaModalTarget,
+} from './editor/EditorMediaVaultModal';
+import { EditorWritingBar } from './editor/EditorWritingBar';
+import { blocksToObsidianMarkdown } from '../lib/obsidianParser';
+import {
+  createEditorHistory,
+  pushEditorHistory,
+  undoEditorHistory,
+  redoEditorHistory,
+  canUndoHistory,
+  canRedoHistory,
+  updateBlockInList,
+  removeBlockAt,
+  duplicateBlockAt,
+  moveBlockAt,
+  extractEditorOutline,
+  computeDocumentStats,
+} from '../lib/editorDocumentEngine';
+import { apiFetch, formatBytes, uploadMediaFileToMinio, isVideoMedia } from '../lib/utils';
 import { t, toPersianDigits } from '../lib/i18n';
+import { Badge } from './ui/badge';
+import { Button } from './ui/button';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from './ui/dropdown-menu';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from './ui/select';
+import { Tabs, TabsList, TabsTrigger } from './ui/tabs';
+
+const EMPTY_KEYWORD_OPTION = '__EMPTY__';
+
+export { getCaretCoordinates, computeSlashMenuPosition };
+
+const LazyKnowledgeGraphView = lazy(() =>
+  import('./KnowledgeGraphView').then((m) => ({ default: m.KnowledgeGraphView }))
+);
 
 interface PlateEditorViewProps {
   post: PostRecord;
@@ -110,214 +160,7 @@ const getCalloutVariants = (): {
   { variant: 'bug', label: '[!BUG]', description: t('plate.callout.bug') },
 ];
 
-const propertiesToCopy = [
-  'direction',
-  'boxSizing',
-  'width',
-  'height',
-  'overflowX',
-  'overflowY',
-  'borderTopWidth',
-  'borderRightWidth',
-  'borderBottomWidth',
-  'borderLeftWidth',
-  'borderStyle',
-  'paddingTop',
-  'paddingRight',
-  'paddingBottom',
-  'paddingLeft',
-  'fontStyle',
-  'fontVariant',
-  'fontWeight',
-  'fontStretch',
-  'fontSize',
-  'fontSizeAdjust',
-  'lineHeight',
-  'fontFamily',
-  'textAlign',
-  'textTransform',
-  'textIndent',
-  'textDecoration',
-  'letterSpacing',
-  'wordSpacing',
-  'tabSize',
-  'whiteSpace',
-  'wordWrap',
-  'wordBreak',
-] as const;
 
-export function getCaretCoordinates(
-  element: HTMLTextAreaElement | HTMLInputElement,
-  position: number
-): { top: number; left: number; height: number } {
-  if (typeof window === 'undefined' || !element) {
-    return { top: 0, left: 0, height: 24 };
-  }
-
-  const isInput = element.nodeName === 'INPUT';
-  const computed = window.getComputedStyle(element);
-
-  const div = document.createElement('div');
-  div.id = 'input-textarea-caret-position-mirror-div';
-  document.body.appendChild(div);
-
-  const style = div.style;
-  style.whiteSpace = isInput ? 'nowrap' : 'pre-wrap';
-  if (!isInput) {
-    style.wordWrap = 'break-word';
-  }
-  style.position = 'absolute';
-  style.visibility = 'hidden';
-  style.pointerEvents = 'none';
-  style.top = '0px';
-  style.left = '0px';
-
-  for (const prop of propertiesToCopy) {
-    const cssName = prop.replace(/([A-Z])/g, '-$1').toLowerCase();
-    const val = computed.getPropertyValue(cssName);
-    if (val) {
-      style.setProperty(cssName, val);
-    }
-  }
-
-  style.width = `${element.clientWidth}px`;
-
-  const textContent = element.value.substring(0, position);
-  div.textContent = textContent;
-
-  if (isInput) {
-    div.textContent = textContent.replace(/\s/g, '\u00a0');
-  }
-
-  const span = document.createElement('span');
-  span.textContent = element.value.substring(position) || '.';
-  div.appendChild(span);
-
-  const borderTop = parseInt(computed.borderTopWidth || '0', 10) || 0;
-  const borderLeft = parseInt(computed.borderLeftWidth || '0', 10) || 0;
-  const lineHeight = parseInt(computed.lineHeight || '24', 10) || 24;
-
-  const coordinates = {
-    top: span.offsetTop + borderTop,
-    left: span.offsetLeft + borderLeft,
-    height: span.offsetHeight || lineHeight,
-  };
-
-  document.body.removeChild(div);
-
-  return coordinates;
-}
-
-export function computeSlashMenuPosition(
-  textarea: HTMLTextAreaElement,
-  charIndex: number,
-  isRtl: boolean
-): { top: number; left: number } {
-  const caret = getCaretCoordinates(textarea, charIndex);
-  const blockEl = textarea.closest('.group.relative') as HTMLElement | null;
-
-  const textareaRect = textarea.getBoundingClientRect();
-  const blockRect = blockEl ? blockEl.getBoundingClientRect() : textareaRect;
-
-  const textareaTopInBlock = textareaRect.top - blockRect.top;
-  const textareaLeftInBlock = textareaRect.left - blockRect.left;
-
-  const cursorYInBlock = textareaTopInBlock + caret.top - textarea.scrollTop;
-  const cursorXInBlock = textareaLeftInBlock + caret.left - textarea.scrollLeft;
-  const cursorHeight = caret.height || 24;
-
-  const menuHeight = 280;
-  const menuWidth = 320;
-  const blockWidth = blockEl ? blockEl.clientWidth : textarea.clientWidth;
-
-  // Viewport bounds awareness: if dropdown overflows viewport bottom, flip upwards above cursor
-  const screenY = textareaRect.top + caret.top - textarea.scrollTop + cursorHeight + 6;
-  const spaceBelow = window.innerHeight - screenY;
-  const spaceAbove = textareaRect.top + caret.top - textarea.scrollTop;
-  const opensUpward = spaceBelow < menuHeight && spaceAbove > spaceBelow;
-
-  const top = opensUpward
-    ? Math.max(0, cursorYInBlock - menuHeight - 6)
-    : cursorYInBlock + cursorHeight + 6;
-
-  let left: number;
-  if (isRtl) {
-    // In RTL, align right edge of floating menu near cursor
-    left = cursorXInBlock - menuWidth + 24;
-  } else {
-    // In LTR, align left edge with cursor
-    left = cursorXInBlock;
-  }
-
-  // Clamp within block bounds
-  left = Math.max(8, Math.min(left, Math.max(8, blockWidth - menuWidth - 8)));
-
-  return { top, left };
-}
-
-const AutoResizeTextarea: React.FC<{
-  value: string;
-  onChange: (val: string, e: React.ChangeEvent<HTMLTextAreaElement>) => void;
-  onKeyDown: (e: React.KeyboardEvent<HTMLTextAreaElement>) => void;
-  onSelect?: (e: React.SyntheticEvent<HTMLTextAreaElement>) => void;
-  onFocus?: () => void;
-  onBlur?: () => void;
-  placeholder?: string;
-  className?: string;
-  dir?: 'ltr' | 'rtl';
-  disabled?: boolean;
-  inputRef?: (el: HTMLTextAreaElement | null) => void;
-}> = ({
-  value,
-  onChange,
-  onKeyDown,
-  onSelect,
-  onFocus,
-  onBlur,
-  placeholder,
-  className = '',
-  dir = 'ltr',
-  disabled = false,
-  inputRef,
-}) => {
-  const internalRef = useRef<HTMLTextAreaElement | null>(null);
-
-  const adjustHeight = useCallback(() => {
-    const el = internalRef.current;
-    if (!el) return;
-    el.style.height = 'auto';
-    el.style.height = `${Math.max(28, el.scrollHeight)}px`;
-  }, []);
-
-  useEffect(() => {
-    adjustHeight();
-  }, [value, adjustHeight]);
-
-  useEffect(() => {
-    window.addEventListener('resize', adjustHeight);
-    return () => window.removeEventListener('resize', adjustHeight);
-  }, [adjustHeight]);
-
-  return (
-    <textarea
-      ref={(el) => {
-        internalRef.current = el;
-        if (inputRef) inputRef(el);
-      }}
-      rows={1}
-      dir={dir}
-      disabled={disabled}
-      value={value}
-      onChange={(e) => onChange(e.target.value, e)}
-      onKeyDown={onKeyDown}
-      onSelect={onSelect}
-      onFocus={onFocus}
-      onBlur={onBlur}
-      placeholder={placeholder}
-      className={`w-full bg-transparent border-0 focus:outline-none focus:ring-0 resize-none overflow-hidden p-0 m-0 ${className}`}
-    />
-  );
-};
 
 export const PlateEditorView: React.FC<PlateEditorViewProps> = ({
   post,
@@ -350,8 +193,8 @@ export const PlateEditorView: React.FC<PlateEditorViewProps> = ({
   const [selectedTags, setSelectedTags] = useState<string[]>(post.tags || []);
 
   const [propertiesExpanded, setPropertiesExpanded] = useState<boolean>(false);
-  const [moreMenuOpen, setMoreMenuOpen] = useState<boolean>(false);
   const [shortcutsGuideOpen, setShortcutsGuideOpen] = useState<boolean>(false);
+  const [focusMode, setFocusMode] = useState<boolean>(false);
 
   const [editorMode, setEditorMode] = useState<'write' | 'preview' | 'markdown'>('write');
   const [rawMdDraft, setRawMdDraft] = useState<string>(post.rawMarkdown || '');
@@ -359,6 +202,17 @@ export const PlateEditorView: React.FC<PlateEditorViewProps> = ({
   const [focusedBlockId, setFocusedBlockId] = useState<string | null>(
     post.contentBlocks?.[0]?.id || null
   );
+  const [historyState, setHistoryState] = useState(() =>
+    createEditorHistory({
+      blocks:
+        post.contentBlocks && post.contentBlocks.length > 0
+          ? post.contentBlocks
+          : [{ id: `blk-${Date.now()}`, type: 'paragraph', content: '', direction: 'RTL' }],
+      title: post.title,
+      focusedBlockId: post.contentBlocks?.[0]?.id || null,
+    })
+  );
+  const isRestoringHistoryRef = useRef<boolean>(false);
   const [hoveredBlockId, setHoveredBlockId] = useState<string | null>(null);
   const [gutterMenuBlockId, setGutterMenuBlockId] = useState<string | null>(null);
   const [selectionRange, setSelectionRange] = useState<{
@@ -432,18 +286,6 @@ export const PlateEditorView: React.FC<PlateEditorViewProps> = ({
   );
 
   const [mediaModalOpen, setMediaModalOpen] = useState<boolean>(false);
-
-  useEffect(() => {
-    if (!mediaModalOpen) return;
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        e.preventDefault();
-        setMediaModalOpen(false);
-      }
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [mediaModalOpen]);
 
   // Auto-scroll slash menu selected item into view during arrow navigation
   useEffect(() => {
@@ -538,14 +380,7 @@ export const PlateEditorView: React.FC<PlateEditorViewProps> = ({
       listEl.scrollTop -= listRect.top - itemRect.top + 6;
     }
   }, [calloutMenuState?.selectedIndex, calloutMenuState?.query]);
-  const [mediaModalTarget, setMediaModalTarget] = useState<
-    | { mode: 'cover' }
-    | { mode: 'single-block'; blockId: string }
-    | { mode: 'media-group'; blockId: string }
-    | { mode: 'new-media-group'; afterIndex: number }
-    | { mode: 'inline-embed'; blockId: string; blockIndex: number }
-    | null
-  >(null);
+  const [mediaModalTarget, setMediaModalTarget] = useState<EditorMediaModalTarget | null>(null);
   const [vaultAssets, setVaultAssets] = useState<MediaAssetRecord[]>([]);
   const [selectedForGroup, setSelectedForGroup] = useState<string[]>([]);
   const [isUploadingMedia, setIsUploadingMedia] = useState<boolean>(false);
@@ -760,10 +595,117 @@ export const PlateEditorView: React.FC<PlateEditorViewProps> = ({
     await saveChanges(true);
   };
 
+  // Record coalesced undo/redo snapshots when title or blocks change
+  useEffect(() => {
+    if (isRestoringHistoryRef.current) {
+      isRestoringHistoryRef.current = false;
+      return;
+    }
+    setHistoryState((prev) => {
+      const structuralChange =
+        prev.present.blocks.length !== blocks.length ||
+        prev.present.blocks.some((b, idx) => b.id !== blocks[idx]?.id || b.type !== blocks[idx]?.type);
+      return pushEditorHistory(
+        prev,
+        {
+          blocks,
+          title,
+          focusedBlockId,
+          coalesceKey: structuralChange ? undefined : focusedBlockId ? `block:${focusedBlockId}` : 'title',
+        },
+        { forceCheckpoint: structuralChange }
+      );
+    });
+  }, [blocks, title, focusedBlockId]);
+
+  const handleUndo = useCallback(() => {
+    if (isLockedByOther) return;
+    setHistoryState((prev) => {
+      if (!canUndoHistory(prev)) return prev;
+      const next = undoEditorHistory(prev);
+      isRestoringHistoryRef.current = true;
+      setBlocks(next.present.blocks);
+      setTitle(next.present.title);
+      if (next.present.focusedBlockId) {
+        setTimeout(() => focusBlock(next.present.focusedBlockId!, 'end'), 15);
+      }
+      return next;
+    });
+  }, [isLockedByOther, focusBlock]);
+
+  const handleRedo = useCallback(() => {
+    if (isLockedByOther) return;
+    setHistoryState((prev) => {
+      if (!canRedoHistory(prev)) return prev;
+      const next = redoEditorHistory(prev);
+      isRestoringHistoryRef.current = true;
+      setBlocks(next.present.blocks);
+      setTitle(next.present.title);
+      if (next.present.focusedBlockId) {
+        setTimeout(() => focusBlock(next.present.focusedBlockId!, 'end'), 15);
+      }
+      return next;
+    });
+  }, [isLockedByOther, focusBlock]);
+
+  // Editor-wide keyboard shortcuts: Save (Ctrl/Cmd+S), Undo (Ctrl/Cmd+Z), Redo (Ctrl/Cmd+Shift+Z / Ctrl+Y), Focus Mode (Alt+Z)
+  useEffect(() => {
+    const onEditorKeyDown = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && !e.altKey) {
+        const lower = e.key.toLowerCase();
+        if (lower === 's' || e.code === 'KeyS') {
+          e.preventDefault();
+          void saveChanges(false);
+          return;
+        }
+        if (editorMode === 'write' && !isLockedByOther) {
+          if ((lower === 'z' || e.code === 'KeyZ') && e.shiftKey) {
+            e.preventDefault();
+            handleRedo();
+            return;
+          }
+          if ((lower === 'y' || e.code === 'KeyY') && !e.shiftKey) {
+            e.preventDefault();
+            handleRedo();
+            return;
+          }
+          if ((lower === 'z' || e.code === 'KeyZ') && !e.shiftKey) {
+            e.preventDefault();
+            handleUndo();
+            return;
+          }
+        }
+      }
+      if (e.altKey && !e.ctrlKey && !e.metaKey && (e.key.toLowerCase() === 'z' || e.code === 'KeyZ')) {
+        e.preventDefault();
+        setFocusMode((v) => !v);
+      }
+    };
+    window.addEventListener('keydown', onEditorKeyDown);
+    return () => window.removeEventListener('keydown', onEditorKeyDown);
+  }, [editorMode, isLockedByOther, saveChanges, handleUndo, handleRedo]);
+
+  const documentStats = useMemo(() => computeDocumentStats(title, blocks), [title, blocks]);
+  const documentOutline = useMemo(() => extractEditorOutline(blocks), [blocks]);
+
+  const handleJumpToOutlineBlock = useCallback(
+    (blockId: string) => {
+      if (editorMode !== 'write') setEditorMode('write');
+      setTimeout(() => {
+        const el = blockInputRefs.current[blockId];
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        focusBlock(blockId, 'start');
+      }, 20);
+    },
+    [editorMode, focusBlock]
+  );
+
   const updateBlock = useCallback(
     (id: string, patch: Partial<PlateBlock>) => {
       if (isLockedByOther) return;
-      setBlocks((prev) => prev.map((b) => (b.id === id ? { ...b, ...patch } : b)));
+      setBlocks((prev) => updateBlockInList(prev, id, patch));
     },
     [isLockedByOther]
   );
@@ -1858,44 +1800,28 @@ export const PlateEditorView: React.FC<PlateEditorViewProps> = ({
 
   const removeBlock = (index: number) => {
     if (isLockedByOther) return;
-    if (blocks.length <= 1) {
-      updateBlock(blocks[0].id, { type: 'paragraph', content: '' });
-      return;
-    }
-    const prevId = blocks[Math.max(0, index - 1)]?.id;
-    setBlocks((prev) => prev.filter((_, i) => i !== index));
+    const result = removeBlockAt(blocks, index);
+    setBlocks(result.blocks);
     setGutterMenuBlockId(null);
-    if (prevId) setTimeout(() => focusBlock(prevId, 'end'), 10);
+    if (result.focusBlockId) {
+      setTimeout(() => focusBlock(result.focusBlockId!, 'end'), 10);
+    }
   };
 
   const duplicateBlock = (index: number) => {
     if (isLockedByOther) return;
-    const source = blocks[index];
-    if (!source) return;
-    const copyId = `blk-${Math.random().toString(36).slice(2, 8)}`;
-    const copyBlock: PlateBlock = {
-      ...JSON.parse(JSON.stringify(source)),
-      id: copyId,
-    };
-    setBlocks((prev) => {
-      const next = [...prev];
-      next.splice(index + 1, 0, copyBlock);
-      return next;
-    });
+    const result = duplicateBlockAt(blocks, index);
+    if (!result.duplicatedId) return;
+    setBlocks(result.blocks);
     setGutterMenuBlockId(null);
-    setTimeout(() => focusBlock(copyId, 'end'), 10);
+    setTimeout(() => focusBlock(result.duplicatedId!, 'end'), 10);
   };
 
   const moveBlock = (index: number, delta: -1 | 1) => {
     if (isLockedByOther) return;
-    const target = index + delta;
-    if (target < 0 || target >= blocks.length) return;
-    setBlocks((prev) => {
-      const next = [...prev];
-      const [item] = next.splice(index, 1);
-      next.splice(target, 0, item);
-      return next;
-    });
+    const next = moveBlockAt(blocks, index, delta);
+    if (next === blocks) return;
+    setBlocks(next);
     setGutterMenuBlockId(null);
   };
 
@@ -2022,10 +1948,9 @@ export const PlateEditorView: React.FC<PlateEditorViewProps> = ({
 
   return (
     <div
-      className="min-h-screen bg-[#F8FAFC] dark:bg-[#0B111E] font-sans-ui pb-32"
+      className="min-h-screen bg-background font-sans-ui pb-32"
       onClick={() => {
         if (gutterMenuBlockId) setGutterMenuBlockId(null);
-        if (moreMenuOpen) setMoreMenuOpen(false);
       }}
     >
       {/* CONCURRENCY LOCK BANNER */}
@@ -2040,49 +1965,41 @@ export const PlateEditorView: React.FC<PlateEditorViewProps> = ({
               })}
             </span>
           </div>
-          <button
-            type="button"
-            onClick={handleForceTakeover}
-            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#1E40AF] text-white text-xs font-medium hover:bg-[#1E3A8A] transition-colors whitespace-nowrap shrink-0"
-          >
+          <Button type="button" size="xs" onClick={handleForceTakeover}>
             <Unlock className="w-3.5 h-3.5" />
             <span>{t('plate.lock.takeover_btn')}</span>
-          </button>
+          </Button>
         </div>
       )}
 
       {/* MINIMAL STICKY DOCUMENT HEADER */}
-      <div className="sticky top-[68px] z-20 border-b border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC]/95 dark:bg-[#0B111E]/95 backdrop-blur-md px-6 py-2">
+      <div className="sticky top-[68px] z-20 border-b border-border bg-background/95 backdrop-blur-md px-6 py-2">
         <div className="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-3">
           {/* Left: Back + Concurrency Badge + Auto-save Status */}
           <div className="flex items-center gap-3">
-            <button
+            <Button
               type="button"
+              variant="ghost"
+              size="xs"
               onClick={onBackToDashboard}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium text-[#475569] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-white hover:bg-[#F1F5F9] dark:hover:bg-[#111A2E] transition-colors whitespace-nowrap shrink-0"
+              className="gap-1.5 text-text-secondary hover:text-foreground"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>{t('plate.header.back_to_list')}</span>
-            </button>
+            </Button>
 
-            <span className="text-[#E2E8F0] dark:text-[#1E293B]">/</span>
+            <span className="text-border">/</span>
 
-            <div
-              className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[11px] font-medium border ${
-                isLockedByOther
-                  ? 'border-[#CA8A04]/50 bg-[#CA8A04]/10 text-[#A16207] dark:text-[#EAB308]'
-                  : 'border-emerald-600/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400'
-              }`}
-            >
+            <Badge variant={isLockedByOther ? 'amber' : 'success'} className="gap-1.5">
               <Lock className="w-2.5 h-2.5" />
               <span>
                 {isLockedByOther
                   ? t('plate.header.editing_by', { name: lockHolder?.displayName || '' })
                   : t('plate.header.editing_by', { name: currentUser.displayName })}
               </span>
-            </div>
+            </Badge>
 
-            <span className="text-[11px] text-[#64748B]  hidden md:inline">
+            <span className="text-[11px] text-muted-foreground hidden md:inline">
               {saveState === 'saving'
                 ? t('common.saving')
                 : saveState === 'unsaved'
@@ -2095,187 +2012,187 @@ export const PlateEditorView: React.FC<PlateEditorViewProps> = ({
 
           {/* Center: Mode Tabs Component + More Menu */}
           <div className="flex items-center gap-1.5">
-            <div className="flex items-center gap-1 p-0.5 rounded-lg bg-[#F1F5F9] dark:bg-[#111A2E] border border-[#E2E8F0] dark:border-[#1E293B]">
-              <button
-                type="button"
-                onClick={() => setEditorMode('write')}
-                className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
-                  editorMode === 'write'
-                    ? 'bg-[#F8FAFC] dark:bg-[#0B111E] text-[#1E40AF] dark:text-[#38BDF8] shadow-2xs'
-                    : 'text-[#64748B] hover:text-[#0F172A] dark:hover:text-white'
-                }`}
-              >
-                <Edit3 className="w-3 h-3" />
-                <span>{t('plate.mode.write')}</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setEditorMode('preview')}
-                className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
-                  editorMode === 'preview'
-                    ? 'bg-[#F8FAFC] dark:bg-[#0B111E] text-[#1E40AF] dark:text-[#38BDF8] shadow-2xs'
-                    : 'text-[#64748B] hover:text-[#0F172A] dark:hover:text-white'
-                }`}
-              >
-                <Eye className="w-3 h-3" />
-                <span>{t('plate.mode.preview')}</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => {
+            <Tabs
+              dir="rtl"
+              value={editorMode}
+              onValueChange={(nextMode) => {
+                if (nextMode === 'markdown') {
                   setRawMdDraft(blocksToObsidianMarkdown(title, blocks, fields, selectedTags));
-                  setEditorMode('markdown');
-                }}
-                className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
-                  editorMode === 'markdown'
-                    ? 'bg-[#F8FAFC] dark:bg-[#0B111E] text-[#1E40AF] dark:text-[#38BDF8] shadow-2xs'
-                    : 'text-[#64748B] hover:text-[#0F172A] dark:hover:text-white'
-                }`}
-              >
-                <FileCode className="w-3 h-3" />
-                <span>{t('plate.mode.markdown')}</span>
-              </button>
-            </div>
+                }
+                setEditorMode(nextMode as 'write' | 'preview' | 'markdown');
+              }}
+            >
+              <TabsList className="h-8 bg-surface p-0.5 border border-border">
+                <TabsTrigger value="write" className="h-7 px-2.5 py-1 text-xs">
+                  <Edit3 className="w-3 h-3" />
+                  <span>{t('plate.mode.write')}</span>
+                </TabsTrigger>
+                <TabsTrigger value="preview" className="h-7 px-2.5 py-1 text-xs">
+                  <Eye className="w-3 h-3" />
+                  <span>{t('plate.mode.preview')}</span>
+                </TabsTrigger>
+                <TabsTrigger value="markdown" className="h-7 px-2.5 py-1 text-xs">
+                  <FileCode className="w-3 h-3" />
+                  <span>{t('plate.mode.markdown')}</span>
+                </TabsTrigger>
+              </TabsList>
+            </Tabs>
 
-            <div className="relative" onClick={(e) => e.stopPropagation()}>
-              <button
-                type="button"
-                onClick={() => setMoreMenuOpen((prev) => !prev)}
-                className={`inline-flex items-center gap-1 px-2 py-1.5 rounded-lg border text-xs font-medium transition-colors ${
-                  moreMenuOpen
-                    ? 'border-[#1E40AF] bg-[#1E40AF]/10 text-[#1E40AF] dark:text-[#38BDF8]'
-                    : 'border-[#E2E8F0] dark:border-[#1E293B] bg-[#F1F5F9] dark:bg-[#111A2E] text-[#475569] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-white'
-                }`}
-              >
-                <MoreHorizontal className="w-4 h-4" />
-              </button>
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button
+                  type="button"
+                  variant="secondary"
+                  size="iconSm"
+                  aria-label={t('tags.detail.reading_options')}
+                  className="h-8 w-8"
+                >
+                  <MoreHorizontal className="w-4 h-4" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="start" className="w-64">
+                <DropdownMenuItem
+                  onSelect={(e) => {
+                    e.preventDefault();
+                    setDirection((d) => (d === 'RTL' ? 'LTR' : 'RTL'));
+                  }}
+                  className="justify-between"
+                >
+                  <span className="flex items-center gap-2 text-foreground">
+                    <Languages className="w-3.5 h-3.5 text-[#1E40AF] dark:text-[#38BDF8]" />
+                    <span>{t('plate.menu.direction')}</span>
+                  </span>
+                  <span className="px-1.5 py-0.5 rounded bg-surface-alt text-[#1E40AF] dark:text-[#38BDF8] font-semibold">
+                    {direction === 'RTL' ? t('reader.direction_rtl') : t('reader.direction_ltr')}
+                  </span>
+                </DropdownMenuItem>
 
-              {moreMenuOpen && (
-                <div className="absolute right-0 sm:left-0 top-full mt-1.5 z-50 w-64 rounded-xl border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#0B111E] shadow-2xl p-1.5 font-sans-ui text-xs space-y-1">
-                  <button
-                    type="button"
-                    onClick={() => setDirection((d) => (d === 'RTL' ? 'LTR' : 'RTL'))}
-                    className="w-full px-2.5 py-2 rounded-lg hover:bg-[#F1F5F9] dark:hover:bg-[#111A2E] flex items-center justify-between transition-colors"
+                <DropdownMenuItem
+                  onSelect={(e) => {
+                    e.preventDefault();
+                    setJustifyParagraphs((j) => !j);
+                  }}
+                  className="justify-between"
+                >
+                  <span className="flex items-center gap-2 text-foreground">
+                    {justifyParagraphs ? (
+                      <AlignJustify className="w-3.5 h-3.5 text-[#1E40AF] dark:text-[#38BDF8]" />
+                    ) : (
+                      <AlignLeft className="w-3.5 h-3.5 text-muted-foreground" />
+                    )}
+                    <span>{t('reader.justify_on')}</span>
+                  </span>
+                  <span
+                    className={`px-1.5 py-0.5 rounded ${
+                      justifyParagraphs
+                        ? 'bg-[#1E40AF]/15 text-[#1E40AF] dark:text-[#38BDF8] font-semibold'
+                        : 'bg-surface-alt text-muted-foreground'
+                    }`}
                   >
-                    <span className="flex items-center gap-2 text-[#0F172A] dark:text-[#F1F5F9]">
-                      <Languages className="w-3.5 h-3.5 text-[#1E40AF] dark:text-[#38BDF8]" />
-                      <span>{t('plate.menu.direction')}</span>
-                    </span>
-                    <span className=" px-1.5 py-0.5 rounded bg-[#E2E8F0] dark:bg-[#1E293B] text-[#1E40AF] dark:text-[#38BDF8] font-semibold">
-                      {direction === 'RTL' ? t('reader.direction_rtl') : t('reader.direction_ltr')}
-                    </span>
-                  </button>
+                    {justifyParagraphs ? 'ON' : 'OFF'}
+                  </span>
+                </DropdownMenuItem>
 
-                  <button
-                    type="button"
-                    onClick={() => setJustifyParagraphs((j) => !j)}
-                    className="w-full px-2.5 py-2 rounded-lg hover:bg-[#F1F5F9] dark:hover:bg-[#111A2E] flex items-center justify-between transition-colors"
-                  >
-                    <span className="flex items-center gap-2 text-[#0F172A] dark:text-[#F1F5F9]">
-                      {justifyParagraphs ? (
-                        <AlignJustify className="w-3.5 h-3.5 text-[#1E40AF] dark:text-[#38BDF8]" />
-                      ) : (
-                        <AlignLeft className="w-3.5 h-3.5 text-[#64748B]" />
-                      )}
-                      <span>{t('reader.justify_on')}</span>
-                    </span>
-                    <span
-                      className={` px-1.5 py-0.5 rounded ${
-                        justifyParagraphs
-                          ? 'bg-[#1E40AF]/15 text-[#1E40AF] dark:text-[#38BDF8] font-semibold'
-                          : 'bg-[#E2E8F0] dark:bg-[#1E293B] text-[#64748B]'
-                      }`}
-                    >
-                      {justifyParagraphs ? 'ON' : 'OFF'}
-                    </span>
-                  </button>
+                <DropdownMenuItem onSelect={() => setPropertiesExpanded((v) => !v)}>
+                  <span className="text-foreground">{t('plate.menu.properties')}</span>
+                </DropdownMenuItem>
 
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setPropertiesExpanded((v) => !v);
-                      setMoreMenuOpen(false);
-                    }}
-                    className="w-full px-2.5 py-2 rounded-lg hover:bg-[#F1F5F9] dark:hover:bg-[#111A2E] flex items-center justify-between transition-colors"
-                  >
-                    <span className="text-[#0F172A] dark:text-[#F1F5F9]">
-                      {t('plate.menu.properties')}
-                    </span>
-                  </button>
+                <DropdownMenuSeparator />
 
-                  <div className="border-t border-[#E2E8F0] dark:border-[#1E293B] my-1 pt-1">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setShortcutsGuideOpen((v) => !v);
-                        setMoreMenuOpen(false);
-                      }}
-                      className="w-full px-2.5 py-2 rounded-lg hover:bg-[#F1F5F9] dark:hover:bg-[#111A2E] flex items-center justify-between text-[#1E40AF] dark:text-[#38BDF8] font-medium"
-                    >
-                      <span className="flex items-center gap-2">
-                        <Keyboard className="w-3.5 h-3.5" />
-                        <span>{t('plate.menu.shortcuts')}</span>
-                      </span>
-                    </button>
-                  </div>
-                </div>
-              )}
-            </div>
+                <DropdownMenuItem
+                  onSelect={() => setShortcutsGuideOpen((v) => !v)}
+                  className="text-[#1E40AF] dark:text-[#38BDF8]"
+                >
+                  <Keyboard className="w-3.5 h-3.5" />
+                  <span>{t('plate.menu.shortcuts')}</span>
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
           </div>
 
           {/* Right: Test Peer Lock + Draft/Released Status + Save */}
           <div className="flex items-center gap-2">
             {!isLockedByOther && (
-              <button
+              <Button
                 type="button"
+                variant="outline"
+                size="xs"
                 onClick={handleSimulatePeerLock}
-                className="inline-flex items-center gap-1 px-2 py-1 rounded-lg border border-[#E2E8F0] dark:border-[#1E293B] text-[11px] text-[#64748B] hover:text-[#0F172A] dark:hover:text-white transition-colors whitespace-nowrap shrink-0"
+                className="h-8 gap-1 text-[11px] text-muted-foreground hover:text-foreground"
               >
                 <Users className="w-3 h-3 text-[#CA8A04]" />
                 <span className="hidden lg:inline">{t('plate.header.simulate_lock')}</span>
-              </button>
+              </Button>
             )}
 
-            <select
+            <Select
+              dir="rtl"
               value={status}
               disabled={isLockedByOther}
-              onChange={(e) => setStatus(e.target.value as PostStatus)}
-              className="px-2.5 py-1 rounded-lg border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F1F5F9] dark:bg-[#111A2E] text-xs font-medium"
+              onValueChange={(value) => setStatus(value as PostStatus)}
             >
-              <option value="DRAFT">{t('editor.status.draft')}</option>
-              {!offlineModeActive && currentUser.id !== 'usr-local-vault' && (
-                <option value="PENDING_REVIEW">{t('editor.status.pending_review')}</option>
-              )}
-              {status === 'REJECTED' && (
-                <option value="REJECTED">{t('editor.status.rejected')}</option>
-              )}
-              {(isLocalOrAdmin || status === 'RELEASED') && (
-                <option value="RELEASED">{t('editor.status.released')}</option>
-              )}
-            </select>
+              <SelectTrigger
+                aria-label={t('editor.status.draft')}
+                className="h-8 w-auto min-w-[7.5rem] bg-surface px-2.5 text-xs font-medium"
+              >
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="DRAFT">{t('editor.status.draft')}</SelectItem>
+                {!offlineModeActive && currentUser.id !== 'usr-local-vault' && (
+                  <SelectItem value="PENDING_REVIEW">
+                    {t('editor.status.pending_review')}
+                  </SelectItem>
+                )}
+                {status === 'REJECTED' && (
+                  <SelectItem value="REJECTED">{t('editor.status.rejected')}</SelectItem>
+                )}
+                {(isLocalOrAdmin || status === 'RELEASED') && (
+                  <SelectItem value="RELEASED">{t('editor.status.released')}</SelectItem>
+                )}
+              </SelectContent>
+            </Select>
 
             {!isLocalOrAdmin && (status === 'DRAFT' || status === 'REJECTED') && (
-              <button
+              <Button
                 type="button"
+                size="xs"
                 disabled={isLockedByOther}
                 onClick={() => setStatus('PENDING_REVIEW')}
-                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#1E40AF] text-white text-xs font-medium hover:bg-[#1E3A8A] disabled:opacity-40 transition-colors whitespace-nowrap shrink-0"
+                className="h-8 gap-1.5"
               >
                 <CheckCircle2 className="w-3 h-3" />
                 <span>{t('editor.action.submit_review')}</span>
-              </button>
+              </Button>
             )}
 
-            <button
+            <Button
               type="button"
+              size="xs"
               disabled={isLockedByOther}
               onClick={() => saveChanges(false)}
-              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#1E40AF] text-white text-xs font-medium hover:bg-[#1E3A8A] disabled:opacity-40 transition-colors whitespace-nowrap shrink-0"
+              className="h-8 gap-1.5"
             >
               <Save className="w-3 h-3" />
               <span>{t('common.save')}</span>
-            </button>
+            </Button>
           </div>
+        </div>
+
+        {/* WRITING ERGONOMICS BAR: Undo/Redo, Live Outline, Focus Mode, Quiet Word Stats */}
+        <div className="max-w-5xl mx-auto">
+          <EditorWritingBar
+            canUndo={canUndoHistory(historyState)}
+            canRedo={canRedoHistory(historyState)}
+            isLockedByOther={isLockedByOther}
+            focusMode={focusMode}
+            stats={documentStats}
+            outline={documentOutline}
+            onUndo={handleUndo}
+            onRedo={handleRedo}
+            onToggleFocusMode={() => setFocusMode((v) => !v)}
+            onJumpToBlock={handleJumpToOutlineBlock}
+          />
         </div>
       </div>
 
@@ -2300,13 +2217,14 @@ export const PlateEditorView: React.FC<PlateEditorViewProps> = ({
             </div>
 
             {status === 'REJECTED' && !isLockedByOther && (
-              <button
+              <Button
                 type="button"
+                size="xs"
                 onClick={() => setStatus('PENDING_REVIEW')}
-                className="px-3 py-1 rounded-lg bg-[#1E40AF] text-white text-xs font-semibold hover:bg-[#1E3A8A] transition-colors whitespace-nowrap shrink-0"
+                className="font-semibold"
               >
                 {t('editor.action.submit_review')}
-              </button>
+              </Button>
             )}
           </div>
         </div>
@@ -2314,9 +2232,9 @@ export const PlateEditorView: React.FC<PlateEditorViewProps> = ({
 
       {/* COLLAPSIBLE MARKDOWN & OBSIDIAN KEYBOARD TRIGGERS BAR */}
       {shortcutsGuideOpen && (
-        <div className="border-b border-[#E2E8F0] dark:border-[#1E293B] bg-[#F1F5F9] dark:bg-[#111A2E] px-6 py-3">
+        <div className="border-b border-border bg-surface px-6 py-3">
           <div className="max-w-4xl mx-auto flex flex-wrap items-center justify-between gap-3 text-xs">
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5  text-[11px] text-[#475569] dark:text-[#94A3B8]">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] text-text-secondary">
               <span>
                 <strong className="text-[#1E40AF] dark:text-[#38BDF8]">/</strong> Slash Menu
               </span>
@@ -2339,13 +2257,14 @@ export const PlateEditorView: React.FC<PlateEditorViewProps> = ({
                 <strong className="text-[#1E40AF] dark:text-[#38BDF8]">**B** *I* ~~S~~ ==H== `C` $M$</strong>
               </span>
             </div>
-            <button
+            <Button
               type="button"
+              variant="ghost"
+              size="xs"
               onClick={() => setShortcutsGuideOpen(false)}
-              className="text-xs text-[#64748B] hover:text-[#0F172A]"
             >
               {t('common.close')}
-            </button>
+            </Button>
           </div>
         </div>
       )}
@@ -2464,11 +2383,15 @@ export const PlateEditorView: React.FC<PlateEditorViewProps> = ({
       )}
 
       {/* CENTERED FLUID DOCUMENT PAGE CANVAS */}
-      <div className="max-w-3xl mx-auto px-8 sm:px-14 pt-8">
+      <div
+        className={`mx-auto px-6 sm:px-14 transition-all duration-150 ${
+          focusMode ? 'max-w-2xl pt-12' : 'max-w-3xl pt-8'
+        }`}
+      >
         {editorMode === 'write' && (
           <div>
-            {/* 1. COVER IMAGE BANNER */}
-            {coverImage ? (
+            {/* 1. COVER IMAGE BANNER (hidden in Focus Mode for distraction-free writing) */}
+            {!focusMode && (coverImage ? (
               <div className="group relative mb-8 -mx-4 sm:-mx-8 rounded-xl overflow-hidden border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F1F5F9] dark:bg-[#111A2E] aspect-[21/9]">
                 <ImageWithFallback
                   src={coverImage}
@@ -2508,42 +2431,45 @@ export const PlateEditorView: React.FC<PlateEditorViewProps> = ({
                   </button>
                 </div>
               )
-            )}
+            ))}
 
             {/* 2. CANONICAL POST METADATA HEADER */}
             <div
               dir={direction === 'RTL' ? 'rtl' : 'ltr'}
               className="flex flex-wrap items-center gap-2 mb-2.5 text-xs font-sans-ui"
             >
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-[#1E40AF]/30 bg-[#1E40AF]/10 text-[#1E40AF] dark:text-[#38BDF8]">
+              <div className="inline-flex items-center gap-1 rounded-lg border border-[#1E40AF]/30 bg-[#1E40AF]/10 px-2 py-0.5 text-[#1E40AF] dark:text-[#38BDF8]">
                 <Hash className="w-3 h-3 shrink-0" />
-                <select
+                <Select
+                  dir="rtl"
                   disabled={isLockedByOther}
                   value={String(fields.type || t('app.new_post.default_type'))}
-                  onChange={(e) => {
-                    const nextType = e.target.value;
+                  onValueChange={(nextType) => {
                     setFields((prev) => ({ ...prev, type: nextType }));
                     if (nextType && !selectedTags.includes(nextType)) {
                       setSelectedTags((prev) => [nextType, ...prev]);
                     }
                   }}
-                  className="bg-transparent border-0 focus:outline-none font-semibold text-xs text-[#1E40AF] dark:text-[#38BDF8] cursor-pointer"
                 >
-                  {[
-                    t('app.new_post.default_type'),
-                    ...availableTags.map((tagItem) => tagItem.name),
-                  ]
-                    .filter((val, idx, arr) => arr.indexOf(val) === idx)
-                    .map((opt) => (
-                      <option
-                        key={opt}
-                        value={opt}
-                        className="bg-[#F8FAFC] dark:bg-[#0B111E] text-[#0F172A] dark:text-[#F1F5F9]"
-                      >
-                        {opt}
-                      </option>
-                    ))}
-                </select>
+                  <SelectTrigger
+                    aria-label={t('app.new_post.default_type')}
+                    className="h-6 w-auto border-0 bg-transparent px-1 py-0 text-xs font-semibold text-[#1E40AF] dark:text-[#38BDF8] shadow-none focus:ring-0"
+                  >
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {[
+                      t('app.new_post.default_type'),
+                      ...availableTags.map((tagItem) => tagItem.name),
+                    ]
+                      .filter((val, idx, arr) => arr.indexOf(val) === idx)
+                      .map((opt) => (
+                        <SelectItem key={opt} value={opt}>
+                          {opt}
+                        </SelectItem>
+                      ))}
+                  </SelectContent>
+                </Select>
               </div>
 
               <span className="text-[#64748B]/50" aria-hidden="true">
@@ -2730,11 +2656,13 @@ export const PlateEditorView: React.FC<PlateEditorViewProps> = ({
                             ) : fieldDef.type === 'KEYWORD' &&
                               fieldDef.options &&
                               fieldDef.options.length > 0 ? (
-                              <select
+                              <Select
+                                dir="rtl"
                                 disabled={isLockedByOther}
-                                value={String(val)}
-                                onChange={(e) => {
-                                  const nextVal = e.target.value;
+                                value={String(val) || EMPTY_KEYWORD_OPTION}
+                                onValueChange={(rawVal) => {
+                                  const nextVal =
+                                    rawVal === EMPTY_KEYWORD_OPTION ? '' : rawVal;
                                   setFields((prev) => ({
                                     ...prev,
                                     [fieldDef.name]: nextVal,
@@ -2747,15 +2675,22 @@ export const PlateEditorView: React.FC<PlateEditorViewProps> = ({
                                     setSelectedTags((prev) => [nextVal, ...prev]);
                                   }
                                 }}
-                                className="bg-transparent border-0 focus:outline-none text-[#0F172A] dark:text-[#F1F5F9]"
                               >
-                                <option value="">—</option>
-                                {fieldDef.options.map((opt) => (
-                                  <option key={opt} value={opt}>
-                                    {opt}
-                                  </option>
-                                ))}
-                              </select>
+                                <SelectTrigger
+                                  aria-label={fieldDef.label}
+                                  className="h-7 w-auto min-w-[8rem] border-border/70 bg-transparent px-2 text-xs text-foreground shadow-none"
+                                >
+                                  <SelectValue placeholder="—" />
+                                </SelectTrigger>
+                                <SelectContent>
+                                  <SelectItem value={EMPTY_KEYWORD_OPTION}>—</SelectItem>
+                                  {fieldDef.options.map((opt) => (
+                                    <SelectItem key={opt} value={opt}>
+                                      {opt}
+                                    </SelectItem>
+                                  ))}
+                                </SelectContent>
+                              </Select>
                             ) : (
                               <input
                                 type={
@@ -3915,288 +3850,104 @@ export const PlateEditorView: React.FC<PlateEditorViewProps> = ({
 
         {/* READER PREVIEW MODE */}
         {editorMode === 'preview' && (
-          <div className="pt-2" dir={direction === 'RTL' ? 'rtl' : 'ltr'}>
-            {coverImage && (
-              <div className="mb-8 rounded-xl overflow-hidden border border-[#E2E8F0] dark:border-[#1E293B]">
-                <ImageWithFallback
-                  src={coverImage}
-                  alt={title}
-                  controls={true}
-                  className="w-full max-h-[420px] object-cover"
-                />
-              </div>
-            )}
-
-            <div className="flex flex-wrap items-center gap-2 mb-3 text-xs font-sans-ui">
-              <span className="px-2.5 py-0.5 rounded-md bg-[#1E40AF]/10 text-[#1E40AF] dark:text-[#38BDF8] font-semibold">
-                {String(fields.type || selectedTags[0] || t('app.new_post.default_type'))}
-              </span>
-              {fields.subSubtitle && (
-                <>
-                  <span aria-hidden="true" className="text-[#64748B]">
-                    •
-                  </span>
-                  <span className="font-serif-display font-semibold text-[#475569] dark:text-[#94A3B8]">
-                    {String(fields.subSubtitle)}
-                  </span>
-                </>
-              )}
-            </div>
-
-            <h1 className="text-3xl sm:text-5xl font-serif-display font-black text-[#0F172A] dark:text-[#F1F5F9] mb-3 leading-tight">
-              {title}
-            </h1>
-
-            {fields.subtitle && (
-              <p className="text-xl sm:text-2xl font-serif-display font-bold text-[#334155] dark:text-[#CBD5E1] mb-6 leading-relaxed">
-                {String(fields.subtitle)}
-              </p>
-            )}
-
-            {(fields.abstract || fields.description) && (
-              <div className="mb-8 p-4 rounded-xl border-r-2 border-[#1E40AF] dark:border-[#38BDF8] bg-[#F1F5F9]/70 dark:bg-[#111A2E] font-serif-prose text-base text-[#1E293B] dark:text-[#E2E8F0] leading-relaxed">
-                <div className="text-[10px]  uppercase tracking-wider text-[#1E40AF] dark:text-[#38BDF8] mb-1 font-sans-ui">
-                  {t('reader.abstract_heading')}
-                </div>
-                {String(fields.abstract || fields.description)}
-              </div>
-            )}
-
-            <BlockRenderer
-              blocks={blocks}
-              allPosts={allPosts}
-              onNavigatePost={onNavigatePost}
-              documentDirection={direction}
-              justifyParagraphs={justifyParagraphs}
-              vaultAssets={vaultAssets}
-            />
-
-            {fields.resources && (
-              <div className="mt-12 pt-6 border-t border-[#E2E8F0] dark:border-[#1E293B] font-sans-ui">
-                <h3 className="text-xs  uppercase tracking-wider text-[#64748B] mb-3">
-                  {t('reader.resources_heading')}
-                </h3>
-                <ul className="space-y-1.5 text-xs text-[#475569] dark:text-[#94A3B8]">
-                  {String(fields.resources)
-                    .split(/\n|[·•]/)
-                    .map((r) => r.trim())
-                    .filter(Boolean)
-                    .map((item, idx) => (
-                      <li key={idx} className="flex items-start gap-2">
-                        <span className=" text-[#1E40AF] dark:text-[#38BDF8]">
-                          [{toPersianDigits(idx + 1)}]
-                        </span>
-                        <span>
-                          {renderInlineObsidianContent(
-                            item,
-                            allPosts,
-                            onNavigatePost,
-                            vaultAssets
-                          )}
-                        </span>
-                      </li>
-                    ))}
-                </ul>
-              </div>
-            )}
-          </div>
+          <EditorPreviewPane
+            title={title}
+            coverImage={coverImage}
+            direction={direction}
+            justifyParagraphs={justifyParagraphs}
+            blocks={blocks}
+            fields={fields}
+            selectedTags={selectedTags}
+            allPosts={allPosts}
+            vaultAssets={vaultAssets}
+            onNavigatePost={onNavigatePost}
+          />
         )}
 
         {/* OBSIDIAN .MD RAW SOURCE MODE */}
         {editorMode === 'markdown' && (
-          <div className="space-y-4">
-            <div className="flex items-center justify-between border-b border-[#E2E8F0] dark:border-[#1E293B] pb-3">
-              <div>
-                <h3 className="text-sm font-semibold">{t('plate.mode.markdown')}</h3>
-              </div>
-              <button
-                type="button"
-                disabled={isLockedByOther}
-                onClick={() => {
-                  const resolvedAttachments = vaultAssets.map((a) => ({
-                    originalPath: a.originalName,
-                    basename: a.originalName,
-                    url: a.publicUrl,
-                    mediaAssetId: a.id,
-                    sha256Hash: a.sha256Hash,
-                    mimeType: a.mimeType,
-                  }));
-                  const parsed = parseObsidianMarkdown(rawMdDraft, title, resolvedAttachments);
-                  setTitle(parsed.title);
-                  setBlocks(parsed.blocks);
-                  setDirection(parsed.direction);
-                  setFields((prev) => {
-                    const next = { ...prev };
-                    for (const [k, v] of Object.entries(parsed.frontmatter)) {
-                      if (k === 'title' || k === 'tags' || k === 'cover') continue;
-                      if (!Array.isArray(v)) next[k] = v;
-                    }
-                    if (next.abstract) next.description = next.abstract;
-                    return next;
-                  });
-                  if (parsed.tags.length > 0) {
-                    setSelectedTags(parsed.tags);
-                  }
-                  setEditorMode('write');
-                }}
-                className="px-3.5 py-1.5 rounded-lg bg-[#1E40AF] text-white text-xs font-medium hover:bg-[#1E3A8A]"
-              >
-                {t('common.confirm')}
-              </button>
-            </div>
-            <textarea
-              rows={24}
-              value={rawMdDraft}
-              onChange={(e) => setRawMdDraft(e.target.value)}
-              className="w-full p-5 rounded-xl border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F1F5F9]/60 dark:bg-[#111A2E]  text-xs leading-relaxed focus:outline-none focus:border-[#1E40AF]"
-            />
-          </div>
+          <EditorMarkdownPane
+            rawMdDraft={rawMdDraft}
+            currentTitle={title}
+            isLockedByOther={isLockedByOther}
+            vaultAssets={vaultAssets}
+            onChangeRawMd={setRawMdDraft}
+            onApplyParsedMarkdown={(parsed) => {
+              setTitle(parsed.title);
+              setBlocks(parsed.blocks);
+              setDirection(parsed.direction);
+              setFields((prev) => ({ ...prev, ...parsed.fieldsPatch }));
+              if (parsed.tags.length > 0) {
+                setSelectedTags(parsed.tags);
+              }
+              setEditorMode('write');
+            }}
+          />
         )}
 
-        {/* LIVE LOCAL KNOWLEDGE GRAPH VIEW IN EDITOR */}
-        <div className="mt-14 pt-8 border-t border-[#E2E8F0] dark:border-[#1E293B]">
-          <KnowledgeGraphView
-            posts={allPosts.map((p) =>
-              p.id === post.id
-                ? {
-                    ...p,
-                    title,
-                    fields,
-                    tags: selectedTags,
-                    contentBlocks: blocks,
-                  }
-                : p
-            )}
-            centerPostId={post.id}
-            onNavigatePost={onNavigatePost}
-            heightClass="h-[340px]"
-          />
-        </div>
+        {/* LIVE BACKLINKS & LOCAL KNOWLEDGE GRAPH (hidden during Focus Mode) */}
+        {!focusMode && (
+          <>
+            <BacklinksPanel
+              currentPost={post}
+              allPosts={allPosts}
+              onNavigatePost={onNavigatePost}
+              liveOverrides={{
+                title,
+                blocks,
+                resources: String(fields.resources || ''),
+              }}
+              showEmptyState={true}
+            />
+
+            <div className="mt-10 pt-8 border-t border-[#E2E8F0] dark:border-[#1E293B]">
+              <Suspense
+                fallback={
+                  <div className="h-[340px] rounded-xl border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F1F5F9]/60 dark:bg-[#111A2E]/60 flex items-center justify-center text-xs text-[#64748B]">
+                    {t('common.loading')}
+                  </div>
+                }
+              >
+                <LazyKnowledgeGraphView
+                  posts={allPosts.map((p) =>
+                    p.id === post.id
+                      ? {
+                          ...p,
+                          title,
+                          fields,
+                          tags: selectedTags,
+                          contentBlocks: blocks,
+                        }
+                      : p
+                  )}
+                  centerPostId={post.id}
+                  onNavigatePost={onNavigatePost}
+                  heightClass="h-[340px]"
+                />
+              </Suspense>
+            </div>
+          </>
+        )}
       </div>
 
       {/* MEDIA ASSET PICKER MODAL */}
-      {mediaModalOpen && (
-        <Portal>
-          <div
-            className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4"
-            dir="rtl"
-            onClick={() => setMediaModalOpen(false)}
-          >
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="media-modal-title"
-            className="w-full max-w-3xl rounded-2xl border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#0B111E] shadow-2xl overflow-hidden"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-center justify-between px-6 py-4 border-b border-[#E2E8F0] dark:border-[#1E293B] bg-[#F1F5F9] dark:bg-[#111A2E]">
-              <div>
-                <h3 id="media-modal-title" className="text-base font-serif-display font-semibold">
-                  {t('editor.files.title')}
-                </h3>
-                <p className="text-xs text-[#64748B]">{t('editor.files.subtitle')}</p>
-              </div>
-              <div className="flex items-center gap-2">
-                <input
-                  ref={fileUploadInputRef}
-                  type="file"
-                  accept="image/*,video/*,audio/*,.mp4,.webm,.mov,.m4v,.ogv,.mkv,.avi,.mp3,.wav,.ogg,.m4a,.pdf"
-                  multiple
-                  onChange={handleUploadNewMediaToMinio}
-                  className="hidden"
-                />
-                <button
-                  type="button"
-                  disabled={isUploadingMedia}
-                  onClick={() => fileUploadInputRef.current?.click()}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#1E40AF] text-white text-xs font-medium hover:bg-[#1E3A8A] disabled:opacity-50"
-                >
-                  <Upload className="w-3.5 h-3.5" />
-                  <span>
-                    {isUploadingMedia ? t('common.loading') : t('editor.files.upload_btn')}
-                  </span>
-                </button>
-              </div>
-            </div>
-
-            <div className="p-6 max-h-[65vh] overflow-y-auto grid grid-cols-2 sm:grid-cols-3 gap-3">
-              {vaultAssets.map((asset) => {
-                const isSelected = selectedForGroup.includes(asset.id);
-                return (
-                  <div
-                    key={asset.id}
-                    onClick={() => {
-                      if (mediaModalTarget?.mode === 'new-media-group') {
-                        setSelectedForGroup((prev) =>
-                          isSelected ? prev.filter((id) => id !== asset.id) : [...prev, asset.id]
-                        );
-                      } else {
-                        applySelectedVaultAsset(asset);
-                      }
-                    }}
-                    className={`group relative rounded-xl overflow-hidden border cursor-pointer transition-all ${
-                      isSelected
-                        ? 'border-[#1E40AF] ring-2 ring-[#1E40AF]'
-                        : 'border-[#E2E8F0] dark:border-[#1E293B] hover:border-[#1E40AF]'
-                    }`}
-                  >
-                    <div className="aspect-[4/3] bg-[#F1F5F9] dark:bg-[#111A2E]">
-                      <ImageWithFallback
-                        src={asset.publicUrl}
-                        alt={asset.originalName}
-                        mimeType={asset.mimeType}
-                        className="w-full h-full object-cover"
-                      />
-                    </div>
-                    <div className="p-2 bg-[#F1F5F9] dark:bg-[#111A2E]">
-                      <div className="text-xs font-medium truncate" dir="ltr">
-                        {asset.originalName}
-                      </div>
-                      <div className="text-[10px]  text-[#64748B] truncate">
-                        {formatBytes(asset.sizeBytes)}
-                      </div>
-                    </div>
-                    {isSelected && (
-                      <div className="absolute top-2 right-2 w-6 h-6 rounded-full bg-[#1E40AF] text-white flex items-center justify-center">
-                        <CheckCircle2 className="w-4 h-4" />
-                      </div>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
-
-            <div className="flex items-center justify-between px-6 py-3.5 border-t border-[#E2E8F0] dark:border-[#1E293B] bg-[#F1F5F9] dark:bg-[#111A2E]">
-              <span className="text-xs text-[#64748B]">
-                {mediaModalTarget?.mode === 'new-media-group'
-                  ? toPersianDigits(selectedForGroup.length)
-                  : ''}
-              </span>
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => setMediaModalOpen(false)}
-                  className="px-4 py-2 min-h-[44px] inline-flex items-center justify-center rounded-lg text-xs text-[#64748B] hover:text-[#0F172A] dark:hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E40AF]"
-                  aria-label={t('common.close')}
-                >
-                  {t('common.close')}
-                </button>
-                {mediaModalTarget?.mode === 'new-media-group' && (
-                  <button
-                    type="button"
-                    disabled={selectedForGroup.length === 0}
-                    onClick={createMediaGroupFromSelection}
-                    className="px-4 py-1.5 rounded-lg bg-[#1E40AF] text-white text-xs font-medium hover:bg-[#1E3A8A] disabled:opacity-40"
-                  >
-                    {t('common.confirm')} ({toPersianDigits(selectedForGroup.length)})
-                  </button>
-                )}
-              </div>
-            </div>
-          </div>
-        </div>
-        </Portal>
-      )}
+      <EditorMediaVaultModal
+        isOpen={mediaModalOpen}
+        target={mediaModalTarget}
+        vaultAssets={vaultAssets}
+        selectedForGroup={selectedForGroup}
+        isUploadingMedia={isUploadingMedia}
+        fileUploadInputRef={fileUploadInputRef}
+        onClose={() => setMediaModalOpen(false)}
+        onUploadFiles={handleUploadNewMediaToMinio}
+        onToggleGroupSelection={(assetId) =>
+          setSelectedForGroup((prev) =>
+            prev.includes(assetId) ? prev.filter((id) => id !== assetId) : [...prev, assetId]
+          )
+        }
+        onSelectSingleAsset={applySelectedVaultAsset}
+        onConfirmMediaGroup={createMediaGroupFromSelection}
+      />
     </div>
   );
 };

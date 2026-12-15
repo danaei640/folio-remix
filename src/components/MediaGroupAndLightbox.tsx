@@ -12,7 +12,14 @@ import {
 import type { MediaGroupItem } from '../types/folio';
 import { isAudioMedia, isVideoMedia } from '../lib/utils';
 import { t, toPersianDigits } from '../lib/i18n';
-import { Portal } from './Portal';
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogTitle,
+} from './ui/dialog';
+import { Button } from './ui/button';
+import { Input } from './ui/input';
 
 interface MediaGroupGridProps {
   items: MediaGroupItem[];
@@ -107,7 +114,6 @@ export const MediaGroupGrid: React.FC<MediaGroupGridProps> = ({
   useEffect(() => {
     if (lightboxIndex === null) return;
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setLightboxIndex(null);
       if (e.key === 'ArrowRight') {
         setLightboxIndex((prev) => (prev !== null ? (prev + 1) % items.length : null));
       }
@@ -151,24 +157,16 @@ export const MediaGroupGrid: React.FC<MediaGroupGridProps> = ({
             </>
           )}
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2">
           {editable && onAddMediaToGroup && (
-            <button
-              type="button"
-              onClick={onAddMediaToGroup}
-              className="text-xs font-medium text-[#1E40AF] dark:text-[#38BDF8] hover:underline whitespace-nowrap shrink-0"
-            >
+            <Button variant="link" size="xs" onClick={onAddMediaToGroup}>
               {t('lightbox.add_to_grid')}
-            </button>
+            </Button>
           )}
-          <button
-            type="button"
-            onClick={() => setLightboxIndex(0)}
-            className="inline-flex items-center gap-1 text-xs text-[#0F172A] dark:text-[#F1F5F9] hover:text-[#1E40AF] dark:hover:text-[#38BDF8] transition-colors whitespace-nowrap shrink-0"
-          >
+          <Button variant="ghost" size="xs" onClick={() => setLightboxIndex(0)} className="gap-1">
             <Maximize2 className="w-3 h-3" />
             <span>{t('lightbox.open_lightbox')}</span>
-          </button>
+          </Button>
         </div>
       </div>
 
@@ -234,166 +232,170 @@ export const MediaGroupGrid: React.FC<MediaGroupGridProps> = ({
 
       {/* Editable Captions List in Editor Mode */}
       {editable && onUpdateCaption && (
-        <div className="mt-2 space-y-1.5 bg-[#F1F5F9]/60 dark:bg-[#111A2E]/60 p-2.5 rounded border border-[#E2E8F0] dark:border-[#1E293B]">
-          <div className="text-[11px] text-[#64748B] dark:text-[#94A3B8] font-sans-ui mb-1">
+        <div className="mt-2 space-y-1.5 bg-surface/60 p-2.5 rounded-lg border border-border">
+          <div className="text-[11px] text-muted-foreground font-sans-ui mb-1">
             {t('lightbox.editor_captions_hint', { count: items.length })}
           </div>
           {items.map((it, i) => (
             <div key={it.id || i} className="flex items-center gap-2 text-xs">
-              <span className=" text-[#64748B] w-16 shrink-0">
+              <span className="text-muted-foreground w-16 shrink-0">
                 {t('lightbox.image_num', { num: i + 1 })}
               </span>
-              <input
-                type="text"
+              <Input
                 value={it.caption}
                 onChange={(e) => onUpdateCaption(it.id, e.target.value)}
                 placeholder={t('lightbox.caption_placeholder')}
-                className="flex-1 px-2 py-1 rounded border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#0B111E] text-xs text-right"
+                className="flex-1 h-8 text-xs text-right"
               />
               {onRemoveItem && items.length > 1 && (
-                <button
-                  type="button"
+                <Button
+                  variant="ghost"
+                  size="xs"
                   onClick={() => onRemoveItem(it.id)}
-                  className="text-xs text-[#64748B] hover:text-red-600 px-1.5"
+                  className="text-muted-foreground hover:text-destructive"
                 >
                   {t('common.delete')}
-                </button>
+                </Button>
               )}
             </div>
           ))}
         </div>
       )}
 
-      {/* Full-Screen Lightbox Modal with Caption Text & Bottom Media Rail */}
-      {lightboxIndex !== null && items[lightboxIndex] && (
-        <Portal>
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-label={t('lightbox.archival_media')}
-            className="fixed inset-0 z-50 bg-[#0B111E]/95 backdrop-blur-md flex flex-col justify-between p-4 sm:p-6"
-            onClick={() => setLightboxIndex(null)}
+      {/* Full-Screen Lightbox Dialog with Caption Text & Bottom Media Rail */}
+      <Dialog
+        open={lightboxIndex !== null && Boolean(items[lightboxIndex])}
+        onOpenChange={(open) => {
+          if (!open) setLightboxIndex(null);
+        }}
+      >
+        {lightboxIndex !== null && items[lightboxIndex] && (
+          <DialogContent
+            hideCloseButton
+            className="inset-0 left-0 top-0 translate-x-0 translate-y-0 w-screen h-screen max-w-none rounded-none border-0 bg-[#0B111E]/95 backdrop-blur-md flex flex-col justify-between p-4 sm:p-6 shadow-none"
           >
-          {/* Top Bar */}
-          <div
-            className="flex items-center justify-between text-white/80 max-w-6xl w-full mx-auto"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-center gap-3 text-xs font-sans-ui">
-              <span className=" text-white font-medium">
-                {t('lightbox.image_counter', {
-                  current: lightboxIndex + 1,
-                  total: items.length,
-                })}
-              </span>
-              <span aria-hidden="true" className="text-white/30">
-                •
-              </span>
-              <span className="text-white/70 truncate max-w-md">
-                {toPersianDigits(
-                  items[lightboxIndex].originalName || t('lightbox.archival_media')
-                )}
-              </span>
-            </div>
-            <button
-              type="button"
-              onClick={() => setLightboxIndex(null)}
-              aria-label={t('common.close')}
-              className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-md bg-white/10 hover:bg-white/20 text-white text-xs transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-            >
-              <span>{t('common.close')}</span>
-              <X className="w-3.5 h-3.5" />
-            </button>
-          </div>
-
-          {/* Center Media Stage + Prev/Next Controls */}
-          <div
-            className="relative flex-1 flex flex-col items-center justify-center my-4 max-w-5xl w-full mx-auto overflow-hidden"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="relative w-full flex items-center justify-center max-h-[62vh]">
-              {items.length > 1 && (
-                <button
-                  type="button"
-                  onClick={() =>
-                    setLightboxIndex((lightboxIndex - 1 + items.length) % items.length)
-                  }
-                  aria-label={t('common.prev_page')}
-                  className="absolute left-2 sm:left-4 z-10 w-11 h-11 min-w-[44px] min-h-[44px] rounded-full bg-black/60 hover:bg-black/85 border border-white/15 text-white flex items-center justify-center transition-transform active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-                >
-                  <ChevronLeft className="w-5 h-5" />
-                </button>
+            <DialogTitle className="sr-only">{t('lightbox.archival_media')}</DialogTitle>
+            <DialogDescription className="sr-only">
+              {toPersianDigits(
+                items[lightboxIndex].caption ||
+                  items[lightboxIndex].originalName ||
+                  t('lightbox.archival_media')
               )}
+            </DialogDescription>
 
-              <ImageWithFallback
-                src={items[lightboxIndex].url}
-                alt={items[lightboxIndex].alt || items[lightboxIndex].caption}
-                mimeType={items[lightboxIndex].mimeType}
-                controls={true}
-                className="max-h-[60vh] max-w-full w-auto object-contain rounded shadow-2xl border border-white/10"
-              />
-
-              {items.length > 1 && (
-                <button
-                  type="button"
-                  onClick={() => setLightboxIndex((lightboxIndex + 1) % items.length)}
-                  aria-label={t('common.next_page')}
-                  className="absolute right-2 sm:right-4 z-10 w-11 h-11 min-w-[44px] min-h-[44px] rounded-full bg-black/60 hover:bg-black/85 border border-white/15 text-white flex items-center justify-center transition-transform active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-                >
-                  <ChevronRight className="w-5 h-5" />
-                </button>
-              )}
+            {/* Top Bar */}
+            <div className="flex items-center justify-between text-white/80 max-w-6xl w-full mx-auto">
+              <div className="flex items-center gap-3 text-xs font-sans-ui">
+                <span className="text-white font-medium tabular-nums">
+                  {t('lightbox.image_counter', {
+                    current: lightboxIndex + 1,
+                    total: items.length,
+                  })}
+                </span>
+                <span aria-hidden="true" className="text-white/30">
+                  •
+                </span>
+                <span className="text-white/70 truncate max-w-md">
+                  {toPersianDigits(
+                    items[lightboxIndex].originalName || t('lightbox.archival_media')
+                  )}
+                </span>
+              </div>
+              <Button
+                variant="ghost"
+                onClick={() => setLightboxIndex(null)}
+                aria-label={t('common.close')}
+                className="min-h-[44px] min-w-[44px] px-3 py-1.5 bg-white/10 hover:bg-white/20 text-white hover:text-white focus-visible:ring-white"
+              >
+                <span>{t('common.close')}</span>
+                <X className="w-3.5 h-3.5" />
+              </Button>
             </div>
 
-            {/* Caption Text Below Active Media */}
-            <div className="mt-4 max-w-2xl text-center px-4">
-              <p className="text-sm sm:text-base font-serif-prose italic text-[#F1F5F9] leading-relaxed">
-                {toPersianDigits(
-                  items[lightboxIndex].caption ||
-                    items[lightboxIndex].alt ||
-                    t('lightbox.image_num', { num: lightboxIndex + 1 })
-                )}
-              </p>
-            </div>
-          </div>
-
-          {/* Bottom Media Rail */}
-          <div
-            className="max-w-4xl w-full mx-auto pt-3 border-t border-white/15"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-center justify-center gap-2 overflow-x-auto py-1">
-              {items.map((railItem, idx) => {
-                const isActive = idx === lightboxIndex;
-                return (
-                  <button
-                    key={railItem.id || idx}
-                    type="button"
-                    onClick={() => setLightboxIndex(idx)}
-                    className={`relative group shrink-0 w-16 h-12 sm:w-20 sm:h-14 rounded overflow-hidden border transition-all ${
-                      isActive
-                        ? 'border-[#38BDF8] ring-2 ring-[#38BDF8]/70 opacity-100 scale-105'
-                        : 'border-white/20 opacity-50 hover:opacity-85'
-                    }`}
+            {/* Center Media Stage + Prev/Next Controls */}
+            <div className="relative flex-1 flex flex-col items-center justify-center my-4 max-w-5xl w-full mx-auto overflow-hidden">
+              <div className="relative w-full flex items-center justify-center max-h-[62vh]">
+                {items.length > 1 && (
+                  <Button
+                    variant="ghost"
+                    size="iconTouch"
+                    onClick={() =>
+                      setLightboxIndex((lightboxIndex - 1 + items.length) % items.length)
+                    }
+                    aria-label={t('common.prev_page')}
+                    className="absolute left-2 sm:left-4 z-10 w-11 h-11 min-w-[44px] min-h-[44px] rounded-full bg-black/60 hover:bg-black/85 border border-white/15 text-white hover:text-white active:scale-95 focus-visible:ring-white"
                   >
-                    <ImageWithFallback
-                      src={railItem.url}
-                      alt={railItem.caption || t('lightbox.image_num', { num: idx + 1 })}
-                      mimeType={railItem.mimeType}
-                      controls={false}
-                      className="w-full h-full object-cover"
-                    />
-                    <span className="absolute bottom-0.5 right-1 text-[10px]  text-white bg-black/60 px-1 rounded">
-                      {toPersianDigits(idx + 1)}
-                    </span>
-                  </button>
-                );
-              })}
+                    <ChevronLeft className="w-5 h-5" />
+                  </Button>
+                )}
+
+                <ImageWithFallback
+                  src={items[lightboxIndex].url}
+                  alt={items[lightboxIndex].alt || items[lightboxIndex].caption}
+                  mimeType={items[lightboxIndex].mimeType}
+                  controls={true}
+                  className="max-h-[60vh] max-w-full w-auto object-contain rounded shadow-2xl border border-white/10"
+                />
+
+                {items.length > 1 && (
+                  <Button
+                    variant="ghost"
+                    size="iconTouch"
+                    onClick={() => setLightboxIndex((lightboxIndex + 1) % items.length)}
+                    aria-label={t('common.next_page')}
+                    className="absolute right-2 sm:right-4 z-10 w-11 h-11 min-w-[44px] min-h-[44px] rounded-full bg-black/60 hover:bg-black/85 border border-white/15 text-white hover:text-white active:scale-95 focus-visible:ring-white"
+                  >
+                    <ChevronRight className="w-5 h-5" />
+                  </Button>
+                )}
+              </div>
+
+              {/* Caption Text Below Active Media */}
+              <div className="mt-4 max-w-2xl text-center px-4">
+                <p className="text-sm sm:text-base font-serif-prose italic text-[#F1F5F9] leading-relaxed">
+                  {toPersianDigits(
+                    items[lightboxIndex].caption ||
+                      items[lightboxIndex].alt ||
+                      t('lightbox.image_num', { num: lightboxIndex + 1 })
+                  )}
+                </p>
+              </div>
             </div>
-          </div>
-        </div>
-        </Portal>
-      )}
+
+            {/* Bottom Media Rail */}
+            <div className="max-w-4xl w-full mx-auto pt-3 border-t border-white/15">
+              <div className="flex items-center justify-center gap-2 overflow-x-auto py-1">
+                {items.map((railItem, idx) => {
+                  const isActive = idx === lightboxIndex;
+                  return (
+                    <button
+                      key={railItem.id || idx}
+                      type="button"
+                      onClick={() => setLightboxIndex(idx)}
+                      className={`relative group shrink-0 w-16 h-12 sm:w-20 sm:h-14 rounded overflow-hidden border transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white ${
+                        isActive
+                          ? 'border-[#38BDF8] ring-2 ring-[#38BDF8]/70 opacity-100 scale-105'
+                          : 'border-white/20 opacity-50 hover:opacity-85'
+                      }`}
+                    >
+                      <ImageWithFallback
+                        src={railItem.url}
+                        alt={railItem.caption || t('lightbox.image_num', { num: idx + 1 })}
+                        mimeType={railItem.mimeType}
+                        controls={false}
+                        className="w-full h-full object-cover"
+                      />
+                      <span className="absolute bottom-0.5 right-1 text-[10px] text-white bg-black/60 px-1 rounded tabular-nums">
+                        {toPersianDigits(idx + 1)}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          </DialogContent>
+        )}
+      </Dialog>
     </div>
   );
 };

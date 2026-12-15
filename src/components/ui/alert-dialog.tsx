@@ -14,7 +14,7 @@ export const AlertDialogOverlay = React.forwardRef<
   <AlertDialogPrimitive.Overlay
     ref={ref}
     className={cn(
-      'fixed inset-0 z-50 bg-slate-950/55 backdrop-blur-[2px] transition-opacity duration-150',
+      'fixed inset-0 z-50 bg-slate-950/55 backdrop-blur-[2px] folio-overlay-anim',
       className
     )}
     {...props}
@@ -32,7 +32,7 @@ export const AlertDialogContent = React.forwardRef<
       ref={ref}
       dir="rtl"
       className={cn(
-        'fixed left-1/2 top-1/2 z-50 grid w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 gap-4 rounded-xl border border-border bg-background p-6 text-foreground shadow-2xl font-sans-ui focus:outline-none',
+        'fixed left-1/2 top-1/2 z-50 grid w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 gap-4 rounded-xl border border-border bg-background p-6 text-foreground shadow-2xl font-sans-ui focus:outline-none folio-dialog-anim',
         className
       )}
       {...props}
