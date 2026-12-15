@@ -10,6 +10,7 @@ export * from './routing';
 export * from './postFactory';
 export * from './recommendations';
 export * from './formatters';
+export * from './theme';
 
 export * from '../../lib/backlinksEngine';
 export * from '../../lib/commandPaletteEngine';

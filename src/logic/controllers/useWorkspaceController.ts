@@ -21,6 +21,12 @@ import {
   type ActiveRouteDescriptor,
   type ParsedRoute,
 } from '../domain/routing';
+import {
+  normalizeThemeMode,
+  resolveEffectiveDarkMode,
+  toggleThemeModeBinary,
+  type ThemeMode,
+} from '../domain/theme';
 import { matchGlobalShortcut } from '../../lib/keyboardShortcuts';
 import {
   collectReferencedReaderPostIds,
@@ -38,6 +44,7 @@ export interface WorkspaceControllerState {
   canAccessEditor: boolean;
   canAccessAdmin: boolean;
   offlineModeActive: boolean;
+  themeMode: ThemeMode;
   darkMode: boolean;
   visitorProfile: VisitorProfile | null;
   fieldDefinitions: FieldDefinition[];
@@ -64,6 +71,7 @@ export interface WorkspaceControllerActions {
   openPost: (postId: string, resume?: boolean) => void;
   openGlobalGraph: () => void;
   refreshWorkspace: () => Promise<void>;
+  setThemeMode: (mode: ThemeMode) => void;
   toggleDarkMode: () => void;
   acceptCookieConsent: () => Promise<void>;
   updateVisitorPreferences: (prefs: Partial<VisitorPreferences>) => Promise<void>;
@@ -138,7 +146,16 @@ export function useWorkspaceController(
   const [readerPostCache, setReaderPostCache] = useState<Record<string, PostRecord>>({});
   const [fieldDefinitions, setFieldDefinitions] = useState<FieldDefinition[]>([]);
   const [tags, setTags] = useState<TagRecord[]>([]);
-  const [darkMode, setDarkMode] = useState<boolean>(false);
+  const [themeMode, setThemeModeState] = useState<ThemeMode>(() =>
+    normalizeThemeMode(arch.themeSurface.readThemeMode?.(), false)
+  );
+  const [systemPrefersDark, setSystemPrefersDark] = useState<boolean>(
+    () => arch.themeSurface.getSystemPrefersDark?.() ?? false
+  );
+  const darkMode = useMemo(
+    () => resolveEffectiveDarkMode(themeMode, systemPrefersDark),
+    [themeMode, systemPrefersDark]
+  );
   const [visitorProfile, setVisitorProfile] = useState<VisitorProfile | null>(null);
   const [offlineModeActive, setOfflineModeActive] = useState<boolean>(() =>
     arch.offlineRuntime.isOfflineActive()
@@ -173,6 +190,12 @@ export function useWorkspaceController(
   }, [arch]);
 
   useEffect(() => {
+    return arch.themeSurface.subscribeSystemTheme?.((prefersDark) => {
+      setSystemPrefersDark(prefersDark);
+    });
+  }, [arch]);
+
+  useEffect(() => {
     arch.themeSurface.applyDarkMode(darkMode);
   }, [arch, darkMode]);
 
@@ -184,11 +207,12 @@ export function useWorkspaceController(
       if (snapshot.visitorProfile) {
         setVisitorProfile(snapshot.visitorProfile);
       }
-      if (snapshot.preferredDarkMode !== undefined) {
-        setDarkMode(snapshot.preferredDarkMode);
+      const storedMode = arch.themeSurface.readThemeMode?.();
+      if (!storedMode && snapshot.preferredDarkMode !== undefined) {
+        setThemeModeState(snapshot.preferredDarkMode ? 'dark' : 'light');
       }
     },
-    []
+    [arch]
   );
 
   const refreshWorkspace = useCallback(async () => {
@@ -240,12 +264,16 @@ export function useWorkspaceController(
       } else if (intent === 'TOGGLE_LIBRARY') {
         setHistoryDrawerOpen((open) => !open);
       } else if (intent === 'TOGGLE_THEME') {
-        setDarkMode((prev) => !prev);
+        setThemeModeState((prev) => {
+          const next = toggleThemeModeBinary(prev, systemPrefersDark);
+          arch.themeSurface.writeThemeMode?.(next);
+          return next;
+        });
       }
     };
     window.addEventListener('keydown', onGlobalKeyDown);
     return () => window.removeEventListener('keydown', onGlobalKeyDown);
-  }, [navigate, currentUser, offlineModeActive]);
+  }, [navigate, currentUser, offlineModeActive, systemPrefersDark, arch]);
 
   const ensureReaderPosts = useCallback(
     async (ids: string[]) => {
@@ -284,13 +312,20 @@ export function useWorkspaceController(
     [service]
   );
 
+  const setThemeMode = useCallback(
+    (mode: ThemeMode) => {
+      setThemeModeState(mode);
+      arch.themeSurface.writeThemeMode?.(mode);
+      const effectiveDark = resolveEffectiveDarkMode(mode, systemPrefersDark);
+      void updateVisitorPreferences({ darkMode: effectiveDark });
+    },
+    [arch, systemPrefersDark, updateVisitorPreferences]
+  );
+
   const toggleDarkMode = useCallback(() => {
-    setDarkMode((prev) => {
-      const next = !prev;
-      void updateVisitorPreferences({ darkMode: next });
-      return next;
-    });
-  }, [updateVisitorPreferences]);
+    const nextMode = toggleThemeModeBinary(themeMode, systemPrefersDark);
+    setThemeMode(nextMode);
+  }, [themeMode, systemPrefersDark, setThemeMode]);
 
   const likeWithCookieOnly = useCallback(
     async (postId: string) => {
@@ -536,6 +571,7 @@ export function useWorkspaceController(
       canAccessEditor,
       canAccessAdmin,
       offlineModeActive,
+      themeMode,
       darkMode,
       visitorProfile,
       fieldDefinitions,
@@ -561,6 +597,7 @@ export function useWorkspaceController(
       openPost,
       openGlobalGraph,
       refreshWorkspace,
+      setThemeMode,
       toggleDarkMode,
       acceptCookieConsent,
       updateVisitorPreferences,

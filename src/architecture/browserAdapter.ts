@@ -121,6 +121,8 @@ export const browserRouterPort: RouterPort = {
   },
 };
 
+export const THEME_MODE_STORAGE_KEY = 'folio_theme_mode';
+
 export const browserThemeSurfacePort: ThemeSurfacePort = {
   applyDarkMode(darkMode: boolean): void {
     if (typeof document === 'undefined') return;
@@ -129,6 +131,34 @@ export const browserThemeSurfacePort: ThemeSurfacePort = {
     } else {
       document.documentElement.classList.remove('dark');
     }
+  },
+  readThemeMode() {
+    const raw = browserStoragePort.getItem(THEME_MODE_STORAGE_KEY);
+    if (raw === 'light' || raw === 'dark' || raw === 'system') {
+      return raw;
+    }
+    return null;
+  },
+  writeThemeMode(mode) {
+    browserStoragePort.setItem(THEME_MODE_STORAGE_KEY, mode);
+  },
+  getSystemPrefersDark(): boolean {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
+      return false;
+    }
+    return window.matchMedia('(prefers-color-scheme: dark)').matches;
+  },
+  subscribeSystemTheme(listener: (prefersDark: boolean) => void): () => void {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
+      return () => {};
+    }
+    const mq = window.matchMedia('(prefers-color-scheme: dark)');
+    const onChange = (event: MediaQueryListEvent) => listener(event.matches);
+    if (typeof mq.addEventListener === 'function') {
+      mq.addEventListener('change', onChange);
+      return () => mq.removeEventListener('change', onChange);
+    }
+    return () => {};
   },
 };
 

@@ -55,8 +55,14 @@ export interface StoragePort {
   removeItem(key: string): void;
 }
 
+export type ThemeModePreference = 'light' | 'dark' | 'system';
+
 export interface ThemeSurfacePort {
   applyDarkMode(darkMode: boolean): void;
+  readThemeMode?(): ThemeModePreference | null;
+  writeThemeMode?(mode: ThemeModePreference): void;
+  getSystemPrefersDark?(): boolean;
+  subscribeSystemTheme?(listener: (prefersDark: boolean) => void): () => void;
 }
 
 export interface AppEventBusPort {

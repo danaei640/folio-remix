@@ -90,6 +90,8 @@
   --color-danger-foreground: var(--danger-foreground);
   --color-success: var(--success);
   --color-success-foreground: var(--success-foreground);
+  --color-header: var(--header-bg);
+  --color-header-border: var(--header-border);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -130,6 +132,33 @@
   --success-foreground: #047857;
   --ring: #1E40AF;
   --radius: 0.5rem;
+
+  /* Shared Single-Column Page Container Tokens (Header -> Body -> Footer alignment) */
+  --page-max-width: 80rem;
+  --page-gutter-inline: 1rem;
+
+  /* Index Page Header Tokens (spacing, sizing, surface, elevation) */
+  --header-height: 3.75rem;
+  --header-logo-size: 1.75rem;
+  --header-brand-gap: 0.625rem;
+  --header-brand-max-width: 11rem;
+  --header-brand-nav-gap: 2rem;
+  --header-nav-item-gap: 1.5rem;
+  --header-z-index: 30;
+  --header-transition-duration: 180ms;
+  --header-bg: color-mix(in srgb, var(--background) 92%, transparent);
+  --header-border: var(--border);
+  --header-shadow-rest: none;
+  --header-shadow-scrolled:
+    0 1px 2px 0 rgb(15 23 42 / 0.05),
+    0 6px 18px -4px rgb(15 23 42 / 0.07);
+}
+
+@media (min-width: 640px) {
+  :root {
+    --page-gutter-inline: 1.5rem;
+    --header-brand-max-width: 14rem;
+  }
 }
 
 .dark {
@@ -165,6 +194,14 @@
   --success: #10B981;
   --success-foreground: #34D399;
   --ring: #38BDF8;
+
+  /* Dark Theme Header Surface & Elevation Tokens */
+  --header-bg: color-mix(in srgb, var(--background) 92%, transparent);
+  --header-border: var(--border);
+  --header-shadow-rest: none;
+  --header-shadow-scrolled:
+    0 1px 2px 0 rgb(2 6 23 / 0.5),
+    0 8px 20px -4px rgb(2 6 23 / 0.55);
 }
 
 @layer base {
@@ -746,6 +783,50 @@
 }
 
 /* ============================================================================
+   SHARED SINGLE-COLUMN PAGE CONTAINER & INDEX HEADER ELEVATION
+   Header (Phase 1), Body (Phase 2), and Footer (Phase 3) share `.page-container`
+   so leading/trailing edges align vertically across the single-column flow.
+   ============================================================================ */
+.page-container {
+  width: 100%;
+  max-width: var(--page-max-width);
+  margin-inline: auto;
+  padding-inline: var(--page-gutter-inline);
+}
+
+.index-header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: var(--header-z-index);
+  width: 100%;
+  background-color: var(--header-bg);
+  border-block-end: 1px solid var(--header-border);
+  box-shadow: var(--header-shadow-rest);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: box-shadow var(--header-transition-duration) cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.index-header[data-scrolled='true'] {
+  box-shadow: var(--header-shadow-scrolled);
+}
+
+.index-header-inner {
+  height: var(--header-height);
+  display: flex;
+  align-items: center;
+}
+
+.index-header-sentinel {
+  display: block;
+  width: 100%;
+  height: 1px;
+  margin-block-end: -1px;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+/* ============================================================================
    ACCESSIBILITY: REDUCED MOTION SAFEGUARD
    Guarantees immediate visibility (no stuck opacity: 0), disables smooth scroll,
    and sets animation-name: none so Radix Presence unmounts immediately without
@@ -754,6 +835,10 @@
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .index-header {
+    transition: none;
   }
 
   *,
