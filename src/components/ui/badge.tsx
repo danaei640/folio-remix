@@ -8,17 +8,17 @@ const badgeVariants = cva(
     variants: {
       variant: {
         default:
-          'border-[#1E40AF]/25 bg-[#1E40AF]/10 text-[#1E40AF] dark:border-[#38BDF8]/30 dark:bg-[#38BDF8]/15 dark:text-[#38BDF8]',
+          'border-[var(--primary)]/25 bg-[var(--primary)]/10 text-[var(--primary)] dark:border-[var(--primary)]/30 dark:bg-[var(--primary)]/15 dark:text-[var(--primary)]',
         secondary:
           'border-border bg-surface text-text-secondary',
         outline:
           'border-border bg-transparent text-foreground',
         amber:
-          'border-[#CA8A04]/35 bg-[#CA8A04]/12 text-[#A16207] dark:text-[#FACC15]',
+          'border-[var(--tertiary)]/35 bg-[var(--tertiary)]/12 text-[var(--on-tertiary-container)] dark:text-[var(--on-tertiary-container)]',
         success:
-          'border-[#059669]/30 bg-[#059669]/10 text-[#047857] dark:text-[#34D399]',
+          'border-[var(--success)]/30 bg-[var(--success)]/10 text-[var(--success-foreground)] dark:text-[var(--success-foreground)]',
         destructive:
-          'border-destructive/30 bg-destructive/10 text-destructive dark:text-[#F87171]',
+          'border-destructive/30 bg-destructive/10 text-destructive dark:text-[var(--error)]',
       },
     },
     defaultVariants: {

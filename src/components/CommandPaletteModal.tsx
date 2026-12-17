@@ -72,14 +72,14 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = (props) =
 
   const renderItemIcon = (item: CommandPaletteItem) => {
     if (item.kind === 'post') {
-      return <FileText className="w-4 h-4 shrink-0 text-[#1E40AF] dark:text-[#38BDF8]" />;
+      return <FileText className="w-4 h-4 shrink-0 text-[var(--primary)]" />;
     }
     if (item.kind === 'tag') {
-      return <Hash className="w-4 h-4 shrink-0 text-[#64748B]" />;
+      return <Hash className="w-4 h-4 shrink-0 text-[var(--on-surface-variant)]" />;
     }
     switch (item.actionId) {
       case 'new_post':
-        return <PenSquare className="w-4 h-4 shrink-0 text-[#1E40AF] dark:text-[#38BDF8]" />;
+        return <PenSquare className="w-4 h-4 shrink-0 text-[var(--primary)]" />;
       case 'toggle_theme':
         return darkMode ? <Sun className="w-4 h-4 shrink-0" /> : <Moon className="w-4 h-4 shrink-0" />;
       case 'open_library':
@@ -103,13 +103,13 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = (props) =
     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
       <DialogContent
         hideCloseButton={true}
-        className="max-w-xl p-0 overflow-hidden gap-0 top-[20%] translate-y-0"
+        className="max-w-xl p-0 overflow-hidden gap-0 top-[20%] translate-y-0 bg-[var(--surface-container-lowest)] dark:bg-[var(--surface-container)]"
       >
         <DialogTitle className="sr-only">{t('palette.trigger_aria')}</DialogTitle>
 
         {/* Search Input Bar */}
-        <div className="flex items-center gap-3 px-4 py-3.5 border-b border-border bg-background">
-          <Search className="w-4 h-4 text-muted-foreground shrink-0" />
+        <div className="flex items-center gap-3 px-4 py-3 border-b border-[var(--outline-variant)]">
+          <Search className="w-4 h-4 text-[var(--primary)] shrink-0" />
           <input
             ref={inputRef}
             type="text"
@@ -118,30 +118,30 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = (props) =
             onKeyDown={handleKeyDown}
             placeholder={t('palette.placeholder')}
             aria-label={t('palette.placeholder')}
-            className="flex-1 bg-transparent text-sm text-foreground placeholder:text-muted-foreground focus:outline-none"
+            className="flex-1 bg-transparent text-sm font-sans-ui text-foreground placeholder:text-[var(--on-surface-variant)] focus:outline-none"
           />
           <kbd
             dir="ltr"
-            className="hidden sm:inline-flex items-center px-1.5 py-0.5 rounded border border-border bg-surface text-[10px] font-mono text-muted-foreground"
+            className="hidden sm:inline-flex items-center px-2 py-0.5 rounded bg-[var(--surface-container)] dark:bg-[var(--surface-container-high)] text-[11px] font-sans-ui text-[var(--on-surface-variant)]"
           >
-            Esc
+            ESC
           </kbd>
         </div>
 
         {/* Grouped Results */}
-        <div className="max-h-[55vh] overflow-y-auto p-2 space-y-3 bg-background">
+        <div className="max-h-[55vh] overflow-y-auto p-2 space-y-3">
           {controller.loadingPosts && controller.items.length === 0 ? (
-            <div className="py-10 text-center text-xs text-muted-foreground">
+            <div className="py-10 text-center text-xs text-[var(--text-muted)]">
               {t('common.loading')}
             </div>
           ) : controller.sections.length === 0 ? (
-            <div className="py-10 text-center text-xs text-muted-foreground">
+            <div className="py-10 text-center text-xs text-[var(--text-muted)]">
               {t('palette.empty')}
             </div>
           ) : (
             controller.sections.map((section) => (
-              <div key={section.kind} className="space-y-1">
-                <div className="px-2.5 pt-1 text-[11px] font-medium text-muted-foreground">
+              <div key={section.kind} className="space-y-0.5">
+                <div className="px-2.5 pt-1 pb-1 text-[11px] font-sans-ui font-semibold uppercase tracking-wider text-[var(--on-surface-variant)]">
                   {section.label}
                 </div>
                 <div className="space-y-0.5">
@@ -156,10 +156,10 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = (props) =
                         type="button"
                         onMouseEnter={() => controller.setSelectedIndex(flatIndex)}
                         onClick={() => controller.executeItem(item)}
-                        className={`w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-lg text-right transition-colors duration-150 cursor-pointer ${
+                        className={`w-full flex items-center justify-between gap-3 px-2.5 py-2 rounded-md text-right font-sans-ui transition-colors duration-150 cursor-pointer ${
                           isActive
-                            ? 'bg-[#1E40AF]/10 dark:bg-[#38BDF8]/15 text-foreground'
-                            : 'text-foreground/85 hover:bg-surface'
+                            ? 'bg-[var(--surface-container)] dark:bg-[var(--surface-container-high)] text-foreground'
+                            : 'bg-transparent text-foreground hover:bg-[var(--surface-container)] dark:hover:bg-[var(--surface-container-high)]'
                         }`}
                       >
                         <div className="flex items-center gap-2.5 min-w-0">
@@ -169,29 +169,29 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = (props) =
                               {item.title}
                             </div>
                             {item.subtitle && (
-                              <div className="text-[11px] text-muted-foreground truncate mt-0.5">
+                              <div className="text-[11px] text-[var(--text-muted)] truncate mt-0.5">
                                 {item.subtitle}
                               </div>
                             )}
                           </div>
                         </div>
 
-                        <div className="flex items-center gap-2 shrink-0 text-[11px] text-muted-foreground">
+                        <div className="flex items-center gap-2 shrink-0 text-[11px] text-[var(--on-surface-variant)]">
                           {item.meta && (
-                            <span className="hidden sm:inline truncate max-w-[120px]">
+                            <span className="hidden sm:inline truncate max-w-[120px] uppercase font-medium tracking-wide">
                               {item.meta}
                             </span>
                           )}
                           {item.shortcut && (
                             <kbd
                               dir="ltr"
-                              className="px-1.5 py-0.5 rounded border border-border bg-surface text-[10px] font-mono"
+                              className="px-1.5 py-0.5 rounded bg-[var(--surface-container)] dark:bg-[var(--surface-container-high)] border border-[var(--outline-variant)] text-[10px] font-mono"
                             >
                               {item.shortcut}
                             </kbd>
                           )}
                           {isActive && (
-                            <CornerDownLeft className="w-3.5 h-3.5 text-[#1E40AF] dark:text-[#38BDF8]" />
+                            <CornerDownLeft className="w-3.5 h-3.5 text-[var(--primary)]" />
                           )}
                         </div>
                       </button>
@@ -204,7 +204,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = (props) =
         </div>
 
         {/* Footer Keyboard Hints */}
-        <div className="flex items-center justify-between gap-3 px-4 py-2.5 border-t border-border bg-surface/60 text-[11px] text-muted-foreground">
+        <div className="flex items-center justify-between gap-3 px-4 py-2.5 border-t border-[var(--outline-variant)] text-[11px] font-sans-ui text-[var(--text-muted)]">
           <div className="flex items-center gap-3">
             <span>{t('palette.hint.navigate')}</span>
             <span aria-hidden="true">·</span>

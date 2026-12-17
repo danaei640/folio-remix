@@ -29,7 +29,7 @@ export const KeyboardShortcutsModal: React.FC<KeyboardShortcutsModalProps> = ({
       <DialogContent className="max-w-2xl max-h-[85vh] flex flex-col p-0 font-sans-ui" dir="rtl">
         <DialogHeader className="px-6 py-4 border-b border-border">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-[#1E40AF]/10 dark:bg-[#38BDF8]/10 text-[#1E40AF] dark:text-[#38BDF8] flex items-center justify-center shrink-0">
+            <div className="w-8 h-8 rounded-lg bg-[var(--primary)]/10 dark:bg-[var(--primary)]/10 text-[var(--primary)] dark:text-[var(--primary)] flex items-center justify-center shrink-0">
               <Keyboard className="w-4 h-4" />
             </div>
             <div>
@@ -46,7 +46,7 @@ export const KeyboardShortcutsModal: React.FC<KeyboardShortcutsModalProps> = ({
             const list = FOLIO_KEYBOARD_SHORTCUTS.filter((s) => s.category === category);
             return (
               <section key={category} className="space-y-2.5">
-                <h3 className="text-xs font-bold text-[#1E40AF] dark:text-[#38BDF8] pb-1.5 border-b border-border">
+                <h3 className="text-xs font-bold text-[var(--primary)] dark:text-[var(--primary)] pb-1.5 border-b border-border">
                   {t(`shortcuts.cat.${category}`)}
                 </h3>
                 <ul className="space-y-2">

@@ -58,7 +58,7 @@ export const RouteViewport: React.FC<RouteViewportProps> = ({ state, actions }) 
   const renderActiveScreen = () => {
     if (!authChecked) {
       return (
-        <div className="max-w-6xl mx-auto px-6 py-24 text-center text-sm text-[#64748B] font-sans-ui">
+        <div className="max-w-6xl mx-auto px-6 py-24 text-center text-sm text-[var(--text-muted)] font-sans-ui">
           {t('app.loading_archive')}
         </div>
       );
@@ -146,10 +146,10 @@ export const RouteViewport: React.FC<RouteViewportProps> = ({ state, actions }) 
         if (currentUser.role !== 'ADMIN') {
           return (
             <div className="max-w-xl mx-auto px-6 py-20 text-center space-y-4 font-sans-ui">
-              <h1 className="text-2xl font-serif-display font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
+              <h1 className="text-2xl font-serif-display font-semibold text-[var(--foreground)] dark:text-[var(--surface-container-lowest)]">
                 {t('app.admin_required.title')}
               </h1>
-              <p className="text-xs text-[#64748B] dark:text-[#94A3B8] leading-relaxed">
+              <p className="text-xs text-[var(--text-muted)] dark:text-[var(--text-secondary)] leading-relaxed">
                 {t('app.admin_required.desc')}
               </p>
               <Button type="button" size="sm" onClick={() => actions.navigate('/editor')}>
@@ -248,7 +248,7 @@ export const RouteViewport: React.FC<RouteViewportProps> = ({ state, actions }) 
       <RouteTransitionContainer routeKey={route.transitionKey}>
         <Suspense
           fallback={
-            <div className="max-w-6xl mx-auto px-6 py-16 text-center text-xs text-[#64748B] dark:text-[#94A3B8] font-sans-ui">
+            <div className="max-w-6xl mx-auto px-6 py-16 text-center text-xs text-[var(--text-muted)] dark:text-[var(--text-secondary)] font-sans-ui">
               {t('common.loading')}
             </div>
           }

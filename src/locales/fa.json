@@ -21,6 +21,8 @@
   "app.theme.dark": "حالت تیره",
   "app.theme.system": "هماهنگ با سیستم",
   "app.header.primary_nav_label": "ناوبری اصلی نشریه",
+  "app.header.search_trigger": "جستجو در آرشیو...",
+  "app.header.pinned_tags_label": "برچسب‌های سنجاق‌شده",
   "app.header.more_menu": "گزینه‌های بیشتر",
   "app.header.navigation_group": "بخش‌های نشریه",
   "app.header.account_group": "حساب کاربری",
@@ -132,6 +134,7 @@
 
   "posts.hero.eyebrow": "شماره جاری • نشریه پژوهش‌های معماری، هنر و تاریخ",
   "posts.hero.badge": "آرشیو و نشریه تحریریه فولیو",
+  "posts.hero.aria_label": "جستجوی آرشیو",
   "posts.hero.title": "جستارهایی در معماری، هنر و تاریخ تمدن",
   "posts.hero.subtitle": "فضایی آرام برای خوانش عمیق رساله‌های پژوهشی، تک‌نگاری‌های هنری و پیوندهای مفهومی میان متون کلاسیک و معاصر.",
   "posts.hero.stat_posts": "رساله منتشرشده",

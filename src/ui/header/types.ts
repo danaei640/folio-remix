@@ -31,6 +31,10 @@ export interface HeaderNavItem {
   disabled?: boolean;
   /** Client-side click handler. */
   onSelect?: () => void;
+  /** Optional leading lucide icon component (navigation rail item). */
+  icon?: React.ComponentType<{ className?: string; 'aria-hidden'?: boolean | 'true' | 'false' }>;
+  /** Optional trailing numeric counter badge rendered as a pill (e.g. document or relation counts). */
+  count?: number;
 }
 
 export type HeaderAuthState =
@@ -65,6 +69,10 @@ export interface HeaderLabels {
   headerAriaLabel?: string;
   /** Accessible label for the primary `<nav>` landmark. */
   primaryNavAriaLabel: string;
+  /** Accessible & tooltip label for the tier-1 search trigger button. */
+  searchTriggerLabel: string;
+  /** Accessible label for the tier-2 pinned tags strip. */
+  pinnedTagsLabel: string;
   /** Accessible label & tooltip for the trailing "More" menu trigger button. */
   moreMenuTriggerLabel: string;
   /** Heading label inside the menu for collapsed primary nav items on narrow viewports. */
@@ -89,11 +97,31 @@ export interface HeaderLabels {
   shortcutsHint?: string;
 }
 
+export interface HeaderPinnedTag {
+  /** Tag display name (without the leading '#'). */
+  name: string;
+  /** Optional post count rendered as a tabular counter. */
+  count?: number;
+}
+
 export interface IndexHeaderProps {
   /** Leading brand block configuration (logo mark + product name). */
   brand: HeaderBrandConfig;
-  /** Primary horizontal navigation links (start-anchored after brand, collapses below 768px). */
+  /** Primary horizontal navigation links (tier-2 rail; collapses into the More menu below 768px). */
   navItems?: readonly HeaderNavItem[] | null;
+  /**
+   * Hides the tier-2 navigation rail (e.g. in article reading views) to reduce
+   * visual distraction while keeping navigation accessible inside the More menu.
+   */
+  hideNavRail?: boolean;
+  /** Optional tier-1 search trigger. When provided, renders a search button opening the command palette. */
+  onOpenSearch?: () => void;
+  /** Optional keycap hint shown inside the search trigger (e.g. '⌘K'). */
+  searchHint?: string;
+  /** Optional pinned tags strip rendered at the trailing edge of the tier-2 navigation rail. */
+  pinnedTags?: readonly HeaderPinnedTag[] | null;
+  /** Triggered when a pinned tag chip is selected. */
+  onOpenPinnedTag?: (tagName: string) => void;
   /** Authentication state governing Login/Account vs Logout exclusivity. */
   auth: HeaderAuthState;
   /** Triggered when the user selects Login / Account in the More menu. */

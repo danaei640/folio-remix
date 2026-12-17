@@ -270,7 +270,7 @@ export const LoadMoreButton: React.FC<LoadMoreButtonProps> = ({
         size="lg"
         onClick={onClick}
         disabled={loading}
-        className="text-xs font-semibold text-[#1E40AF] dark:text-[#38BDF8] hover:border-[#1E40AF] dark:hover:border-[#38BDF8]"
+        className="text-xs font-semibold text-[var(--primary)] dark:text-[var(--primary)] hover:border-[var(--primary)] dark:hover:border-[var(--primary)]"
       >
         <ChevronLeft className="w-4 h-4 -rotate-90" />
         <span>

@@ -229,12 +229,12 @@ export const EditorDashboardView: React.FC<EditorDashboardProps> = ({
   return (
     <div className="max-w-7xl mx-auto px-6 py-8 font-sans-ui space-y-6" dir="rtl">
       {/* Studio Workspace Header */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E2E8F0] dark:border-[#1E293B] pb-5">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--outline-variant)] dark:border-[var(--outline-variant)] pb-5">
         <div>
-          <h1 className="text-2xl font-serif-display font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
+          <h1 className="text-2xl font-serif-display font-semibold text-[var(--foreground)] dark:text-[var(--surface-container-lowest)]">
             {t('editor.dashboard.title')}
           </h1>
-          <p className="text-xs text-[#64748B] dark:text-[#94A3B8] mt-0.5">
+          <p className="text-xs text-[var(--text-muted)] dark:text-[var(--text-secondary)] mt-0.5">
             {isLocalZeroAuth
               ? t('editor.dashboard.subtitle_local')
               : currentUser.role === 'ADMIN'
@@ -284,7 +284,7 @@ export const EditorDashboardView: React.FC<EditorDashboardProps> = ({
             size="sm"
             onClick={onNavigateFiles}
           >
-            <HardDrive className="w-3.5 h-3.5 text-[#1E40AF] dark:text-[#38BDF8]" />
+            <HardDrive className="w-3.5 h-3.5 text-[var(--primary)] dark:text-[var(--primary)]" />
             <span>{t('editor.action.media_files')}</span>
           </Button>
 
@@ -307,13 +307,13 @@ export const EditorDashboardView: React.FC<EditorDashboardProps> = ({
 
       {showVaultGraph && (
         graphLoading && !graphPosts ? (
-          <div className="rounded-lg border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F1F5F9]/70 dark:bg-[#111A2E] px-5 py-10 text-center text-xs text-[#64748B] dark:text-[#94A3B8]">
+          <div className="rounded-lg border border-[var(--outline-variant)] dark:border-[var(--outline-variant)] bg-[var(--surface-container-low)]/70 dark:bg-[var(--surface-container-low)] px-5 py-10 text-center text-xs text-[var(--text-muted)] dark:text-[var(--text-secondary)]">
             {t('common.loading')}
           </div>
         ) : (
           <Suspense
             fallback={
-              <div className="rounded-lg border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F1F5F9]/70 dark:bg-[#111A2E] px-5 py-10 text-center text-xs text-[#64748B] dark:text-[#94A3B8]">
+              <div className="rounded-lg border border-[var(--outline-variant)] dark:border-[var(--outline-variant)] bg-[var(--surface-container-low)]/70 dark:bg-[var(--surface-container-low)] px-5 py-10 text-center text-xs text-[var(--text-muted)] dark:text-[var(--text-secondary)]">
                 {t('common.loading')}
               </div>
             }
@@ -432,20 +432,20 @@ export const EditorDashboardView: React.FC<EditorDashboardProps> = ({
 
       {/* Editor Post Cards Grid */}
       {archiveLoading && posts.length === 0 ? (
-        <div className="rounded-lg border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F1F5F9]/70 dark:bg-[#111A2E] px-5 py-12 text-center text-xs text-[#64748B] dark:text-[#94A3B8]">
+        <div className="rounded-lg border border-[var(--outline-variant)] dark:border-[var(--outline-variant)] bg-[var(--surface-container-low)]/70 dark:bg-[var(--surface-container-low)] px-5 py-12 text-center text-xs text-[var(--text-muted)] dark:text-[var(--text-secondary)]">
           {t('common.loading')}
         </div>
       ) : posts.length === 0 ? (
         !searchQuery && statusFilter === 'ALL' && Object.keys(fieldFilters).length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-[#CBD5E1] dark:border-[#1E293B] bg-[#F1F5F9]/50 dark:bg-[#111A2E]/50 px-6 py-14 text-center space-y-4 max-w-xl mx-auto my-4 font-sans-ui">
-            <div className="w-14 h-14 rounded-2xl bg-[#1E40AF]/10 dark:bg-[#38BDF8]/10 text-[#1E40AF] dark:text-[#38BDF8] flex items-center justify-center mx-auto shadow-xs">
+          <div className="rounded-2xl border border-dashed border-[var(--outline-variant)] dark:border-[var(--outline-variant)] bg-[var(--surface-container-low)]/50 dark:bg-[var(--surface-container-low)]/50 px-6 py-14 text-center space-y-4 max-w-xl mx-auto my-4 font-sans-ui">
+            <div className="w-14 h-14 rounded-2xl bg-[var(--primary)]/10 dark:bg-[var(--primary)]/10 text-[var(--primary)] dark:text-[var(--primary)] flex items-center justify-center mx-auto shadow-xs">
               <Plus className="w-7 h-7" />
             </div>
             <div className="space-y-1.5">
-              <h3 className="text-base font-serif-display font-bold text-[#0F172A] dark:text-[#F8FAFC]">
+              <h3 className="text-base font-serif-display font-bold text-[var(--foreground)] dark:text-[var(--surface-container-lowest)]">
                 {t('editor.empty_fresh.title')}
               </h3>
-              <p className="text-xs text-[#64748B] dark:text-[#94A3B8] leading-relaxed max-w-md mx-auto">
+              <p className="text-xs text-[var(--text-muted)] dark:text-[var(--text-secondary)] leading-relaxed max-w-md mx-auto">
                 {t('editor.empty_fresh.desc')}
               </p>
             </div>
@@ -466,11 +466,11 @@ export const EditorDashboardView: React.FC<EditorDashboardProps> = ({
             </div>
           </div>
         ) : (
-          <div className="rounded-lg border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F1F5F9]/70 dark:bg-[#111A2E] px-5 py-12 text-center space-y-1.5">
-            <h3 className="text-sm font-serif-display font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
+          <div className="rounded-lg border border-[var(--outline-variant)] dark:border-[var(--outline-variant)] bg-[var(--surface-container-low)]/70 dark:bg-[var(--surface-container-low)] px-5 py-12 text-center space-y-1.5">
+            <h3 className="text-sm font-serif-display font-semibold text-[var(--foreground)] dark:text-[var(--surface-container-lowest)]">
               {t('editor.empty.title')}
             </h3>
-            <p className="text-xs text-[#64748B] dark:text-[#94A3B8]">
+            <p className="text-xs text-[var(--text-muted)] dark:text-[var(--text-secondary)]">
               {t('editor.empty.desc')}
             </p>
           </div>
@@ -484,12 +484,12 @@ export const EditorDashboardView: React.FC<EditorDashboardProps> = ({
           return (
             <div
               key={post.id}
-              className="group rounded-lg border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F1F5F9]/60 dark:bg-[#111A2E] overflow-hidden flex flex-col justify-between transition-colors hover:border-[#1E40AF]/60"
+              className="group rounded-lg border border-[var(--outline-variant)] dark:border-[var(--outline-variant)] bg-[var(--surface-container-low)]/60 dark:bg-[var(--surface-container-low)] overflow-hidden flex flex-col justify-between transition-colors hover:border-[var(--primary)]/60"
             >
               <div>
                 <div
                   onClick={() => onOpenEditor(post.id)}
-                  className="relative aspect-[16/9] bg-[#E2E8F0] dark:bg-[#1E293B] cursor-pointer overflow-hidden border-b border-[#E2E8F0] dark:border-[#1E293B]"
+                  className="relative aspect-[16/9] bg-[var(--outline-variant)] dark:bg-[var(--outline-variant)] cursor-pointer overflow-hidden border-b border-[var(--outline-variant)] dark:border-[var(--outline-variant)]"
                 >
                   <ImageWithFallback
                     src={post.coverImage || ''}
@@ -501,8 +501,8 @@ export const EditorDashboardView: React.FC<EditorDashboardProps> = ({
                     <div
                       className={`absolute top-2.5 right-2.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded text-[11px] font-medium shadow-md ${
                         lockedByOther
-                          ? 'bg-[#CA8A04] text-white'
-                          : 'bg-[#1E40AF] text-white'
+                          ? 'bg-[var(--tertiary)] text-white'
+                          : 'bg-[var(--primary)] text-white'
                       }`}
                     >
                       <Lock className="w-3 h-3 shrink-0" />
@@ -514,27 +514,27 @@ export const EditorDashboardView: React.FC<EditorDashboardProps> = ({
                 </div>
 
                 <div className="p-5 space-y-2.5">
-                  <div className="flex items-center justify-between text-xs text-[#64748B] ">
+                  <div className="flex items-center justify-between text-xs text-[var(--text-muted)] ">
                     <span className="flex items-center gap-1.5">
                       {post.status === 'RELEASED' ? (
-                        <strong className="text-[#0284C7] dark:text-[#38BDF8] font-sans-ui">
+                        <strong className="text-[var(--primary-hover)] dark:text-[var(--primary)] font-sans-ui">
                           {t('editor.status.released')}
                         </strong>
                       ) : post.status === 'PENDING_REVIEW' ? (
-                        <strong className="text-[#1E40AF] dark:text-[#60A5FA] font-sans-ui">
+                        <strong className="text-[var(--primary)] dark:text-[var(--primary)] font-sans-ui">
                           {t('editor.status.pending')}
                         </strong>
                       ) : post.status === 'REJECTED' ? (
-                        <strong className="text-[#DC2626] dark:text-[#F87171] font-sans-ui">
+                        <strong className="text-[var(--error)] dark:text-[var(--error)] font-sans-ui">
                           {t('editor.status.rejected')}
                         </strong>
                       ) : (
-                        <strong className="text-[#A16207] dark:text-[#EAB308] font-sans-ui">
+                        <strong className="text-[var(--on-tertiary-container)] dark:text-[var(--tertiary)] font-sans-ui">
                           {t('editor.status.draft')}
                         </strong>
                       )}
                       <span aria-hidden="true">•</span>
-                      <span className="text-[#1E40AF] dark:text-[#38BDF8] font-sans-ui font-medium text-[11px]">
+                      <span className="text-[var(--primary)] dark:text-[var(--primary)] font-sans-ui font-medium text-[11px]">
                         {String(post.fields.type || post.tags[0] || t('post.default_type'))}
                       </span>
                     </span>
@@ -546,7 +546,7 @@ export const EditorDashboardView: React.FC<EditorDashboardProps> = ({
                       className={`p-2.5 rounded border text-[11px] leading-relaxed ${
                         post.status === 'REJECTED'
                           ? 'border-red-500/30 bg-red-500/10 text-red-800 dark:text-red-300'
-                          : 'border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#0B111E] text-[#475569] dark:text-[#94A3B8]'
+                          : 'border-[var(--outline-variant)] dark:border-[var(--outline-variant)] bg-[var(--surface-container-lowest)] dark:bg-[var(--surface-container-lowest)] text-[var(--text-secondary)] dark:text-[var(--text-secondary)]'
                       }`}
                     >
                       <strong>
@@ -559,25 +559,25 @@ export const EditorDashboardView: React.FC<EditorDashboardProps> = ({
                   )}
 
                   {post.fields.subSubtitle && (
-                    <div className="text-[11px] font-serif-display font-semibold text-[#475569] dark:text-[#94A3B8] truncate">
+                    <div className="text-[11px] font-serif-display font-semibold text-[var(--text-secondary)] dark:text-[var(--text-secondary)] truncate">
                       {String(post.fields.subSubtitle)}
                     </div>
                   )}
 
                   <h2
                     onClick={() => onOpenEditor(post.id)}
-                    className="text-xl font-serif-display font-bold text-[#0F172A] dark:text-[#F8FAFC] cursor-pointer hover:text-[#1E40AF] dark:hover:text-[#38BDF8] leading-snug"
+                    className="text-xl font-serif-display font-bold text-[var(--foreground)] dark:text-[var(--surface-container-lowest)] cursor-pointer hover:text-[var(--primary)] dark:hover:text-[var(--primary)] leading-snug"
                   >
                     {post.title}
                   </h2>
 
                   {post.fields.subtitle && (
-                    <p className="text-xs font-serif-display font-medium text-[#334155] dark:text-[#CBD5E1] line-clamp-1">
+                    <p className="text-xs font-serif-display font-medium text-[var(--on-surface-variant)] dark:text-[var(--outline-variant)] line-clamp-1">
                       {String(post.fields.subtitle)}
                     </p>
                   )}
 
-                  <p className="text-xs text-[#475569] dark:text-[#94A3B8] line-clamp-2 leading-relaxed">
+                  <p className="text-xs text-[var(--text-secondary)] dark:text-[var(--text-secondary)] line-clamp-2 leading-relaxed">
                     {String(
                       post.fields.abstract ||
                         post.fields.description ||
@@ -590,7 +590,7 @@ export const EditorDashboardView: React.FC<EditorDashboardProps> = ({
                       {post.tags.map((tName) => (
                         <span
                           key={tName}
-                          className="px-1.5 py-0.5 rounded bg-[#E2E8F0] dark:bg-[#1E293B] text-[10px]  text-[#475569] dark:text-[#94A3B8]"
+                          className="px-1.5 py-0.5 rounded bg-[var(--outline-variant)] dark:bg-[var(--outline-variant)] text-[10px]  text-[var(--text-secondary)] dark:text-[var(--text-secondary)]"
                         >
                           #{tName}
                         </span>
@@ -598,9 +598,9 @@ export const EditorDashboardView: React.FC<EditorDashboardProps> = ({
                     </div>
                   )}
 
-                  <div className="pt-2 border-t border-[#E2E8F0] dark:border-[#1E293B] flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-[#64748B]">
+                  <div className="pt-2 border-t border-[var(--outline-variant)] dark:border-[var(--outline-variant)] flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-[var(--text-muted)]">
                     <span>
-                      <strong className="text-[#1E293B] dark:text-[#E2E8F0]">
+                      <strong className="text-[var(--outline-variant)] dark:text-[var(--outline-variant)]">
                         {t('post.author')}:
                       </strong>{' '}
                       <span>{post.authorName}</span>
@@ -622,7 +622,7 @@ export const EditorDashboardView: React.FC<EditorDashboardProps> = ({
                       )
                       .map((f) => (
                         <span key={f.id}>
-                          <strong className="text-[#1E293B] dark:text-[#E2E8F0]">
+                          <strong className="text-[var(--outline-variant)] dark:text-[var(--outline-variant)]">
                             {f.label}:
                           </strong>{' '}
                           <span className="">
@@ -778,12 +778,12 @@ export const EditorFilesView: React.FC<EditorFilesViewProps> = ({
 
   return (
     <div className="max-w-7xl mx-auto px-6 py-8 font-sans-ui space-y-6" dir="rtl">
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E2E8F0] dark:border-[#1E293B] pb-5">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--outline-variant)] dark:border-[var(--outline-variant)] pb-5">
         <div>
-          <h1 className="text-2xl font-serif-display font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
+          <h1 className="text-2xl font-serif-display font-semibold text-[var(--foreground)] dark:text-[var(--surface-container-lowest)]">
             {t('files.title')}
           </h1>
-          <p className="text-xs text-[#64748B] mt-0.5 ">
+          <p className="text-xs text-[var(--text-muted)] mt-0.5 ">
             {t('files.subtitle_stats', {
               count: files.length,
               refs: totalReferences,
@@ -820,7 +820,7 @@ export const EditorFilesView: React.FC<EditorFilesViewProps> = ({
       </div>
 
       {uploadNotice && (
-        <div className="p-4 rounded-lg border border-[#1E40AF]/40 bg-[#1E40AF]/10 text-xs text-[#1E40AF] dark:text-[#38BDF8] flex items-center gap-2">
+        <div className="p-4 rounded-lg border border-[var(--primary)]/40 bg-[var(--primary)]/10 text-xs text-[var(--primary)] dark:text-[var(--primary)] flex items-center gap-2">
           <CheckCircle2 className="w-4 h-4 shrink-0" />
           <span>{uploadNotice}</span>
         </div>
@@ -828,12 +828,12 @@ export const EditorFilesView: React.FC<EditorFilesViewProps> = ({
 
       <div
         ref={filesTableRef}
-        className="rounded-lg border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#0B111E] overflow-hidden"
+        className="rounded-lg border border-[var(--outline-variant)] dark:border-[var(--outline-variant)] bg-[var(--surface-container-lowest)] dark:bg-[var(--surface-container-lowest)] overflow-hidden"
       >
         <div className="overflow-x-auto">
           <table className="w-full text-right border-collapse text-xs">
             <thead>
-              <tr className="border-b border-[#E2E8F0] dark:border-[#1E293B] bg-[#F1F5F9] dark:bg-[#111A2E] text-[#64748B]">
+              <tr className="border-b border-[var(--outline-variant)] dark:border-[var(--outline-variant)] bg-[var(--surface-container-low)] dark:bg-[var(--surface-container-low)] text-[var(--text-muted)]">
                 <th className="py-3 px-4 font-semibold">{t('files.table.preview')}</th>
                 <th className="py-3 px-4 font-semibold">{t('files.table.name')}</th>
                 <th className="py-3 px-4 font-semibold">{t('files.table.dedup_status')}</th>
@@ -842,10 +842,10 @@ export const EditorFilesView: React.FC<EditorFilesViewProps> = ({
                 <th className="py-3 px-4 font-semibold text-left">{t('files.table.actions')}</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#E2E8F0] dark:divide-[#1E293B]">
+            <tbody className="divide-y divide-[var(--outline-variant)] dark:divide-[var(--outline-variant)]">
               {loading ? (
                 <tr>
-                  <td colSpan={6} className="py-10 text-center text-[#64748B]">
+                  <td colSpan={6} className="py-10 text-center text-[var(--text-muted)]">
                     {t('common.loading')}
                   </td>
                 </tr>
@@ -853,19 +853,19 @@ export const EditorFilesView: React.FC<EditorFilesViewProps> = ({
                 <tr>
                   <td colSpan={6} className="py-14 px-4 text-center">
                     <div className="max-w-md mx-auto space-y-3 font-sans-ui">
-                      <div className="w-12 h-12 rounded-2xl bg-[#1E40AF]/10 dark:bg-[#38BDF8]/10 text-[#1E40AF] dark:text-[#38BDF8] flex items-center justify-center mx-auto shadow-xs">
+                      <div className="w-12 h-12 rounded-2xl bg-[var(--primary)]/10 dark:bg-[var(--primary)]/10 text-[var(--primary)] dark:text-[var(--primary)] flex items-center justify-center mx-auto shadow-xs">
                         <Upload className="w-6 h-6" />
                       </div>
-                      <div className="text-sm font-serif-display font-bold text-[#0F172A] dark:text-[#F8FAFC]">
+                      <div className="text-sm font-serif-display font-bold text-[var(--foreground)] dark:text-[var(--surface-container-lowest)]">
                         {t('files.empty.title')}
                       </div>
-                      <p className="text-xs text-[#64748B] dark:text-[#94A3B8] leading-relaxed">
+                      <p className="text-xs text-[var(--text-muted)] dark:text-[var(--text-secondary)] leading-relaxed">
                         {t('files.empty.desc')}
                       </p>
                       <button
                         type="button"
                         onClick={() => fileInputRef.current?.click()}
-                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#1E40AF] text-white text-xs font-semibold hover:bg-[#1E3A8A] transition-colors shadow-xs"
+                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[var(--primary)] text-white text-xs font-semibold hover:bg-[var(--primary-hover)] transition-colors shadow-xs"
                       >
                         <Upload className="w-3.5 h-3.5" />
                         <span>{t('files.upload_btn')}</span>
@@ -879,10 +879,10 @@ export const EditorFilesView: React.FC<EditorFilesViewProps> = ({
                   return (
                     <tr
                       key={asset.id}
-                      className="hover:bg-[#F1F5F9]/60 dark:hover:bg-[#111A2E]/60 transition-colors"
+                      className="hover:bg-[var(--surface-container-low)]/60 dark:hover:bg-[var(--surface-container-low)]/60 transition-colors"
                     >
                       <td className="py-3 px-4 w-20">
-                        <div className="w-16 h-12 rounded overflow-hidden border border-[#E2E8F0] dark:border-[#1E293B] bg-[#E2E8F0]">
+                        <div className="w-16 h-12 rounded overflow-hidden border border-[var(--outline-variant)] dark:border-[var(--outline-variant)] bg-[var(--outline-variant)]">
                           <ImageWithFallback
                             src={asset.publicUrl}
                             alt={asset.originalName}
@@ -893,17 +893,17 @@ export const EditorFilesView: React.FC<EditorFilesViewProps> = ({
                       </td>
 
                       <td className="py-3 px-4">
-                        <div className="font-medium text-[#0F172A] dark:text-[#F8FAFC] flex items-center gap-1.5">
+                        <div className="font-medium text-[var(--foreground)] dark:text-[var(--surface-container-lowest)] flex items-center gap-1.5">
                           {isVid && (
-                            <Film className="w-3.5 h-3.5 text-[#1E40AF] dark:text-[#38BDF8] shrink-0" />
+                            <Film className="w-3.5 h-3.5 text-[var(--primary)] dark:text-[var(--primary)] shrink-0" />
                           )}
                           <span>{asset.originalName}</span>
                         </div>
                       </td>
 
-                      <td className="py-3 px-4 text-[11px] text-[#475569] dark:text-[#94A3B8]">
+                      <td className="py-3 px-4 text-[11px] text-[var(--text-secondary)] dark:text-[var(--text-secondary)]">
                         {asset.linkedPosts.length > 1 ? (
-                          <span className="text-[#0284C7] dark:text-[#38BDF8] font-medium">
+                          <span className="text-[var(--primary-hover)] dark:text-[var(--primary)] font-medium">
                             {t('files.table.reused_count', {
                               count: asset.linkedPosts.length,
                             })}
@@ -913,13 +913,13 @@ export const EditorFilesView: React.FC<EditorFilesViewProps> = ({
                         )}
                       </td>
 
-                      <td className="py-3 px-4 text-left  text-[#475569] dark:text-[#94A3B8]">
+                      <td className="py-3 px-4 text-left  text-[var(--text-secondary)] dark:text-[var(--text-secondary)]">
                         {formatBytes(asset.sizeBytes)}
                       </td>
 
                       <td className="py-3 px-4">
                         {asset.linkedPosts.length === 0 ? (
-                          <span className="text-[#64748B]">{t('files.table.unlinked')}</span>
+                          <span className="text-[var(--text-muted)]">{t('files.table.unlinked')}</span>
                         ) : (
                           <div className="space-y-1">
                             {asset.linkedPosts.map((lp, idx) => (
@@ -927,7 +927,7 @@ export const EditorFilesView: React.FC<EditorFilesViewProps> = ({
                                 key={`${lp.postId}-${idx}`}
                                 type="button"
                                 onClick={() => onOpenPost(lp.postId)}
-                                className="flex items-center gap-1.5 text-right text-xs text-[#1E40AF] dark:text-[#38BDF8] hover:underline"
+                                className="flex items-center gap-1.5 text-right text-xs text-[var(--primary)] dark:text-[var(--primary)] hover:underline"
                               >
                                 <FileText className="w-3 h-3 shrink-0" />
                                 <span className="truncate max-w-[220px]">{lp.postTitle}</span>
@@ -946,11 +946,11 @@ export const EditorFilesView: React.FC<EditorFilesViewProps> = ({
                               setCopiedId(asset.id);
                               setTimeout(() => setCopiedId(null), 1500);
                             }}
-                            className="inline-flex items-center gap-1 px-2 py-1 rounded border border-[#E2E8F0] dark:border-[#1E293B] text-[11px] hover:border-[#1E40AF]"
+                            className="inline-flex items-center gap-1 px-2 py-1 rounded border border-[var(--outline-variant)] dark:border-[var(--outline-variant)] text-[11px] hover:border-[var(--primary)]"
                           >
                             {copiedId === asset.id ? (
                               <>
-                                <Check className="w-3 h-3 text-[#0284C7]" />
+                                <Check className="w-3 h-3 text-[var(--primary-hover)]" />
                                 <span>{t('common.copied')}</span>
                               </>
                             ) : (

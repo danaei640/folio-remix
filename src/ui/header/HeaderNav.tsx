@@ -1,4 +1,5 @@
 import React from 'react';
+import { toPersianDigits } from '../../lib/i18n';
 import type { HeaderNavItem } from './types';
 
 export interface HeaderNavProps {
@@ -7,9 +8,11 @@ export interface HeaderNavProps {
 }
 
 /**
- * Start-anchored horizontal primary navigation list placed immediately after
- * the brand block, separated by `--header-brand-nav-gap`.
+ * Tier-2 navigation rail item list (Stitch "Folio — Index" two-tier header).
  *
+ * Each item renders as a compact pill link: optional leading icon, label, and
+ * optional trailing tabular counter. The active item fills with
+ * `surface-container-high`; idle items reveal `surface-container` on hover.
  * Collapses below `md` (768px) so items fold into the trailing "More" menu
  * without wrapping or pushing trailing controls off-screen.
  */
@@ -21,20 +24,46 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({ items, ariaLabel }) => {
   return (
     <nav
       aria-label={ariaLabel}
-      className="hidden md:block ms-[var(--header-brand-nav-gap)] min-w-0 flex-1 overflow-x-clip"
+      className="hidden md:block min-w-0 flex-1 overflow-x-clip"
     >
-      <ul className="flex items-center gap-[var(--header-nav-item-gap)] list-none m-0 p-0">
+      <ul className="flex items-center gap-1 list-none m-0 p-0">
         {items.map((item) => {
           const baseClasses =
-            'relative inline-flex items-center h-[var(--header-height)] whitespace-nowrap shrink-0 text-sm font-sans-ui transition-colors duration-150 border-b-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded-xs';
+            'group inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md whitespace-nowrap shrink-0 text-xs font-sans-ui font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background cursor-pointer';
           const stateClasses = item.isActive
-            ? 'border-primary text-foreground font-semibold'
-            : 'border-transparent text-muted-foreground font-medium hover:text-foreground';
+            ? 'bg-[var(--surface-container-high)] text-foreground font-semibold'
+            : 'bg-transparent text-[var(--on-surface-variant)] hover:bg-[var(--surface-container)] hover:text-foreground';
           const disabledClasses = item.disabled
             ? 'pointer-events-none opacity-50'
-            : 'cursor-pointer';
+            : '';
 
           const isLink = Boolean(item.href && item.href !== '#');
+          const Icon = item.icon;
+
+          const content = (
+            <>
+              {Icon && (
+                <Icon
+                  className={`h-4 w-4 shrink-0 ${
+                    item.isActive ? 'text-[var(--primary)]' : 'text-[var(--on-surface-variant)] group-hover:text-foreground'
+                  }`}
+                  aria-hidden="true"
+                />
+              )}
+              <span>{item.label}</span>
+              {typeof item.count === 'number' && (
+                <span
+                  className={`px-1.5 py-px rounded-full text-[10px] tabular-nums leading-4 ${
+                    item.isActive
+                      ? 'bg-[var(--surface-container-highest)] text-[var(--on-surface-variant)]'
+                      : 'bg-[var(--surface-container)] text-[var(--on-surface-variant)] group-hover:bg-[var(--surface-container-highest)]'
+                  }`}
+                >
+                  {toPersianDigits(item.count)}
+                </span>
+              )}
+            </>
+          );
 
           return (
             <li key={item.id} className="shrink-0">
@@ -56,7 +85,7 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({ items, ariaLabel }) => {
                   }}
                   className={`${baseClasses} ${stateClasses} ${disabledClasses}`}
                 >
-                  {item.label}
+                  {content}
                 </a>
               ) : (
                 <button
@@ -68,9 +97,9 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({ items, ariaLabel }) => {
                       item.onSelect?.();
                     }
                   }}
-                  className={`${baseClasses} ${stateClasses} ${disabledClasses} bg-transparent`}
+                  className={`${baseClasses} ${stateClasses} ${disabledClasses} border-0`}
                 >
-                  {item.label}
+                  {content}
                 </button>
               )}
             </li>

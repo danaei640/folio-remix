@@ -45,7 +45,7 @@ export const ImageWithFallback: React.FC<{
   if (!src || failed) {
     return (
       <div
-        className={`flex flex-col items-center justify-center bg-[#E2E8F0] dark:bg-[#1E293B] text-[#64748B] dark:text-[#94A3B8] p-6 text-center ${className}`}
+        className={`flex flex-col items-center justify-center bg-[var(--outline-variant)] dark:bg-[var(--outline-variant)] text-[var(--text-muted)] dark:text-[var(--text-secondary)] p-6 text-center ${className}`}
       >
         <ImageIcon className="w-6 h-6 mb-2 opacity-60" />
         <span className="text-xs font-sans-ui line-clamp-2 max-w-[200px]">
@@ -80,10 +80,10 @@ export const ImageWithFallback: React.FC<{
   if (isAudioMedia(src, mimeType)) {
     return (
       <div
-        className={`flex flex-col items-center justify-center gap-3 bg-[#F1F5F9] dark:bg-[#111A2E] p-6 ${className}`}
+        className={`flex flex-col items-center justify-center gap-3 bg-[var(--surface-container-low)] dark:bg-[var(--surface-container-low)] p-6 ${className}`}
       >
-        <Volume2 className="w-6 h-6 text-[#1E40AF] dark:text-[#38BDF8]" />
-        <span className="text-xs font-sans-ui text-[#475569] dark:text-[#94A3B8] truncate max-w-xs">
+        <Volume2 className="w-6 h-6 text-[var(--primary)] dark:text-[var(--primary)]" />
+        <span className="text-xs font-sans-ui text-[var(--text-secondary)] dark:text-[var(--text-secondary)] truncate max-w-xs">
           {alt}
         </span>
         <audio src={src} controls className="w-full max-w-md" />
@@ -142,9 +142,9 @@ export const MediaGroupGrid: React.FC<MediaGroupGridProps> = ({
   return (
     <div className="my-8 select-none">
       {/* Grid Header Bar */}
-      <div className="flex items-center justify-between mb-2.5 text-xs text-[#64748B] dark:text-[#94A3B8] font-sans-ui">
+      <div className="flex items-center justify-between mb-2.5 text-xs text-[var(--text-muted)] dark:text-[var(--text-secondary)] font-sans-ui">
         <div className="flex items-center gap-2">
-          <Grid className="w-3.5 h-3.5 text-[#1E40AF] dark:text-[#38BDF8]" />
+          <Grid className="w-3.5 h-3.5 text-[var(--primary)] dark:text-[var(--primary)]" />
           <span>{t('lightbox.gallery_title')}</span>
           <span aria-hidden="true">•</span>
           <span className="">
@@ -172,14 +172,14 @@ export const MediaGroupGrid: React.FC<MediaGroupGridProps> = ({
 
       {/* 4-Cell Maximum Responsive Grid */}
       <div
-        className={`grid ${getGridLayoutClass(visibleItems.length)} gap-2.5 p-2.5 rounded-lg border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F1F5F9]/60 dark:bg-[#111A2E]/60`}
+        className={`grid ${getGridLayoutClass(visibleItems.length)} gap-2.5 p-2.5 rounded-lg border border-[var(--outline-variant)] dark:border-[var(--outline-variant)] bg-[var(--surface-container-low)]/60 dark:bg-[var(--surface-container-low)]/60`}
       >
         {visibleItems.map((item, idx) => {
           const isLastCellWithOverflow = idx === 3 && extraCount > 0;
           return (
             <div
               key={item.id || idx}
-              className="group relative overflow-hidden rounded-md border border-[#E2E8F0] dark:border-[#1E293B] bg-[#E2E8F0] dark:bg-[#1E293B] aspect-[4/3] cursor-pointer"
+              className="group relative overflow-hidden rounded-md border border-[var(--outline-variant)] dark:border-[var(--outline-variant)] bg-[var(--outline-variant)] dark:bg-[var(--outline-variant)] aspect-[4/3] cursor-pointer"
               onClick={() => setLightboxIndex(idx)}
             >
               <ImageWithFallback
@@ -201,7 +201,7 @@ export const MediaGroupGrid: React.FC<MediaGroupGridProps> = ({
 
               {/* +N Collapse Overlay on the 4th cell when > 4 items exist */}
               {isLastCellWithOverflow && (
-                <div className="absolute inset-0 bg-[#0B111E]/70 backdrop-blur-[2px] flex flex-col items-center justify-center text-white transition-colors group-hover:bg-[#0B111E]/80">
+                <div className="absolute inset-0 bg-[var(--surface-container-lowest)]/70 backdrop-blur-[2px] flex flex-col items-center justify-center text-white transition-colors group-hover:bg-[var(--surface-container-lowest)]/80">
                   <span className="text-2xl sm:text-3xl font-serif-display font-semibold tracking-tight ">
                     +{toPersianDigits(extraCount)}
                   </span>
@@ -272,7 +272,7 @@ export const MediaGroupGrid: React.FC<MediaGroupGridProps> = ({
         {lightboxIndex !== null && items[lightboxIndex] && (
           <DialogContent
             hideCloseButton
-            className="inset-0 left-0 top-0 translate-x-0 translate-y-0 w-screen h-screen max-w-none rounded-none border-0 bg-[#0B111E]/95 backdrop-blur-md flex flex-col justify-between p-4 sm:p-6 shadow-none"
+            className="inset-0 left-0 top-0 translate-x-0 translate-y-0 w-screen h-screen max-w-none rounded-none border-0 bg-[var(--surface-container-lowest)]/95 backdrop-blur-md flex flex-col justify-between p-4 sm:p-6 shadow-none"
           >
             <DialogTitle className="sr-only">{t('lightbox.archival_media')}</DialogTitle>
             <DialogDescription className="sr-only">
@@ -352,7 +352,7 @@ export const MediaGroupGrid: React.FC<MediaGroupGridProps> = ({
 
               {/* Caption Text Below Active Media */}
               <div className="mt-4 max-w-2xl text-center px-4">
-                <p className="text-sm sm:text-base font-serif-prose italic text-[#F1F5F9] leading-relaxed">
+                <p className="text-sm sm:text-base font-serif-prose italic text-[var(--surface-container-low)] leading-relaxed">
                   {toPersianDigits(
                     items[lightboxIndex].caption ||
                       items[lightboxIndex].alt ||
@@ -374,7 +374,7 @@ export const MediaGroupGrid: React.FC<MediaGroupGridProps> = ({
                       onClick={() => setLightboxIndex(idx)}
                       className={`relative group shrink-0 w-16 h-12 sm:w-20 sm:h-14 rounded overflow-hidden border transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white ${
                         isActive
-                          ? 'border-[#38BDF8] ring-2 ring-[#38BDF8]/70 opacity-100 scale-105'
+                          ? 'border-[var(--primary)] ring-2 ring-[var(--primary)]/70 opacity-100 scale-105'
                           : 'border-white/20 opacity-50 hover:opacity-85'
                       }`}
                     >

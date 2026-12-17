@@ -85,7 +85,7 @@ function renderHighlightedTagProse(
       return (
         <mark
           key={idx}
-          className="bg-[#1E40AF]/12 dark:bg-[#38BDF8]/20 text-[#1E40AF] dark:text-[#38BDF8] px-1.5 py-0.5 rounded font-semibold"
+          className="bg-[var(--primary)]/12 dark:bg-[var(--primary)]/20 text-[var(--primary)] dark:text-[var(--primary)] px-1.5 py-0.5 rounded font-semibold"
         >
           {part}
         </mark>
@@ -130,7 +130,7 @@ export const TagsDirectoryView: React.FC<TagsDirectoryViewProps> = ({
       <section className="rounded-xl border border-border bg-surface p-6 sm:p-8 space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="space-y-2 max-w-3xl">
-            <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#1E40AF] dark:text-[#38BDF8]">
+            <div className="inline-flex items-center gap-2 text-xs font-semibold text-[var(--primary)] dark:text-[var(--primary)]">
               <Hash className="w-3.5 h-3.5" />
               <span>{t('tags.index.eyebrow')}</span>
             </div>
@@ -187,19 +187,19 @@ export const TagsDirectoryView: React.FC<TagsDirectoryViewProps> = ({
 
       {/* Editorial Glossary Cards Grid or Empty/Loading States */}
       {loading && items.length === 0 ? (
-        <div className="py-16 px-6 text-center text-xs text-[#64748B] dark:text-[#94A3B8] font-sans-ui">
+        <div className="py-16 px-6 text-center text-xs text-[var(--text-muted)] dark:text-[var(--text-secondary)] font-sans-ui">
           {t('common.loading_archive')}
         </div>
       ) : totalTags === 0 && !debouncedQuery ? (
-        <div className="py-16 px-6 text-center rounded-2xl border border-dashed border-[#CBD5E1] dark:border-[#1E293B] bg-[#F1F5F9]/50 dark:bg-[#111A2E]/50 space-y-4 font-sans-ui max-w-xl mx-auto my-6">
-          <div className="w-14 h-14 rounded-2xl bg-[#1E40AF]/10 dark:bg-[#38BDF8]/10 text-[#1E40AF] dark:text-[#38BDF8] flex items-center justify-center mx-auto shadow-xs">
+        <div className="py-16 px-6 text-center rounded-2xl border border-dashed border-[var(--outline-variant)] dark:border-[var(--outline-variant)] bg-[var(--surface-container-low)]/50 dark:bg-[var(--surface-container-low)]/50 space-y-4 font-sans-ui max-w-xl mx-auto my-6">
+          <div className="w-14 h-14 rounded-2xl bg-[var(--primary)]/10 dark:bg-[var(--primary)]/10 text-[var(--primary)] dark:text-[var(--primary)] flex items-center justify-center mx-auto shadow-xs">
             <Hash className="w-7 h-7" />
           </div>
           <div className="space-y-1.5">
-            <h3 className="text-lg font-serif-display font-bold text-[#0F172A] dark:text-[#F8FAFC]">
+            <h3 className="text-lg font-serif-display font-bold text-[var(--foreground)] dark:text-[var(--surface-container-lowest)]">
               {t('tags.empty_fresh.title')}
             </h3>
-            <p className="text-xs text-[#475569] dark:text-[#94A3B8] leading-relaxed max-w-md mx-auto">
+            <p className="text-xs text-[var(--text-secondary)] dark:text-[var(--text-secondary)] leading-relaxed max-w-md mx-auto">
               {t('tags.empty_fresh.desc')}
             </p>
           </div>
@@ -241,7 +241,7 @@ export const TagsDirectoryView: React.FC<TagsDirectoryViewProps> = ({
                     onOpenTag(tag.name);
                   }
                 }}
-                className={`group cursor-pointer hover:border-[#1E40AF] dark:hover:border-[#38BDF8] p-6 transition-all flex flex-col justify-between gap-5 shadow-2xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${itemMotion.className}`}
+                className={`group cursor-pointer hover:border-[var(--primary)] dark:hover:border-[var(--primary)] p-6 transition-all flex flex-col justify-between gap-5 shadow-2xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${itemMotion.className}`}
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between gap-2 text-xs text-muted-foreground">
@@ -251,10 +251,10 @@ export const TagsDirectoryView: React.FC<TagsDirectoryViewProps> = ({
                         posts: tag.sourcePostCount,
                       })}
                     </span>
-                    <ArrowUpRight className="w-4 h-4 text-muted-foreground group-hover:text-[#1E40AF] dark:group-hover:text-[#38BDF8] transition-colors" />
+                    <ArrowUpRight className="w-4 h-4 text-muted-foreground group-hover:text-[var(--primary)] dark:group-hover:text-[var(--primary)] transition-colors" />
                   </div>
 
-                  <h2 className="text-xl sm:text-2xl font-serif-display font-bold text-foreground group-hover:text-[#1E40AF] dark:group-hover:text-[#38BDF8] transition-colors">
+                  <h2 className="text-xl sm:text-2xl font-serif-display font-bold text-foreground group-hover:text-[var(--primary)] dark:group-hover:text-[var(--primary)] transition-colors">
                     #{tag.name}
                   </h2>
 
@@ -277,7 +277,7 @@ export const TagsDirectoryView: React.FC<TagsDirectoryViewProps> = ({
                           key={rt}
                           type="button"
                           onClick={() => onOpenTag(rt)}
-                          className="text-text-secondary hover:text-[#1E40AF] dark:hover:text-[#38BDF8] hover:underline cursor-pointer"
+                          className="text-text-secondary hover:text-[var(--primary)] dark:hover:text-[var(--primary)] hover:underline cursor-pointer"
                         >
                           #{rt}
                         </button>
@@ -285,7 +285,7 @@ export const TagsDirectoryView: React.FC<TagsDirectoryViewProps> = ({
                     </div>
                   )}
 
-                  <div className="flex items-center justify-between text-xs font-semibold text-[#1E40AF] dark:text-[#38BDF8]">
+                  <div className="flex items-center justify-between text-xs font-semibold text-[var(--primary)] dark:text-[var(--primary)]">
                     <span>{t('tags.index.view_topic')}</span>
                     <ArrowLeft className="w-3.5 h-3.5" />
                   </div>
@@ -475,7 +475,7 @@ export const TagSynthesizedArticleView: React.FC<TagSynthesizedArticleViewProps>
       <div className="fixed top-0 left-0 right-0 z-40 h-0.5 bg-transparent pointer-events-none">
         <div
           style={{ width: `${scrollProgress}%` }}
-          className="h-full bg-[#1E40AF] dark:bg-[#38BDF8] transition-all duration-75"
+          className="h-full bg-[var(--primary)] dark:bg-[var(--primary)] transition-all duration-75"
         />
       </div>
 
@@ -514,7 +514,7 @@ export const TagSynthesizedArticleView: React.FC<TagSynthesizedArticleViewProps>
                 variant="outline"
                 size="xs"
                 onClick={() => setIsEditingDescription((v) => !v)}
-                className="gap-1.5 bg-background text-[#1E40AF] dark:text-[#38BDF8]"
+                className="gap-1.5 bg-background text-[var(--primary)] dark:text-[var(--primary)]"
               >
                 <Edit3 className="w-3.5 h-3.5" />
                 <span>{t('tags.detail.edit_overview')}</span>
@@ -529,7 +529,7 @@ export const TagSynthesizedArticleView: React.FC<TagSynthesizedArticleViewProps>
                   size="xs"
                   className="gap-1.5 bg-background"
                 >
-                  <MoreHorizontal className="w-3.5 h-3.5 text-[#1E40AF] dark:text-[#38BDF8]" />
+                  <MoreHorizontal className="w-3.5 h-3.5 text-[var(--primary)] dark:text-[var(--primary)]" />
                   <span>{t('tags.detail.reading_options')}</span>
                 </Button>
               </DropdownMenuTrigger>
@@ -542,10 +542,10 @@ export const TagSynthesizedArticleView: React.FC<TagSynthesizedArticleViewProps>
                   className="justify-between"
                 >
                   <span className="flex items-center gap-2">
-                    <Languages className="w-3.5 h-3.5 text-[#1E40AF] dark:text-[#38BDF8]" />
+                    <Languages className="w-3.5 h-3.5 text-[var(--primary)] dark:text-[var(--primary)]" />
                     <span>{t('tags.detail.text_direction')}</span>
                   </span>
-                  <span className="font-semibold text-[#1E40AF] dark:text-[#38BDF8]">
+                  <span className="font-semibold text-[var(--primary)] dark:text-[var(--primary)]">
                     {readerDirection === 'RTL'
                       ? t('reader.direction_rtl')
                       : t('reader.direction_ltr')}
@@ -560,7 +560,7 @@ export const TagSynthesizedArticleView: React.FC<TagSynthesizedArticleViewProps>
                 >
                   <span className="flex items-center gap-2">
                     {readerJustify ? (
-                      <AlignJustify className="w-3.5 h-3.5 text-[#1E40AF] dark:text-[#38BDF8]" />
+                      <AlignJustify className="w-3.5 h-3.5 text-[var(--primary)] dark:text-[var(--primary)]" />
                     ) : (
                       <AlignLeft className="w-3.5 h-3.5 text-muted-foreground" />
                     )}
@@ -581,9 +581,9 @@ export const TagSynthesizedArticleView: React.FC<TagSynthesizedArticleViewProps>
         dir={readerDirection === 'RTL' ? 'rtl' : 'ltr'}
         className="max-w-3xl mx-auto px-6 pt-10 sm:pt-12 space-y-8"
       >
-        <header className="space-y-5 pb-7 border-b border-[#E2E8F0] dark:border-[#1E293B]">
-          <div className="flex flex-wrap items-center gap-2 text-xs text-[#64748B] dark:text-[#94A3B8] font-sans-ui">
-            <span className="text-[#1E40AF] dark:text-[#38BDF8] font-semibold inline-flex items-center gap-1">
+        <header className="space-y-5 pb-7 border-b border-[var(--outline-variant)] dark:border-[var(--outline-variant)]">
+          <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--text-muted)] dark:text-[var(--text-secondary)] font-sans-ui">
+            <span className="text-[var(--primary)] dark:text-[var(--primary)] font-semibold inline-flex items-center gap-1">
               <Sparkles className="w-3.5 h-3.5" />
               <span>{t('tags.detail.overview_badge')}</span>
             </span>
@@ -593,21 +593,21 @@ export const TagSynthesizedArticleView: React.FC<TagSynthesizedArticleViewProps>
             <span>{t('tags.detail.sources_count', { count: sourcePosts.length })}</span>
           </div>
 
-          <h1 className="text-3xl sm:text-5xl font-serif-display font-black text-[#0F172A] dark:text-[#F8FAFC] leading-[1.15] tracking-tight">
+          <h1 className="text-3xl sm:text-5xl font-serif-display font-black text-[var(--foreground)] dark:text-[var(--surface-container-lowest)] leading-[1.15] tracking-tight">
             #{activeTagName}
           </h1>
 
           {/* Related Tags Rail */}
           {relatedTags.length > 0 && (
             <div className="pt-1 flex flex-wrap items-center gap-2 font-sans-ui text-xs">
-              <span className="text-[#64748B] shrink-0">{t('tags.detail.related_tags')}</span>
+              <span className="text-[var(--text-muted)] shrink-0">{t('tags.detail.related_tags')}</span>
               <div className="flex flex-wrap items-center gap-1.5">
                 {relatedTags.map((relTag) => (
                   <button
                     key={relTag}
                     type="button"
                     onClick={() => onOpenTag(relTag)}
-                    className="px-2.5 py-1 rounded-md border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F1F5F9] dark:bg-[#111A2E] text-[#475569] dark:text-[#94A3B8] hover:border-[#1E40AF] hover:text-[#1E40AF] dark:hover:text-[#38BDF8] transition-colors whitespace-nowrap shrink-0"
+                    className="px-2.5 py-1 rounded-md border border-[var(--outline-variant)] dark:border-[var(--outline-variant)] bg-[var(--surface-container-low)] dark:bg-[var(--surface-container-low)] text-[var(--text-secondary)] dark:text-[var(--text-secondary)] hover:border-[var(--primary)] hover:text-[var(--primary)] dark:hover:text-[var(--primary)] transition-colors whitespace-nowrap shrink-0"
                   >
                     #{relTag}
                   </button>
@@ -620,10 +620,10 @@ export const TagSynthesizedArticleView: React.FC<TagSynthesizedArticleViewProps>
           {isEditingDescription ? (
             <form
               onSubmit={handleSaveTagDescription}
-              className="p-4 rounded-lg border border-[#1E40AF] bg-surface space-y-3 font-sans-ui"
+              className="p-4 rounded-lg border border-[var(--primary)] bg-surface space-y-3 font-sans-ui"
             >
               <div className="flex items-center justify-between text-xs">
-                <span className="font-semibold text-[#1E40AF] dark:text-[#38BDF8]">
+                <span className="font-semibold text-[var(--primary)] dark:text-[var(--primary)]">
                   {t('tags.detail.edit_overview')} (#{activeTagName})
                 </span>
               </div>
@@ -654,7 +654,7 @@ export const TagSynthesizedArticleView: React.FC<TagSynthesizedArticleViewProps>
           ) : (
             (tagMeta.description || descriptionDraft) && (
               <div className="p-5 rounded-lg border border-border bg-surface/85 space-y-1.5">
-                <div className="text-[11px] text-[#1E40AF] dark:text-[#38BDF8] font-sans-ui font-semibold">
+                <div className="text-[11px] text-[var(--primary)] dark:text-[var(--primary)] font-sans-ui font-semibold">
                   {t('tags.detail.overview_heading')}
                 </div>
                 <p className="text-base sm:text-lg font-serif-prose text-foreground leading-relaxed">
@@ -667,7 +667,7 @@ export const TagSynthesizedArticleView: React.FC<TagSynthesizedArticleViewProps>
           {/* Paragraph Ordering / Sort Bar */}
           <div className="pt-2 flex flex-wrap items-center justify-between gap-3 font-sans-ui text-xs">
             <div className="flex items-center gap-2 text-text-secondary">
-              <SlidersHorizontal className="w-3.5 h-3.5 text-[#1E40AF] dark:text-[#38BDF8]" />
+              <SlidersHorizontal className="w-3.5 h-3.5 text-[var(--primary)] dark:text-[var(--primary)]" />
               <span>{t('tags.detail.sort_passages_label')}</span>
             </div>
 
@@ -688,13 +688,13 @@ export const TagSynthesizedArticleView: React.FC<TagSynthesizedArticleViewProps>
 
         {/* Synthesized Prose Body */}
         {loading && passages.length === 0 ? (
-          <div className="py-16 px-6 text-center text-xs text-[#64748B] dark:text-[#94A3B8] font-sans-ui">
+          <div className="py-16 px-6 text-center text-xs text-[var(--text-muted)] dark:text-[var(--text-secondary)] font-sans-ui">
             {t('common.loading_archive')}
           </div>
         ) : passages.length === 0 ? (
-          <div className="py-16 px-6 text-center rounded-xl border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F1F5F9]/40 dark:bg-[#111A2E]/40 space-y-3 font-sans-ui">
-            <BookOpen className="w-7 h-7 text-[#64748B] mx-auto opacity-60" />
-            <div className="text-base font-serif-display font-bold text-[#0F172A] dark:text-[#F8FAFC]">
+          <div className="py-16 px-6 text-center rounded-xl border border-[var(--outline-variant)] dark:border-[var(--outline-variant)] bg-[var(--surface-container-low)]/40 dark:bg-[var(--surface-container-low)]/40 space-y-3 font-sans-ui">
+            <BookOpen className="w-7 h-7 text-[var(--text-muted)] mx-auto opacity-60" />
+            <div className="text-base font-serif-display font-bold text-[var(--foreground)] dark:text-[var(--surface-container-lowest)]">
               {t('tags.detail.no_articles')}
             </div>
           </div>
@@ -709,15 +709,15 @@ export const TagSynthesizedArticleView: React.FC<TagSynthesizedArticleViewProps>
               return (
                 <React.Fragment key={item.id}>
                   {showPostSubheader && (
-                    <div className="pt-4 pb-1 border-b border-[#E2E8F0] dark:border-[#1E293B] flex items-center justify-between">
+                    <div className="pt-4 pb-1 border-b border-[var(--outline-variant)] dark:border-[var(--outline-variant)] flex items-center justify-between">
                       <button
                         type="button"
                         onClick={() => onOpenPost(item.post.id)}
-                        className="text-base font-serif-display font-bold text-[#1E40AF] dark:text-[#38BDF8] hover:underline text-right"
+                        className="text-base font-serif-display font-bold text-[var(--primary)] dark:text-[var(--primary)] hover:underline text-right"
                       >
                         {item.post.title}
                       </button>
-                      <span className="text-xs text-[#64748B] font-sans-ui">
+                      <span className="text-xs text-[var(--text-muted)] font-sans-ui">
                         {formatDateShort(
                           String(
                             item.post.issueDate ||
@@ -739,19 +739,19 @@ export const TagSynthesizedArticleView: React.FC<TagSynthesizedArticleViewProps>
                         onOpenPost(item.post.id);
                       }
                     }}
-                    className={`group cursor-pointer rounded-lg -mx-3 px-3 py-2.5 transition-colors hover:bg-[#F1F5F9]/80 dark:hover:bg-[#111A2E]/90 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1E40AF] ${
+                    className={`group cursor-pointer rounded-lg -mx-3 px-3 py-2.5 transition-colors hover:bg-[var(--surface-container-low)]/80 dark:hover:bg-[var(--surface-container-low)]/90 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)] ${
                       readerJustify ? 'text-justify' : ''
                     }`}
                   >
                     <p
-                      className={`font-serif-prose text-base sm:text-[18px] text-[#0F172A] dark:text-[#E2E8F0] leading-[1.98] ${
+                      className={`font-serif-prose text-base sm:text-[18px] text-[var(--foreground)] dark:text-[var(--outline-variant)] leading-[1.98] ${
                         index === 0
-                          ? 'first-letter:text-3xl first-letter:font-serif-display first-letter:font-bold first-letter:text-[#1E40AF] dark:first-letter:text-[#38BDF8]'
+                          ? 'first-letter:text-3xl first-letter:font-serif-display first-letter:font-bold first-letter:text-[var(--primary)] dark:first-letter:text-[var(--primary)]'
                           : ''
                       }`}
                     >
                       {item.blockType === 'callout' && item.calloutTitle && (
-                        <strong className="font-serif-display text-[#1E40AF] dark:text-[#38BDF8] ml-1.5">
+                        <strong className="font-serif-display text-[var(--primary)] dark:text-[var(--primary)] ml-1.5">
                           [{toPersianDigits(item.calloutTitle)}]:
                         </strong>
                       )}
@@ -761,9 +761,9 @@ export const TagSynthesizedArticleView: React.FC<TagSynthesizedArticleViewProps>
                         activeTagSlug
                       )}
 
-                      <span className="inline-flex items-center gap-1 mr-2.5 text-xs font-sans-ui text-[#64748B] dark:text-[#94A3B8] group-hover:text-[#1E40AF] dark:group-hover:text-[#38BDF8] transition-colors align-baseline whitespace-nowrap">
+                      <span className="inline-flex items-center gap-1 mr-2.5 text-xs font-sans-ui text-[var(--text-muted)] dark:text-[var(--text-secondary)] group-hover:text-[var(--primary)] dark:group-hover:text-[var(--primary)] transition-colors align-baseline whitespace-nowrap">
                         <span aria-hidden="true">—</span>
-                        <span className="underline decoration-[#CBD5E1] dark:decoration-[#1E293B] group-hover:decoration-[#1E40AF] underline-offset-4">
+                        <span className="underline decoration-[var(--outline-variant)] dark:decoration-[var(--outline-variant)] group-hover:decoration-[var(--primary)] underline-offset-4">
                           {toPersianDigits(item.post.title)}
                         </span>
                         <ArrowUpRight className="w-3 h-3 inline shrink-0 opacity-75 group-hover:opacity-100" />
@@ -784,8 +784,8 @@ export const TagSynthesizedArticleView: React.FC<TagSynthesizedArticleViewProps>
 
         {/* Source Monographs Footer Summary */}
         {sourcePosts.length > 0 && (
-          <footer className="mt-14 pt-8 border-t border-[#E2E8F0] dark:border-[#1E293B] font-sans-ui space-y-4">
-            <div className="text-xs text-[#64748B] dark:text-[#94A3B8]">
+          <footer className="mt-14 pt-8 border-t border-[var(--outline-variant)] dark:border-[var(--outline-variant)] font-sans-ui space-y-4">
+            <div className="text-xs text-[var(--text-muted)] dark:text-[var(--text-secondary)]">
               {t('tags.detail.related_articles', {
                 tag: activeTagName,
                 count: sourcePosts.length,
@@ -797,18 +797,18 @@ export const TagSynthesizedArticleView: React.FC<TagSynthesizedArticleViewProps>
                   key={srcPost.id}
                   type="button"
                   onClick={() => onOpenPost(srcPost.id)}
-                  className="group text-right p-3.5 rounded-lg border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F1F5F9]/60 dark:bg-[#111A2E] hover:border-[#1E40AF] dark:hover:border-[#38BDF8] transition-colors flex items-center justify-between gap-3"
+                  className="group text-right p-3.5 rounded-lg border border-[var(--outline-variant)] dark:border-[var(--outline-variant)] bg-[var(--surface-container-low)]/60 dark:bg-[var(--surface-container-low)] hover:border-[var(--primary)] dark:hover:border-[var(--primary)] transition-colors flex items-center justify-between gap-3"
                 >
                   <div className="min-w-0">
-                    <div className="text-[11px] text-[#1E40AF] dark:text-[#38BDF8] font-semibold">
+                    <div className="text-[11px] text-[var(--primary)] dark:text-[var(--primary)] font-semibold">
                       {toPersianDigits(
                         String(srcPost.type || srcPost.tags[0] || t('app.new_post.default_type'))
                       )}
                     </div>
-                    <div className="text-sm font-serif-display font-bold text-[#0F172A] dark:text-[#F1F5F9] group-hover:text-[#1E40AF] dark:group-hover:text-[#38BDF8] truncate mt-0.5">
+                    <div className="text-sm font-serif-display font-bold text-[var(--foreground)] dark:text-[var(--surface-container-low)] group-hover:text-[var(--primary)] dark:group-hover:text-[var(--primary)] truncate mt-0.5">
                       {toPersianDigits(srcPost.title)}
                     </div>
-                    <div className="text-[11px] text-[#64748B] dark:text-[#94A3B8] mt-0.5">
+                    <div className="text-[11px] text-[var(--text-muted)] dark:text-[var(--text-secondary)] mt-0.5">
                       {toPersianDigits(srcPost.authorName)} •{' '}
                       {formatDateShort(
                         String(
@@ -819,7 +819,7 @@ export const TagSynthesizedArticleView: React.FC<TagSynthesizedArticleViewProps>
                       )}
                     </div>
                   </div>
-                  <ArrowLeft className="w-4 h-4 text-[#64748B] group-hover:text-[#1E40AF] shrink-0" />
+                  <ArrowLeft className="w-4 h-4 text-[var(--text-muted)] group-hover:text-[var(--primary)] shrink-0" />
                 </button>
               ))}
             </div>

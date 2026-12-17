@@ -9,11 +9,11 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          'bg-[#1E40AF] text-white hover:bg-[#1E3A8A] dark:bg-[#0284C7] dark:hover:bg-[#0369A1] shadow-2xs',
+          'bg-[var(--primary)] text-white hover:bg-[var(--primary-hover)] dark:bg-[var(--primary-hover)] dark:hover:bg-[var(--primary-hover)] shadow-2xs',
         secondary:
-          'bg-surface text-foreground border border-border hover:bg-surface-alt hover:border-[#1E40AF]/40 dark:hover:border-[#38BDF8]/40',
+          'bg-surface text-foreground border border-border hover:bg-surface-alt hover:border-[var(--primary)]/40 dark:hover:border-[var(--primary)]/40',
         outline:
-          'border border-border bg-card text-foreground hover:bg-surface hover:border-[#1E40AF]/50 dark:hover:border-[#38BDF8]/50',
+          'border border-border bg-card text-foreground hover:bg-surface hover:border-[var(--primary)]/50 dark:hover:border-[var(--primary)]/50',
         ghost:
           'text-text-secondary hover:bg-surface hover:text-foreground',
         destructive:
@@ -21,11 +21,11 @@ const buttonVariants = cva(
         destructiveOutline:
           'border border-destructive/35 bg-destructive/8 text-destructive hover:bg-destructive/15',
         amber:
-          'border border-[#CA8A04]/40 bg-[#CA8A04]/12 text-[#A16207] dark:text-[#FACC15] hover:bg-[#CA8A04]/20',
+          'border border-[var(--tertiary)]/40 bg-[var(--tertiary)]/12 text-[var(--on-tertiary-container)] dark:text-[var(--on-tertiary-container)] hover:bg-[var(--tertiary)]/20',
         subtlePrimary:
-          'bg-[#1E40AF]/10 text-[#1E40AF] dark:bg-[#38BDF8]/15 dark:text-[#38BDF8] hover:bg-[#1E40AF]/18 dark:hover:bg-[#38BDF8]/25',
+          'bg-[var(--primary)]/10 text-[var(--primary)] dark:bg-[var(--primary)]/15 dark:text-[var(--primary)] hover:bg-[var(--primary)]/18 dark:hover:bg-[var(--primary)]/25',
         link:
-          'text-[#1E40AF] dark:text-[#38BDF8] underline-offset-4 hover:underline p-0 h-auto',
+          'text-[var(--primary)] dark:text-[var(--primary)] underline-offset-4 hover:underline p-0 h-auto',
       },
       size: {
         default: 'h-9 px-4 py-2',

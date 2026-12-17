@@ -59,6 +59,8 @@
   --font-display: "Farhang", "Vazirmatn", Georgia, serif;
   --font-farhang: "Farhang", "Vazirmatn", sans-serif;
   --font-mono: "JetBrains Mono", "Vazirmatn", monospace;
+  /* Nocturne Archive editorial display face (Latin display text) */
+  --font-editorial: "Newsreader", "Farhang", "Vazirmatn", Georgia, serif;
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -90,55 +92,126 @@
   --color-danger-foreground: var(--danger-foreground);
   --color-success: var(--success);
   --color-success-foreground: var(--success-foreground);
+  --color-surface-container-lowest: var(--surface-container-lowest);
+  --color-surface-container-low: var(--surface-container-low);
+  --color-surface-container: var(--surface-container);
+  --color-surface-container-high: var(--surface-container-high);
+  --color-surface-container-highest: var(--surface-container-highest);
+  --color-on-surface: var(--on-surface);
+  --color-on-surface-variant: var(--on-surface-variant);
+  --color-outline: var(--outline);
+  --color-outline-variant: var(--outline-variant);
+  --color-primary-container: var(--primary-container);
+  --color-on-primary-container: var(--on-primary-container);
+  --color-secondary-accent: var(--secondary-accent);
+  --color-secondary-container: var(--secondary-container);
+  --color-on-secondary-container: var(--on-secondary-container);
+  --color-tertiary: var(--tertiary);
+  --color-tertiary-container: var(--tertiary-container);
+  --color-on-tertiary-container: var(--on-tertiary-container);
+  --color-error: var(--error);
+  --color-error-container: var(--error-container);
+  --color-on-error-container: var(--on-error-container);
+  --color-inverse-primary: var(--inverse-primary);
+  --color-inverse-surface: var(--inverse-surface);
+  --color-inverse-on-surface: var(--inverse-on-surface);
+  --color-surface-dim: var(--surface-dim);
+  --color-surface-bright: var(--surface-bright);
+  --color-surface-tint: var(--surface-tint);
+  --color-surface-variant: var(--surface-variant);
+  --color-primary-fixed: var(--primary-fixed);
+  --color-primary-fixed-dim: var(--primary-fixed-dim);
+  --color-secondary-fixed: var(--secondary-fixed);
+  --color-secondary-fixed-dim: var(--secondary-fixed-dim);
+  --color-tertiary-fixed: var(--tertiary-fixed);
+  --color-tertiary-fixed-dim: var(--tertiary-fixed-dim);
   --color-header: var(--header-bg);
   --color-header-border: var(--header-border);
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
+
+  /* Nocturne Archive radius scale (Stitch design system: sm 4 / DEFAULT 8 / md 12 / lg 16 / xl 24) */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
 }
 
 :root {
-  /* Cool Persian Blue & Slate-Tinted Alabaster — shadcn + editorial tokens */
-  --background: #F8FAFC;
-  --foreground: #0F172A;
-  --card: #FFFFFF;
-  --card-foreground: #0F172A;
-  --popover: #FFFFFF;
-  --popover-foreground: #0F172A;
-  --surface: #F1F5F9;
-  --surface-alt: #E2E8F0;
-  --secondary: #F1F5F9;
-  --secondary-foreground: #0F172A;
-  --muted: #F1F5F9;
-  --muted-foreground: #64748B;
-  --border: #E2E8F0;
-  --input: #CBD5E1;
-  --border-subtle: #CBD5E1;
-  --text-secondary: #475569;
-  --text-muted: #64748B;
-  --primary: #1E40AF;
-  --primary-hover: #1E3A8A;
-  --primary-foreground: #F8FAFC;
-  --accent: #E0F2FE;
-  --accent-foreground: #1E3A8A;
-  --destructive: #DC2626;
-  --destructive-foreground: #FFFFFF;
-  --warning: #CA8A04;
-  --warning-foreground: #A16207;
-  --danger: #DC2626;
-  --danger-foreground: #B91C1C;
+  /* Nocturne Archive — archival paper-white surfaces with cyan/teal primary (Stitch design system) */
+  --background: #faf8ff;
+  --foreground: #151b2b;
+  --card: #ffffff;
+  --card-foreground: #151b2b;
+  --popover: #ffffff;
+  --popover-foreground: #151b2b;
+  --surface: #f2f3ff;
+  --surface-alt: #eaedff;
+  --secondary: #f2f3ff;
+  --secondary-foreground: #151b2b;
+  --muted: #f2f3ff;
+  --muted-foreground: #3c494b;
+  --border: #bcc9cb;
+  --input: #bcc9cb;
+  --border-subtle: #dce2f8;
+  --text-secondary: #3c494b;
+  --text-muted: #6c797b;
+  --primary: #006973;
+  --primary-hover: #007f8a;
+  --primary-foreground: #ffffff;
+  --accent: #67e8f9;
+  --accent-foreground: #006771;
+  --destructive: #ba1a1a;
+  --destructive-foreground: #ffffff;
+  --warning: #625f4a;
+  --warning-foreground: #615d48;
+  --danger: #ba1a1a;
+  --danger-foreground: #93000a;
   --success: #059669;
   --success-foreground: #047857;
-  --ring: #1E40AF;
+  --ring: #006973;
   --radius: 0.5rem;
+
+  /* Nocturne Archive extended palette (Stitch design system tokens) */
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #f2f3ff;
+  --surface-container: #eaedff;
+  --surface-container-high: #e2e7fe;
+  --surface-container-highest: #dce2f8;
+  --on-surface: #151b2b;
+  --on-surface-variant: #3c494b;
+  --outline: #6c797b;
+  --outline-variant: #bcc9cb;
+  --primary-container: #67e8f9;
+  --on-primary-container: #006771;
+  --secondary-accent: #7b41b4;
+  --secondary-container: #c185fd;
+  --on-secondary-container: #510c8a;
+  --tertiary: #625f4a;
+  --tertiary-container: #dcd7bd;
+  --on-tertiary-container: #615d48;
+  --error: #ba1a1a;
+  --error-container: #ffdad6;
+  --on-error-container: #93000a;
+  --inverse-primary: #54d8e8;
+  --inverse-surface: #2a3041;
+  --inverse-on-surface: #eef0ff;
+  --surface-dim: #d4d9f0;
+  --surface-bright: #faf8ff;
+  --surface-tint: #006973;
+  --surface-variant: #dce2f8;
+  --primary-fixed: #91f1ff;
+  --primary-fixed-dim: #54d8e8;
+  --secondary-fixed: #f0dbff;
+  --secondary-fixed-dim: #ddb8ff;
+  --tertiary-fixed: #e9e3c8;
+  --tertiary-fixed-dim: #ccc7ad;
 
   /* Shared Single-Column Page Container Tokens (Header -> Body -> Footer alignment) */
   --page-max-width: 80rem;
   --page-gutter-inline: 1rem;
 
   /* Index Page Header Tokens (spacing, sizing, surface, elevation) */
-  --header-height: 3.75rem;
+  --header-height: 3.5rem;
+  --header-nav-rail-height: 2.75rem;
   --header-logo-size: 1.75rem;
   --header-brand-gap: 0.625rem;
   --header-brand-max-width: 11rem;
@@ -146,12 +219,19 @@
   --header-nav-item-gap: 1.5rem;
   --header-z-index: 30;
   --header-transition-duration: 180ms;
+  --header-nav-slide-duration: 440ms;
+  --header-nav-slide-easing: cubic-bezier(0.33, 1, 0.68, 1);
+  /* Nocturne Archive motion tokens (Stitch design system) */
+  --motion-state-change: 120ms;
+  --motion-surface-enter: 240ms;
+  --motion-surface-exit: 160ms;
+  --ease-surface: cubic-bezier(0.16, 1, 0.3, 1);
   --header-bg: color-mix(in srgb, var(--background) 92%, transparent);
   --header-border: var(--border);
   --header-shadow-rest: none;
   --header-shadow-scrolled:
-    0 1px 2px 0 rgb(15 23 42 / 0.05),
-    0 6px 18px -4px rgb(15 23 42 / 0.07);
+    0 1px 2px 0 rgb(21 27 43 / 0.05),
+    0 6px 18px -4px rgb(21 27 43 / 0.08);
 }
 
 @media (min-width: 640px) {
@@ -162,46 +242,101 @@
 }
 
 .dark {
-  /* Deep Midnight Cobalt & Sky Blue — shadcn + editorial tokens */
-  --background: #0B111E;
-  --foreground: #F1F5F9;
-  --card: #111A2E;
-  --card-foreground: #F1F5F9;
-  --popover: #111A2E;
-  --popover-foreground: #F1F5F9;
-  --surface: #111A2E;
-  --surface-alt: #1E293B;
-  --secondary: #1E293B;
-  --secondary-foreground: #F1F5F9;
-  --muted: #111A2E;
-  --muted-foreground: #94A3B8;
-  --border: #1E293B;
-  --input: #334155;
-  --border-subtle: #334155;
-  --text-secondary: #94A3B8;
-  --text-muted: #64748B;
-  --primary: #38BDF8;
-  --primary-hover: #0284C7;
-  --primary-foreground: #0B111E;
-  --accent: #1E293B;
-  --accent-foreground: #E0F2FE;
-  --destructive: #EF4444;
-  --destructive-foreground: #FFFFFF;
-  --warning: #EAB308;
-  --warning-foreground: #FACC15;
-  --danger: #EF4444;
-  --danger-foreground: #F87171;
+  /* Nocturne Archive — deep ink-navy nocturnal surfaces with luminous cyan primary */
+  --background: #0D1323;
+  --foreground: #DDE2F8;
+  --card: #151B2B;
+  --card-foreground: #DDE2F8;
+  --popover: #191F2F;
+  --popover-foreground: #DDE2F8;
+  --surface: #151B2B;
+  --surface-alt: #242A3A;
+  --secondary: #191F2F;
+  --secondary-foreground: #DDE2F8;
+  --muted: #151B2B;
+  --muted-foreground: #BEC8CA;
+  --border: #3F484A;
+  --input: #3F484A;
+  --border-subtle: #3F484A;
+  --text-secondary: #BEC8CA;
+  --text-muted: #889394;
+  --primary: #85D3DE;
+  --primary-hover: #98E6F1;
+  --primary-foreground: #00363C;
+  --accent: #242A3A;
+  --accent-foreground: #98E6F1;
+  --destructive: #FFB4AB;
+  --destructive-foreground: #690004;
+  --warning: #CCC7AD;
+  --warning-foreground: #DED9BF;
+  --danger: #FFB4AB;
+  --danger-foreground: #FFDAD5;
   --success: #10B981;
   --success-foreground: #34D399;
-  --ring: #38BDF8;
+  --ring: #85D3DE;
+
+  /* Nocturne Archive extended palette — dark tones */
+  --surface-container-lowest: #080E1D;
+  --surface-container-low: #151B2B;
+  --surface-container: #191F2F;
+  --surface-container-high: #242A3A;
+  --surface-container-highest: #2E3446;
+  --on-surface: #DDE2F8;
+  --on-surface-variant: #BEC8CA;
+  --outline: #889394;
+  --outline-variant: #3F484A;
+  --primary-container: #006973;
+  --on-primary-container: #98E6F1;
+  --secondary-accent: #DDB8FF;
+  --secondary-container: #62259A;
+  --on-secondary-container: #D1A1FF;
+  --tertiary: #CCC7AD;
+  --tertiary-container: #625F4A;
+  --on-tertiary-container: #DED9BF;
+  --error: #FFB4AB;
+  --error-container: #930009;
+  --on-error-container: #FFDAD5;
+  --inverse-primary: #006973;
+  --inverse-surface: #DDE2F8;
+  --inverse-on-surface: #2A3041;
+  --surface-dim: #0D1323;
+  --surface-bright: #33394A;
+  --surface-tint: #85D3DE;
+  --surface-variant: #3F484A;
+  --primary-fixed: #91f1ff;
+  --primary-fixed-dim: #54d8e8;
+  --secondary-fixed: #f0dbff;
+  --secondary-fixed-dim: #ddb8ff;
+  --tertiary-fixed: #e9e3c8;
+  --tertiary-fixed-dim: #ccc7ad;
 
   /* Dark Theme Header Surface & Elevation Tokens */
   --header-bg: color-mix(in srgb, var(--background) 92%, transparent);
   --header-border: var(--border);
   --header-shadow-rest: none;
   --header-shadow-scrolled:
-    0 1px 2px 0 rgb(2 6 23 / 0.5),
-    0 8px 20px -4px rgb(2 6 23 / 0.55);
+    0 1px 2px 0 rgb(8 14 29 / 0.5),
+    0 8px 20px -4px rgb(8 14 29 / 0.55);
+}
+
+/* ============================================================================
+   NOCTURNE ARCHIVE HERO MESH (Stitch index screen)
+   Coordinated light/dark radial-gradient atmosphere with a bottom fade mask.
+   ============================================================================ */
+.hero-mesh-bg {
+  background-image:
+    radial-gradient(at 14% 24%, rgb(103 232 249 / 0.38) 0px, transparent 52%),
+    radial-gradient(at 84% 18%, rgb(221 184 255 / 0.42) 0px, transparent 50%),
+    radial-gradient(at 52% 68%, rgb(233 227 200 / 0.55) 0px, transparent 55%),
+    radial-gradient(at 86% 78%, rgb(145 241 255 / 0.28) 0px, transparent 48%);
+}
+
+.dark .hero-mesh-bg {
+  background-image:
+    radial-gradient(at 16% 24%, rgb(0 105 115 / 0.46) 0px, transparent 54%),
+    radial-gradient(at 82% 20%, rgb(98 37 154 / 0.42) 0px, transparent 52%),
+    radial-gradient(at 50% 66%, rgb(74 71 52 / 0.34) 0px, transparent 56%),
+    radial-gradient(at 85% 80%, rgb(0 79 87 / 0.36) 0px, transparent 48%);
 }
 
 @layer base {
@@ -214,7 +349,7 @@
     scroll-behavior: smooth;
   }
   body {
-    @apply bg-background text-foreground antialiased selection:bg-[#1E40AF]/15 selection:text-[#1E40AF] dark:selection:bg-[#38BDF8]/25 dark:selection:text-[#38BDF8];
+    @apply bg-background text-foreground antialiased selection:bg-primary-container/40 selection:text-on-primary-container dark:selection:bg-primary-container dark:selection:text-on-primary-container;
     font-family: 'Vazirmatn', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     font-size-adjust: from-font;
     font-feature-settings: "kern" 1, "liga" 1, "cv02", "cv03", "cv04", "cv11";
@@ -301,18 +436,11 @@
 
 /* Custom Editorial Scrollbar */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  display: none;
 }
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-::-webkit-scrollbar-thumb {
-  background: rgba(100, 116, 139, 0.25);
-  border-radius: 3px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(30, 64, 175, 0.45);
+html {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* Legacy Edge/IE */
 }
 
 /* Editorial Prose Typography */
@@ -340,11 +468,7 @@
   line-height: 1.35;
   margin-top: 2.5rem;
   margin-bottom: 1rem;
-  color: #0F172A;
-}
-
-.dark .editorial-prose h1 {
-  color: #F8FAFC;
+  color: var(--foreground);
 }
 
 .editorial-prose h2 {
@@ -416,12 +540,12 @@
 /* Highlight flash animation for outline/continue-reading jump */
 @keyframes folioHighlightPulse {
   0% {
-    background-color: rgba(202, 138, 4, 0.28);
-    box-shadow: 0 0 0 6px rgba(202, 138, 4, 0.16);
+    background-color: color-mix(in srgb, var(--tertiary) 28%, transparent);
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--tertiary) 16%, transparent);
   }
   70% {
-    background-color: rgba(30, 64, 175, 0.14);
-    box-shadow: 0 0 0 4px rgba(30, 64, 175, 0.08);
+    background-color: color-mix(in srgb, var(--primary) 14%, transparent);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--primary) 8%, transparent);
   }
   100% {
     background-color: transparent;
@@ -794,16 +918,23 @@
   padding-inline: var(--page-gutter-inline);
 }
 
+/* ============================================================================
+   TWO-TIER INDEX HEADER (Stitch "Folio — Index" header rails)
+   Tier 1 (top): brand + search trigger + workspace menu on the base surface.
+   Tier 2 (nav): container-low tinted rail with icon nav links + pinned tags;
+                 hides in reading views, auto-hides on scroll down, slides in
+                 on scroll up (always visible on :focus-within).
+   ============================================================================ */
+html {
+  scroll-padding-top: calc(var(--header-height) + var(--header-nav-rail-height));
+}
+
 .index-header {
   position: sticky;
   inset-block-start: 0;
   z-index: var(--header-z-index);
   width: 100%;
-  background-color: var(--header-bg);
-  border-block-end: 1px solid var(--header-border);
   box-shadow: var(--header-shadow-rest);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
   transition: box-shadow var(--header-transition-duration) cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -811,10 +942,75 @@
   box-shadow: var(--header-shadow-scrolled);
 }
 
+.index-header-tier {
+  width: 100%;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.index-header-tier-top {
+  position: relative;
+  z-index: 2;
+  background-color: color-mix(in srgb, var(--background) 95%, transparent);
+  border-block-end: 1px solid var(--outline-variant);
+}
+
+.index-header-tier-nav {
+  display: none;
+  background-color: color-mix(in srgb, var(--surface-container-low) 95%, transparent);
+  border-block-end: 1px solid color-mix(in srgb, var(--outline-variant) 60%, transparent);
+}
+
+@media (min-width: 768px) {
+  .index-header[data-has-nav-rail='true'] {
+    margin-block-end: var(--header-nav-rail-height);
+  }
+
+  .index-header-tier-nav {
+    display: block;
+    position: absolute;
+    inset-block-start: 100%;
+    inset-inline: 0;
+    z-index: 1;
+    transform: translateY(0);
+    opacity: 1;
+    will-change: transform, opacity;
+    transition:
+      transform var(--header-nav-slide-duration) var(--header-nav-slide-easing),
+      opacity var(--header-nav-slide-duration) var(--header-nav-slide-easing),
+      box-shadow var(--header-transition-duration) cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .index-header[data-nav-visible='false'] .index-header-tier-nav:not(:focus-within) {
+    transform: translateY(-100%);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .index-header[data-scrolled='true'][data-has-nav-rail='true'][data-nav-visible='true'] {
+    box-shadow: var(--header-shadow-rest);
+  }
+
+  .index-header[data-scrolled='true'][data-has-nav-rail='true'][data-nav-visible='true']
+    .index-header-tier-nav {
+    box-shadow: var(--header-shadow-scrolled);
+  }
+}
+
 .index-header-inner {
   height: var(--header-height);
   display: flex;
   align-items: center;
+  gap: 0.75rem;
+}
+
+.index-header-inner-nav {
+  min-height: var(--header-nav-rail-height);
+  padding-block: 0.375rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
 }
 
 .index-header-sentinel {
@@ -837,7 +1033,8 @@
     scroll-behavior: auto;
   }
 
-  .index-header {
+  .index-header,
+  .index-header-tier-nav {
     transition: none;
   }
 

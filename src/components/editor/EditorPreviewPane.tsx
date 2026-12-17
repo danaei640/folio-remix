@@ -38,7 +38,7 @@ export const EditorPreviewPane: React.FC<EditorPreviewPaneProps> = ({
   return (
     <div className="pt-2" dir={direction === 'RTL' ? 'rtl' : 'ltr'}>
       {coverImage && (
-        <div className="mb-8 rounded-xl overflow-hidden border border-[#E2E8F0] dark:border-[#1E293B]">
+        <div className="mb-8 rounded-xl overflow-hidden border border-[var(--outline-variant)] dark:border-[var(--outline-variant)]">
           <ImageWithFallback
             src={coverImage}
             alt={title}
@@ -48,8 +48,8 @@ export const EditorPreviewPane: React.FC<EditorPreviewPaneProps> = ({
         </div>
       )}
 
-      <div className="flex flex-wrap items-center gap-2 mb-3 text-xs font-sans-ui text-[#475569] dark:text-[#94A3B8]">
-        <span className="text-[#1E40AF] dark:text-[#38BDF8] font-semibold">
+      <div className="flex flex-wrap items-center gap-2 mb-3 text-xs font-sans-ui text-[var(--text-secondary)] dark:text-[var(--text-secondary)]">
+        <span className="text-[var(--primary)] dark:text-[var(--primary)] font-semibold">
           {String(fields.type || selectedTags[0] || t('app.new_post.default_type'))}
         </span>
         {fields.subSubtitle && (
@@ -62,19 +62,19 @@ export const EditorPreviewPane: React.FC<EditorPreviewPaneProps> = ({
         )}
       </div>
 
-      <h1 className="text-3xl sm:text-5xl font-serif-display font-black text-[#0F172A] dark:text-[#F1F5F9] mb-3 leading-tight text-balance">
+      <h1 className="text-3xl sm:text-5xl font-serif-display font-black text-[var(--foreground)] dark:text-[var(--surface-container-low)] mb-3 leading-tight text-balance">
         {title}
       </h1>
 
       {fields.subtitle && (
-        <p className="text-xl sm:text-2xl font-serif-display font-bold text-[#334155] dark:text-[#CBD5E1] mb-6 leading-relaxed">
+        <p className="text-xl sm:text-2xl font-serif-display font-bold text-[var(--on-surface-variant)] dark:text-[var(--outline-variant)] mb-6 leading-relaxed">
           {String(fields.subtitle)}
         </p>
       )}
 
       {(fields.abstract || fields.description) && (
-        <div className="mb-8 p-4 rounded-xl border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F1F5F9]/70 dark:bg-[#111A2E] font-serif-prose text-base text-[#1E293B] dark:text-[#E2E8F0] leading-relaxed">
-          <div className="text-[11px] font-medium text-[#1E40AF] dark:text-[#38BDF8] mb-1 font-sans-ui">
+        <div className="mb-8 p-4 rounded-xl border border-[var(--outline-variant)] dark:border-[var(--outline-variant)] bg-[var(--surface-container-low)]/70 dark:bg-[var(--surface-container-low)] font-serif-prose text-base text-[var(--outline-variant)] dark:text-[var(--outline-variant)] leading-relaxed">
+          <div className="text-[11px] font-medium text-[var(--primary)] dark:text-[var(--primary)] mb-1 font-sans-ui">
             {t('reader.abstract_heading')}
           </div>
           {String(fields.abstract || fields.description)}
@@ -91,18 +91,18 @@ export const EditorPreviewPane: React.FC<EditorPreviewPaneProps> = ({
       />
 
       {fields.resources && (
-        <div className="mt-12 pt-6 border-t border-[#E2E8F0] dark:border-[#1E293B] font-sans-ui">
-          <h3 className="text-xs font-semibold text-[#64748B] mb-3">
+        <div className="mt-12 pt-6 border-t border-[var(--outline-variant)] dark:border-[var(--outline-variant)] font-sans-ui">
+          <h3 className="text-xs font-semibold text-[var(--text-muted)] mb-3">
             {t('reader.resources_heading')}
           </h3>
-          <ul className="space-y-1.5 text-xs text-[#475569] dark:text-[#94A3B8]">
+          <ul className="space-y-1.5 text-xs text-[var(--text-secondary)] dark:text-[var(--text-secondary)]">
             {String(fields.resources)
               .split(/\n|[·•]/)
               .map((r) => r.trim())
               .filter(Boolean)
               .map((item, idx) => (
                 <li key={idx} className="flex items-start gap-2">
-                  <span className="text-[#1E40AF] dark:text-[#38BDF8] tabular-nums">
+                  <span className="text-[var(--primary)] dark:text-[var(--primary)] tabular-nums">
                     [{toPersianDigits(idx + 1)}]
                   </span>
                   <span>

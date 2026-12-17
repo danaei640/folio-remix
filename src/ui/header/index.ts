@@ -2,6 +2,8 @@ export { IndexHeader } from './IndexHeader';
 export { HeaderBrand } from './HeaderBrand';
 export { HeaderNav } from './HeaderNav';
 export { HeaderMoreMenu } from './HeaderMoreMenu';
+export { HeaderSearchTrigger } from './HeaderSearchTrigger';
+export { HeaderPinnedTags } from './HeaderPinnedTags';
 export { useHeaderScrollState } from './useHeaderScrollState';
 export {
   HEADER_COLLAPSE_BREAKPOINT_PX,
@@ -19,6 +21,7 @@ export type {
   HeaderAuthState,
   HeaderThemeMode,
   HeaderMoreMenuItem,
+  HeaderPinnedTag,
   HeaderLabels,
   IndexHeaderProps,
 } from './types';

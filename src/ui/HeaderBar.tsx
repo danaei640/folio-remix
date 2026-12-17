@@ -1,12 +1,21 @@
 import React, { useMemo } from 'react';
+import {
+  BookMarked,
+  Compass,
+  FileText,
+  Hash,
+  PenTool,
+  ShieldCheck,
+} from 'lucide-react';
 import type { WorkspaceController } from '../logic/controllers/useWorkspaceController';
-import { t } from '../lib/i18n';
+import { t, toPersianDigits } from '../lib/i18n';
 import {
   IndexHeader,
   type HeaderAuthState,
   type HeaderBrandConfig,
   type HeaderLabels,
   type HeaderNavItem,
+  type HeaderPinnedTag,
 } from './header';
 
 export interface HeaderBarProps {
@@ -21,7 +30,20 @@ export interface HeaderBarProps {
  * reusable `IndexHeader` component with zero domain or transport coupling.
  */
 export const HeaderBar: React.FC<HeaderBarProps> = ({ state, actions }) => {
-  const { route, authChecked, currentUser, canAccessEditor, canAccessAdmin, themeMode } = state;
+  const {
+    route,
+    activeRoute,
+    authChecked,
+    currentUser,
+    canAccessEditor,
+    canAccessAdmin,
+    themeMode,
+    tags,
+    postsForReader,
+  } = state;
+
+  const isReadingView =
+    activeRoute.kind === 'post_detail' || activeRoute.kind === 'tag_detail';
 
   const brand: HeaderBrandConfig = useMemo(
     () => ({
@@ -43,6 +65,8 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({ state, actions }) => {
         id: 'posts',
         label: t('app.nav.posts'),
         href: '/posts',
+        icon: BookMarked,
+        count: postsForReader.length || undefined,
         isActive: route.pathname === '/' || route.pathname.startsWith('/posts'),
         onSelect: () => actions.navigate('/posts'),
       },
@@ -50,12 +74,15 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({ state, actions }) => {
         id: 'tags',
         label: t('app.nav.tags'),
         href: '/tags',
+        icon: Hash,
+        count: tags.length || undefined,
         isActive: route.pathname.startsWith('/tags'),
         onSelect: () => actions.navigate('/tags'),
       },
       {
         id: 'library',
         label: t('app.nav.library'),
+        icon: FileText,
         onSelect: () => actions.openHistoryDrawer(),
       },
     ];
@@ -65,6 +92,7 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({ state, actions }) => {
         id: 'editor',
         label: t('app.nav.editor'),
         href: '/editor',
+        icon: PenTool,
         isActive: route.pathname.startsWith('/editor'),
         onSelect: () => actions.navigate('/editor'),
       });
@@ -75,13 +103,23 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({ state, actions }) => {
         id: 'admin',
         label: t('app.nav.admin'),
         href: '/admin/users',
+        icon: ShieldCheck,
         isActive: route.pathname.startsWith('/admin'),
         onSelect: () => actions.navigate('/admin/users'),
       });
     }
 
     return items;
-  }, [route.pathname, canAccessEditor, canAccessAdmin, actions]);
+  }, [route.pathname, canAccessEditor, canAccessAdmin, actions, postsForReader.length, tags.length]);
+
+  const pinnedTags: HeaderPinnedTag[] = useMemo(
+    () =>
+      [...tags]
+        .sort((a, b) => (b.postCount ?? 0) - (a.postCount ?? 0))
+        .slice(0, 3)
+        .map((tag) => ({ name: tag.name, count: tag.postCount })),
+    [tags]
+  );
 
   const auth: HeaderAuthState = useMemo(() => {
     if (!authChecked) {
@@ -106,6 +144,8 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({ state, actions }) => {
   const labels: HeaderLabels = useMemo(
     () => ({
       primaryNavAriaLabel: t('app.header.primary_nav_label'),
+      searchTriggerLabel: t('app.header.search_trigger'),
+      pinnedTagsLabel: t('app.header.pinned_tags_label'),
       moreMenuTriggerLabel: t('app.header.more_menu'),
       navigationGroupLabel: t('app.header.navigation_group'),
       accountGroupLabel: t('app.header.account_group'),
@@ -126,6 +166,11 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({ state, actions }) => {
     <IndexHeader
       brand={brand}
       navItems={navItems}
+      hideNavRail={isReadingView}
+      onOpenSearch={() => actions.setCommandPaletteOpen(true)}
+      searchHint="⌘K"
+      pinnedTags={pinnedTags}
+      onOpenPinnedTag={(tagName) => actions.openTag(tagName)}
       auth={auth}
       onLogin={actions.openAccountMergeModal}
       onLogout={() => void actions.logout()}

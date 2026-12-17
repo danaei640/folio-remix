@@ -5,6 +5,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {
   HEADER_COLLAPSE_BREAKPOINT_PX,
+  HEADER_NAV_HIDE_OFFSET_PX,
+  HEADER_SCROLL_DIRECTION_THRESHOLD_PX,
+  clampScrollY,
+  computeNavRailVisibility,
   computeScrolledState,
   getBrandMonogram,
   mergeHeaderLabels,
@@ -28,6 +32,50 @@ describe('IndexHeader pure logic', () => {
     expect(computeScrolledState(0.5)).toBe(true);
     expect(computeScrolledState(1)).toBe(true);
     expect(computeScrolledState(320)).toBe(true);
+  });
+
+  it('clamps scroll offsets and hides/reveals tier-2 nav rail on scroll direction', () => {
+    expect(clampScrollY(-20, 500)).toBe(0);
+    expect(clampScrollY(700, 500)).toBe(500);
+    expect(clampScrollY(Number.NaN, 500)).toBe(0);
+
+    // Near top: always visible
+    expect(computeNavRailVisibility(false, 120, HEADER_NAV_HIDE_OFFSET_PX, 1000)).toEqual({
+      visible: true,
+      anchorY: HEADER_NAV_HIDE_OFFSET_PX,
+    });
+
+    // Scroll down past threshold -> hides
+    const hidden = computeNavRailVisibility(
+      true,
+      150,
+      150 + HEADER_SCROLL_DIRECTION_THRESHOLD_PX,
+      1000
+    );
+    expect(hidden).toEqual({
+      visible: false,
+      anchorY: 150 + HEADER_SCROLL_DIRECTION_THRESHOLD_PX,
+    });
+
+    // Sub-threshold jitter keeps current state & anchorY so slow scrolls accumulate
+    const jitter = computeNavRailVisibility(false, 250, 258, 1000);
+    expect(jitter).toEqual({ visible: false, anchorY: 250 });
+
+    // Scroll up past threshold -> slides back in
+    const shown = computeNavRailVisibility(
+      false,
+      250,
+      250 - HEADER_SCROLL_DIRECTION_THRESHOLD_PX,
+      1000
+    );
+    expect(shown).toEqual({
+      visible: true,
+      anchorY: 250 - HEADER_SCROLL_DIRECTION_THRESHOLD_PX,
+    });
+
+    // Bottom rubber-band overscroll clamped to maxScrollY does not flip direction
+    const overscroll = computeNavRailVisibility(false, 1000, 1040, 1000);
+    expect(overscroll).toEqual({ visible: false, anchorY: 1000 });
   });
 
   it('sanitizes missing, empty, or malformed nav configs without throwing', () => {
@@ -112,14 +160,18 @@ describe('Tri-state theme mode resolution', () => {
 });
 
 describe('IndexHeader semantic markup & design-token compliance', () => {
-  it('renders semantic header, nav > ul > li, non-heading brand anchor, and accessible More button', () => {
+  it('renders the two-tier rails: semantic header, tier-1 brand + search trigger, tier-2 nav > ul > li, and accessible More button', () => {
     const html = renderToStaticMarkup(
       React.createElement(IndexHeader, {
         brand: { name: 'فولیو', href: '/posts', logoSrc: '/logo.svg' },
         navItems: [
-          { id: 'posts', label: 'رساله‌ها', href: '/posts', isActive: true },
+          { id: 'posts', label: 'رساله‌ها', href: '/posts', isActive: true, count: 48 },
           { id: 'tags', label: 'موضوعات', href: '/tags' },
         ],
+        onOpenSearch: () => {},
+        searchHint: '⌘K',
+        pinnedTags: [{ name: 'معماری', count: 12 }],
+        onOpenPinnedTag: () => {},
         auth: { status: 'unauthenticated' },
         themeMode: 'system',
         onThemeModeChange: () => {},
@@ -130,7 +182,8 @@ describe('IndexHeader semantic markup & design-token compliance', () => {
 
     expect(html).toContain('<header');
     expect(html).toContain('data-scrolled="false"');
-    expect(html).toContain('page-container index-header-inner');
+    expect(html).toContain('index-header-tier-top');
+    expect(html).toContain('index-header-tier-nav');
     expect(html).not.toContain('<h1');
     expect(html).toContain('<nav');
     expect(html).toContain('<ul');
@@ -138,7 +191,51 @@ describe('IndexHeader semantic markup & design-token compliance', () => {
     expect(html).toContain('aria-current="page"');
     expect(html).toContain('aria-haspopup="menu"');
     expect(html).toContain('aria-expanded="false"');
-    expect(html).toContain('ms-auto');
+    expect(html).toContain('data-testid="header-search-trigger"');
+    expect(html).toContain('⌘K');
+    expect(html).toContain('#');
+  });
+
+  it('omits the tier-2 rail entirely when navItems and pinnedTags are absent', () => {
+    const html = renderToStaticMarkup(
+      React.createElement(IndexHeader, {
+        brand: { name: 'فولیو' },
+        auth: { status: 'unauthenticated' },
+        themeMode: 'light',
+        onThemeModeChange: () => {},
+      })
+    );
+
+    expect(html).toContain('index-header-tier-top');
+    expect(html).not.toContain('index-header-tier-nav');
+    expect(html).not.toContain('data-testid="header-search-trigger"');
+  });
+
+  it('hides the tier-2 rail in reading mode (hideNavRail) while preserving tier-1 silhouette', () => {
+    const html = renderToStaticMarkup(
+      React.createElement(IndexHeader, {
+        brand: { name: 'فولیو', href: '/posts' },
+        navItems: [
+          { id: 'posts', label: 'رساله‌ها', href: '/posts', isActive: true },
+          { id: 'tags', label: 'موضوعات', href: '/tags' },
+        ],
+        hideNavRail: true,
+        onOpenSearch: () => {},
+        pinnedTags: [{ name: 'معماری', count: 12 }],
+        onOpenPinnedTag: () => {},
+        auth: { status: 'unauthenticated' },
+        themeMode: 'system',
+        onThemeModeChange: () => {},
+      })
+    );
+
+    expect(html).toContain('index-header-tier-top');
+    expect(html).toContain('data-testid="header-search-trigger"');
+    expect(html).toContain('data-testid="header-more-trigger"');
+    expect(html).toContain('data-has-nav-rail="false"');
+    expect(html).toContain('data-nav-visible="false"');
+    expect(html).not.toContain('index-header-tier-nav');
+    expect(html).not.toContain('<nav');
   });
 
   it('renders cleanly without <nav> when navItems is empty or omitted and falls back when logoSrc is absent', () => {
@@ -165,6 +262,8 @@ describe('IndexHeader semantic markup & design-token compliance', () => {
       'HeaderBrand.tsx',
       'HeaderNav.tsx',
       'HeaderMoreMenu.tsx',
+      'HeaderSearchTrigger.tsx',
+      'HeaderPinnedTags.tsx',
     ];
 
     for (const file of componentFiles) {
@@ -178,12 +277,17 @@ describe('IndexHeader semantic markup & design-token compliance', () => {
       '--page-max-width:',
       '--page-gutter-inline:',
       '--header-height:',
+      '--header-nav-rail-height:',
       '--header-brand-nav-gap:',
       '--header-shadow-rest:',
       '--header-shadow-scrolled:',
       '--header-transition-duration:',
       '.page-container',
       ".index-header[data-scrolled='true']",
+      ".index-header[data-nav-visible='false'] .index-header-tier-nav:not(:focus-within)",
+      '.index-header-tier-top',
+      '.index-header-tier-nav',
+      'scroll-padding-top',
       '@media (prefers-reduced-motion: reduce)',
     ];
     for (const token of requiredTokens) {

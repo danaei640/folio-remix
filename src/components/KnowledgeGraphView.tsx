@@ -1009,7 +1009,7 @@ export const KnowledgeGraphView: React.FC<KnowledgeGraphViewProps> = ({
         {/* Top Graph Control Header */}
         <div className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 border-b border-border bg-surface/90 backdrop-blur-md">
           <div className="flex items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#1E40AF] dark:text-[#38BDF8]">
+            <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--primary)] dark:text-[var(--primary)]">
               <Network className="w-3.5 h-3.5" />
               {title ||
                 (centerPostId || centerTag
@@ -1039,19 +1039,19 @@ export const KnowledgeGraphView: React.FC<KnowledgeGraphViewProps> = ({
               <TabsList className="h-7 rounded-sm border border-border bg-background p-0.5 gap-0.5">
                 <TabsTrigger
                   value="1"
-                  className="h-6 rounded-sm px-2 py-0.5 text-[11px] data-[state=active]:bg-[#1E40AF] dark:data-[state=active]:bg-[#38BDF8] data-[state=active]:text-white dark:data-[state=active]:text-[#0B111E] data-[state=active]:font-bold"
+                  className="h-6 rounded-sm px-2 py-0.5 text-[11px] data-[state=active]:bg-[var(--primary)] dark:data-[state=active]:bg-[var(--primary)] data-[state=active]:text-white dark:data-[state=active]:text-[var(--surface-container-lowest)] data-[state=active]:font-bold"
                 >
                   {t('graph.depth.hop1')}
                 </TabsTrigger>
                 <TabsTrigger
                   value="2"
-                  className="h-6 rounded-sm px-2 py-0.5 text-[11px] data-[state=active]:bg-[#1E40AF] dark:data-[state=active]:bg-[#38BDF8] data-[state=active]:text-white dark:data-[state=active]:text-[#0B111E] data-[state=active]:font-bold"
+                  className="h-6 rounded-sm px-2 py-0.5 text-[11px] data-[state=active]:bg-[var(--primary)] dark:data-[state=active]:bg-[var(--primary)] data-[state=active]:text-white dark:data-[state=active]:text-[var(--surface-container-lowest)] data-[state=active]:font-bold"
                 >
                   {t('graph.depth.hop2')}
                 </TabsTrigger>
                 <TabsTrigger
                   value="3"
-                  className="h-6 rounded-sm px-2 py-0.5 text-[11px] data-[state=active]:bg-[#1E40AF] dark:data-[state=active]:bg-[#38BDF8] data-[state=active]:text-white dark:data-[state=active]:text-[#0B111E] data-[state=active]:font-bold"
+                  className="h-6 rounded-sm px-2 py-0.5 text-[11px] data-[state=active]:bg-[var(--primary)] dark:data-[state=active]:bg-[var(--primary)] data-[state=active]:text-white dark:data-[state=active]:text-[var(--surface-container-lowest)] data-[state=active]:font-bold"
                 >
                   {t('graph.depth.all')}
                 </TabsTrigger>
@@ -1067,7 +1067,7 @@ export const KnowledgeGraphView: React.FC<KnowledgeGraphViewProps> = ({
               onClick={() => setShowControlsDrawer((v) => !v)}
               className={`h-7 gap-1 rounded-sm text-[11px] ${
                 showControlsDrawer
-                  ? 'border border-[#1E40AF] dark:border-[#38BDF8] font-semibold'
+                  ? 'border border-[var(--primary)] dark:border-[var(--primary)] font-semibold'
                   : 'bg-background text-muted-foreground'
               }`}
             >
@@ -1132,7 +1132,7 @@ export const KnowledgeGraphView: React.FC<KnowledgeGraphViewProps> = ({
                     variant="outline"
                     size="iconSm"
                     onClick={() => setIsExpandedModal(true)}
-                    className="h-7 w-7 rounded-sm bg-background text-muted-foreground hover:text-[#1E40AF] dark:hover:text-[#38BDF8]"
+                    className="h-7 w-7 rounded-sm bg-background text-muted-foreground hover:text-[var(--primary)] dark:hover:text-[var(--primary)]"
                     aria-label={t('graph.controls.fullscreen')}
                   >
                     <Maximize2 className="w-3.5 h-3.5" />
@@ -1158,8 +1158,8 @@ export const KnowledgeGraphView: React.FC<KnowledgeGraphViewProps> = ({
 
         {/* Progressive Neighborhood Loading Bar (appears automatically on large 180+ node graphs) */}
         {showProgressiveBar && (
-          <div className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-1.5 border-b border-border bg-[#EFF6FF]/80 dark:bg-[#0F172A]/80 text-[11px]">
-            <span className="text-[#1E3A8A] dark:text-[#93C5FD] font-medium">
+          <div className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-1.5 border-b border-border bg-[var(--surface-container)]/80 dark:bg-[var(--surface-container)]/80 text-[11px]">
+            <span className="text-[var(--primary-hover)] dark:text-[var(--primary)] font-medium">
               {t('graph.progressive.summary', {
                 shown: toPersianDigits(filteredGraph.nodes.length),
                 total: toPersianDigits(filteredGraph.totalCandidateNodes),
@@ -1177,7 +1177,7 @@ export const KnowledgeGraphView: React.FC<KnowledgeGraphViewProps> = ({
                         PROGRESSIVE_LOAD_STEP
                       )
                     }
-                    className="h-6 gap-1 rounded-sm bg-[#1E40AF] dark:bg-[#38BDF8] text-white dark:text-[#0B111E] font-semibold hover:opacity-90"
+                    className="h-6 gap-1 rounded-sm bg-[var(--primary)] dark:bg-[var(--primary)] text-white dark:text-[var(--surface-container-lowest)] font-semibold hover:opacity-90"
                   >
                     <Plus className="w-3 h-3" />
                     {t('graph.progressive.load_more', {
@@ -1242,7 +1242,7 @@ export const KnowledgeGraphView: React.FC<KnowledgeGraphViewProps> = ({
                   onClick={() => setShowPosts((v) => !v)}
                   className={`h-7 gap-1 rounded-sm text-[11px] ${
                     showPosts
-                      ? 'border border-[#1E40AF] dark:border-[#38BDF8] font-medium'
+                      ? 'border border-[var(--primary)] dark:border-[var(--primary)] font-medium'
                       : 'text-muted-foreground opacity-60'
                   }`}
                 >
@@ -1257,7 +1257,7 @@ export const KnowledgeGraphView: React.FC<KnowledgeGraphViewProps> = ({
                   onClick={() => setShowTags((v) => !v)}
                   className={`h-7 gap-1 rounded-sm text-[11px] ${
                     showTags
-                      ? 'border-[#0284C7] bg-[#0284C7]/10 text-[#0284C7] dark:text-[#60A5FA] font-medium'
+                      ? 'border-[var(--primary-hover)] bg-[var(--primary-hover)]/10 text-[var(--primary-hover)] dark:text-[var(--primary)] font-medium'
                       : 'text-muted-foreground opacity-60'
                   }`}
                 >
@@ -1272,7 +1272,7 @@ export const KnowledgeGraphView: React.FC<KnowledgeGraphViewProps> = ({
                   onClick={() => setShowPostPostEdges((v) => !v)}
                   className={`h-7 rounded-sm text-[11px] ${
                     showPostPostEdges
-                      ? 'border border-[#1E40AF] dark:border-[#38BDF8] font-medium'
+                      ? 'border border-[var(--primary)] dark:border-[var(--primary)] font-medium'
                       : 'text-muted-foreground opacity-60'
                   }`}
                   title={t('graph.filter.semantic_edges_tooltip')}
@@ -1287,7 +1287,7 @@ export const KnowledgeGraphView: React.FC<KnowledgeGraphViewProps> = ({
                   onClick={() => setShowTagTagEdges((v) => !v)}
                   className={`h-7 rounded-sm text-[11px] ${
                     showTagTagEdges
-                      ? 'border-[#0284C7] bg-[#0284C7]/10 text-[#0284C7] dark:text-[#60A5FA] font-medium'
+                      ? 'border-[var(--primary-hover)] bg-[var(--primary-hover)]/10 text-[var(--primary-hover)] dark:text-[var(--primary)] font-medium'
                       : 'text-muted-foreground opacity-60'
                   }`}
                 >
@@ -1309,19 +1309,19 @@ export const KnowledgeGraphView: React.FC<KnowledgeGraphViewProps> = ({
                 <TabsList className="h-auto max-w-full flex-wrap justify-start rounded-sm border border-border bg-background p-0.5 gap-0.5">
                   <TabsTrigger
                     value="type"
-                    className="h-6 rounded-sm px-2 py-0.5 text-[11px] data-[state=active]:bg-[#1E40AF] dark:data-[state=active]:bg-[#38BDF8] data-[state=active]:text-white dark:data-[state=active]:text-[#0B111E] data-[state=active]:font-bold"
+                    className="h-6 rounded-sm px-2 py-0.5 text-[11px] data-[state=active]:bg-[var(--primary)] dark:data-[state=active]:bg-[var(--primary)] data-[state=active]:text-white dark:data-[state=active]:text-[var(--surface-container-lowest)] data-[state=active]:font-bold"
                   >
                     {t('graph.color.by_type')}
                   </TabsTrigger>
                   <TabsTrigger
                     value="cluster"
-                    className="h-6 rounded-sm px-2 py-0.5 text-[11px] data-[state=active]:bg-[#1E40AF] dark:data-[state=active]:bg-[#38BDF8] data-[state=active]:text-white dark:data-[state=active]:text-[#0B111E] data-[state=active]:font-bold"
+                    className="h-6 rounded-sm px-2 py-0.5 text-[11px] data-[state=active]:bg-[var(--primary)] dark:data-[state=active]:bg-[var(--primary)] data-[state=active]:text-white dark:data-[state=active]:text-[var(--surface-container-lowest)] data-[state=active]:font-bold"
                   >
                     {t('graph.color.by_cluster')}
                   </TabsTrigger>
                   <TabsTrigger
                     value="activity"
-                    className="h-6 rounded-sm px-2 py-0.5 text-[11px] data-[state=active]:bg-[#1E40AF] dark:data-[state=active]:bg-[#38BDF8] data-[state=active]:text-white dark:data-[state=active]:text-[#0B111E] data-[state=active]:font-bold"
+                    className="h-6 rounded-sm px-2 py-0.5 text-[11px] data-[state=active]:bg-[var(--primary)] dark:data-[state=active]:bg-[var(--primary)] data-[state=active]:text-white dark:data-[state=active]:text-[var(--surface-container-lowest)] data-[state=active]:font-bold"
                   >
                     {t('graph.color.by_activity')}
                   </TabsTrigger>
@@ -1344,7 +1344,7 @@ export const KnowledgeGraphView: React.FC<KnowledgeGraphViewProps> = ({
                   value={minDegree}
                   onChange={(e) => setMinDegree(Number(e.target.value))}
                   aria-label={t('graph.degree.min_label')}
-                  className="flex-1 min-w-[90px] accent-[#1E40AF] dark:accent-[#38BDF8]"
+                  className="flex-1 min-w-[90px] accent-[var(--primary)] dark:accent-[var(--primary)]"
                 />
                 <Button
                   type="button"
@@ -1411,8 +1411,8 @@ export const KnowledgeGraphView: React.FC<KnowledgeGraphViewProps> = ({
 
             {/* Edge Semantic Bridge Tooltip */}
             {hoveredEdgeMeta && (
-              <div className="pointer-events-none absolute top-3 right-3 z-20 px-3 py-1.5 rounded-sm bg-[#0F172A]/90 dark:bg-[#111A2E]/95 text-[#F8FAFC] text-xs shadow-md border border-border/30 flex items-center gap-2">
-                <Layers className="w-3.5 h-3.5 text-[#38BDF8]" />
+              <div className="pointer-events-none absolute top-3 right-3 z-20 px-3 py-1.5 rounded-sm bg-[var(--foreground)]/90 dark:bg-[var(--surface-container-low)]/95 text-[var(--surface-container-lowest)] text-xs shadow-md border border-border/30 flex items-center gap-2">
+                <Layers className="w-3.5 h-3.5 text-[var(--primary)]" />
                 <span>{hoveredEdgeMeta.reasonLabel}</span>
               </div>
             )}
@@ -1421,7 +1421,7 @@ export const KnowledgeGraphView: React.FC<KnowledgeGraphViewProps> = ({
             {compact && selectedNodeMeta && (
               <div className="absolute bottom-3 inset-x-3 z-20 p-3 rounded-sm bg-background/95 dark:bg-surface/95 backdrop-blur-md border border-border shadow-lg flex items-center justify-between gap-3">
                 <div className="min-w-0">
-                  <div className="flex items-center gap-1.5 text-[11px] text-[#1E40AF] dark:text-[#38BDF8] font-bold">
+                  <div className="flex items-center gap-1.5 text-[11px] text-[var(--primary)] dark:text-[var(--primary)] font-bold">
                     {selectedNodeMeta.nodeType === 'post' ? (
                       <FileText className="w-3 h-3 shrink-0" />
                     ) : (
@@ -1441,7 +1441,7 @@ export const KnowledgeGraphView: React.FC<KnowledgeGraphViewProps> = ({
                     type="button"
                     size="xs"
                     onClick={() => navigateToSelected(selectedNodeMeta)}
-                    className="h-7 gap-1 rounded-sm bg-[#1E40AF] dark:bg-[#38BDF8] text-white dark:text-[#0B111E] text-xs font-bold hover:opacity-90"
+                    className="h-7 gap-1 rounded-sm bg-[var(--primary)] dark:bg-[var(--primary)] text-white dark:text-[var(--surface-container-lowest)] text-xs font-bold hover:opacity-90"
                   >
                     <span>{t('graph.inspector.open_btn')}</span>
                     <ArrowUpLeft className="w-3.5 h-3.5" />
@@ -1463,15 +1463,15 @@ export const KnowledgeGraphView: React.FC<KnowledgeGraphViewProps> = ({
             {/* Bottom Legend Bar */}
             <div className="pointer-events-none absolute bottom-2.5 right-3 z-10 flex flex-wrap items-center gap-3 px-2.5 py-1 rounded-sm bg-background/85 backdrop-blur-xs border border-border text-[10px] text-muted-foreground">
               <span className="inline-flex items-center gap-1">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#1E40AF] dark:bg-[#38BDF8] inline-block" />
+                <span className="w-2.5 h-2.5 rounded-full bg-[var(--primary)] dark:bg-[var(--primary)] inline-block" />
                 {t('graph.legend.post')}
               </span>
               <span className="inline-flex items-center gap-1">
-                <span className="w-2.5 h-2.5 rotate-45 bg-[#0284C7] dark:bg-[#60A5FA] inline-block" />
+                <span className="w-2.5 h-2.5 rotate-45 bg-[var(--primary-hover)] dark:bg-[var(--primary)] inline-block" />
                 {t('graph.legend.tag')}
               </span>
               <span className="inline-flex items-center gap-1">
-                <span className="w-2.5 h-2.5 rounded-full border-2 border-[#CA8A04] inline-block" />
+                <span className="w-2.5 h-2.5 rounded-full border-2 border-[var(--tertiary)] inline-block" />
                 {t('graph.legend.highlighted')}
               </span>
               <span className="hidden sm:inline text-muted-foreground/80">
@@ -1552,7 +1552,7 @@ export const KnowledgeGraphView: React.FC<KnowledgeGraphViewProps> = ({
                 <Button
                   type="button"
                   onClick={() => navigateToSelected(selectedNodeMeta)}
-                  className="w-full h-9 gap-2 rounded-sm bg-[#1E40AF] dark:bg-[#38BDF8] text-white dark:text-[#0B111E] text-xs font-bold hover:opacity-95 shadow-xs"
+                  className="w-full h-9 gap-2 rounded-sm bg-[var(--primary)] dark:bg-[var(--primary)] text-white dark:text-[var(--surface-container-lowest)] text-xs font-bold hover:opacity-95 shadow-xs"
                 >
                   <span>
                     {selectedNodeMeta.nodeType === 'post'
@@ -1581,18 +1581,18 @@ export const KnowledgeGraphView: React.FC<KnowledgeGraphViewProps> = ({
                       {selectedNodeConnections.map(({ node, edge }) => (
                         <div
                           key={edge.id}
-                          className="group p-2 rounded-sm bg-background border border-border hover:border-[#1E40AF] dark:hover:border-[#38BDF8] transition-colors flex items-center justify-between gap-2"
+                          className="group p-2 rounded-sm bg-background border border-border hover:border-[var(--primary)] dark:hover:border-[var(--primary)] transition-colors flex items-center justify-between gap-2"
                         >
                           <button
                             type="button"
                             onClick={() => handleFocusNode(node.id)}
                             className="text-right min-w-0 flex-1 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-xs"
                           >
-                            <div className="flex items-center gap-1.5 text-xs font-semibold text-foreground group-hover:text-[#1E40AF] dark:group-hover:text-[#38BDF8]">
+                            <div className="flex items-center gap-1.5 text-xs font-semibold text-foreground group-hover:text-[var(--primary)] dark:group-hover:text-[var(--primary)]">
                               {node.nodeType === 'post' ? (
-                                <FileText className="w-3 h-3 shrink-0 text-[#1E40AF] dark:text-[#38BDF8]" />
+                                <FileText className="w-3 h-3 shrink-0 text-[var(--primary)] dark:text-[var(--primary)]" />
                               ) : (
-                                <Hash className="w-3 h-3 shrink-0 text-[#0284C7] dark:text-[#60A5FA]" />
+                                <Hash className="w-3 h-3 shrink-0 text-[var(--primary-hover)] dark:text-[var(--primary)]" />
                               )}
                               <span className="truncate">{node.label}</span>
                             </div>
@@ -1605,7 +1605,7 @@ export const KnowledgeGraphView: React.FC<KnowledgeGraphViewProps> = ({
                             variant="ghost"
                             size="iconSm"
                             onClick={() => navigateToSelected(node)}
-                            className="h-7 w-7 rounded-sm text-muted-foreground hover:text-[#1E40AF] dark:hover:text-[#38BDF8]"
+                            className="h-7 w-7 rounded-sm text-muted-foreground hover:text-[var(--primary)] dark:hover:text-[var(--primary)]"
                             title={t('graph.inspector.open_direct')}
                             aria-label={t('graph.inspector.open_direct')}
                           >

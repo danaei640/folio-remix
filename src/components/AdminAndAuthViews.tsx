@@ -142,7 +142,7 @@ export const AuthLoginView: React.FC<AuthLoginViewProps> = ({
         dir="rtl"
       >
         <div className="space-y-1.5 border-b border-border pb-4">
-          <div className="flex items-center gap-2 text-xs font-medium text-[#1E40AF] dark:text-[#38BDF8]">
+          <div className="flex items-center gap-2 text-xs font-medium text-[var(--primary)] dark:text-[var(--primary)]">
             <Lock className="w-3.5 h-3.5" />
             <span>{t('auth.page.eyebrow')}</span>
           </div>
@@ -173,7 +173,7 @@ export const AuthLoginView: React.FC<AuthLoginViewProps> = ({
                     setUsername(preset.username);
                     setPassword(preset.passwordHint);
                   }}
-                  className="px-2.5 py-2 rounded-lg border border-border bg-card hover:border-[#1E40AF] dark:hover:border-[#38BDF8] text-right transition-colors cursor-pointer"
+                  className="px-2.5 py-2 rounded-lg border border-border bg-card hover:border-[var(--primary)] dark:hover:border-[var(--primary)] text-right transition-colors cursor-pointer"
                 >
                   <div className="text-xs font-semibold text-foreground">
                     {preset.displayName}
@@ -213,7 +213,7 @@ export const AuthLoginView: React.FC<AuthLoginViewProps> = ({
           </div>
 
           {error && (
-            <div className="p-3 rounded-lg border border-destructive/30 bg-destructive/10 text-xs text-destructive dark:text-[#F87171]">
+            <div className="p-3 rounded-lg border border-destructive/30 bg-destructive/10 text-xs text-destructive dark:text-[var(--error)]">
               {error}
             </div>
           )}
@@ -625,12 +625,12 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
   return (
     <div className="max-w-7xl mx-auto px-6 py-8 font-sans-ui space-y-8" dir="rtl">
       {/* Header & Section Switcher */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E2E8F0] dark:border-[#1E293B] pb-5">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--outline-variant)] dark:border-[var(--outline-variant)] pb-5">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-serif-display font-extrabold text-[#0F172A] dark:text-[#F1F5F9]">
+          <h1 className="text-2xl sm:text-3xl font-serif-display font-extrabold text-[var(--foreground)] dark:text-[var(--surface-container-low)]">
             {t('admin.header.title')}
           </h1>
-          <p className="text-xs text-[#64748B] mt-0.5">
+          <p className="text-xs text-[var(--text-muted)] mt-0.5">
             {t('admin.header.logged_in_as', { username: currentUser.username })}
           </p>
         </div>
@@ -688,28 +688,28 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
           <div className="lg:col-span-4 space-y-6">
             <form
               onSubmit={handleSaveTeamKeys}
-              className="p-5 rounded-xl border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F1F5F9]/70 dark:bg-[#111A2E] space-y-4"
+              className="p-5 rounded-xl border border-[var(--outline-variant)] dark:border-[var(--outline-variant)] bg-[var(--surface-container-low)]/70 dark:bg-[var(--surface-container-low)] space-y-4"
             >
-              <div className="flex items-center gap-2 border-b border-[#E2E8F0] dark:border-[#1E293B] pb-3">
-                <KeyRound className="w-4 h-4 text-[#1E40AF] dark:text-[#38BDF8]" />
+              <div className="flex items-center gap-2 border-b border-[var(--outline-variant)] dark:border-[var(--outline-variant)] pb-3">
+                <KeyRound className="w-4 h-4 text-[var(--primary)] dark:text-[var(--primary)]" />
                 <h2 className="text-sm font-semibold">{t('admin.keys.title')}</h2>
               </div>
 
-              <p className="text-xs text-[#64748B] leading-relaxed">
+              <p className="text-xs text-[var(--text-muted)] leading-relaxed">
                 {t('admin.keys.subtitle')}
               </p>
 
               {/* Writer Invite Key */}
-              <div className="space-y-1.5 p-3.5 rounded-lg border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#0B111E]">
+              <div className="space-y-1.5 p-3.5 rounded-lg border border-[var(--outline-variant)] dark:border-[var(--outline-variant)] bg-[var(--surface-container-lowest)] dark:bg-[var(--surface-container-lowest)]">
                 <div className="flex items-center justify-between">
-                  <label className="text-xs font-semibold text-[#0F172A] dark:text-[#F1F5F9]">
+                  <label className="text-xs font-semibold text-[var(--foreground)] dark:text-[var(--surface-container-low)]">
                     {t('admin.keys.writer_label')}
                   </label>
                   <div className="flex items-center gap-1.5">
                     <button
                       type="button"
                       onClick={() => handleCopyKey(teamKeysConfig.writerInviteKey, 'writer')}
-                      className="text-[11px] text-[#1E40AF] dark:text-[#38BDF8] inline-flex items-center gap-1 hover:underline"
+                      className="text-[11px] text-[var(--primary)] dark:text-[var(--primary)] inline-flex items-center gap-1 hover:underline"
                     >
                       {copiedKeyId === 'writer' ? (
                         <>
@@ -723,11 +723,11 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
                         </>
                       )}
                     </button>
-                    <span className="text-[#CBD5E1]">•</span>
+                    <span className="text-[var(--outline-variant)]">•</span>
                     <button
                       type="button"
                       onClick={() => handleRotateKey('writer')}
-                      className="text-[11px] text-[#64748B] hover:text-[#0F172A]"
+                      className="text-[11px] text-[var(--text-muted)] hover:text-[var(--foreground)]"
                     >
                       {t('admin.keys.rotate')}
                     </button>
@@ -751,14 +751,14 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
               {/* Admin Master Key */}
               <div className="space-y-1.5 p-3.5 rounded-lg border border-border bg-card">
                 <div className="flex items-center justify-between">
-                  <Label className="text-xs font-semibold text-[#1E40AF] dark:text-[#38BDF8]">
+                  <Label className="text-xs font-semibold text-[var(--primary)] dark:text-[var(--primary)]">
                     {t('admin.keys.admin_label')}
                   </Label>
                   <div className="flex items-center gap-1.5">
                     <button
                       type="button"
                       onClick={() => handleCopyKey(teamKeysConfig.adminMasterKey, 'admin')}
-                      className="text-[11px] text-[#1E40AF] dark:text-[#38BDF8] inline-flex items-center gap-1 hover:underline cursor-pointer"
+                      className="text-[11px] text-[var(--primary)] dark:text-[var(--primary)] inline-flex items-center gap-1 hover:underline cursor-pointer"
                     >
                       {copiedKeyId === 'admin' ? (
                         <>
@@ -823,7 +823,7 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
               )}
 
               {keysError && (
-                <div className="p-2.5 rounded-lg border border-destructive/40 bg-destructive/10 text-xs text-destructive dark:text-[#F87171]">
+                <div className="p-2.5 rounded-lg border border-destructive/40 bg-destructive/10 text-xs text-destructive dark:text-[var(--error)]">
                   {keysError}
                 </div>
               )}
@@ -836,12 +836,12 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
 
           {/* Right 8 Cols: Editorial Moderation & Approval Queue */}
           <div className="lg:col-span-8 space-y-5">
-            <div className="p-4 rounded-xl border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F1F5F9]/70 dark:bg-[#111A2E] flex flex-wrap items-center justify-between gap-3">
+            <div className="p-4 rounded-xl border border-[var(--outline-variant)] dark:border-[var(--outline-variant)] bg-[var(--surface-container-low)]/70 dark:bg-[var(--surface-container-low)] flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h2 className="text-sm font-semibold text-[#0F172A] dark:text-[#F1F5F9]">
+                <h2 className="text-sm font-semibold text-[var(--foreground)] dark:text-[var(--surface-container-low)]">
                   {t('admin.moderation.title')}
                 </h2>
-                <p className="text-xs text-[#64748B] mt-0.5">
+                <p className="text-xs text-[var(--text-muted)] mt-0.5">
                   {t('admin.moderation.subtitle')}
                 </p>
               </div>
@@ -874,15 +874,15 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
             </div>
 
             {moderationLoading && moderationPosts.length === 0 ? (
-              <div className="p-10 rounded-xl border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#0B111E] text-center text-xs text-[#64748B]">
+              <div className="p-10 rounded-xl border border-[var(--outline-variant)] dark:border-[var(--outline-variant)] bg-[var(--surface-container-lowest)] dark:bg-[var(--surface-container-lowest)] text-center text-xs text-[var(--text-muted)]">
                 {t('common.loading')}
               </div>
             ) : moderationPosts.length === 0 ? (
-              <div className="p-10 rounded-xl border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#0B111E] text-center space-y-2">
-                <div className="text-sm font-serif-display font-semibold text-[#0F172A] dark:text-[#F1F5F9]">
+              <div className="p-10 rounded-xl border border-[var(--outline-variant)] dark:border-[var(--outline-variant)] bg-[var(--surface-container-lowest)] dark:bg-[var(--surface-container-lowest)] text-center space-y-2">
+                <div className="text-sm font-serif-display font-semibold text-[var(--foreground)] dark:text-[var(--surface-container-low)]">
                   {t('admin.moderation.empty_title')}
                 </div>
-                <p className="text-xs text-[#64748B]">
+                <p className="text-xs text-[var(--text-muted)]">
                   {t('admin.moderation.empty_desc')}
                 </p>
               </div>
@@ -901,13 +901,13 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
                     return (
                       <div
                         key={post.id}
-                        className="rounded-xl border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#0B111E] p-5 space-y-4"
+                        className="rounded-xl border border-[var(--outline-variant)] dark:border-[var(--outline-variant)] bg-[var(--surface-container-lowest)] dark:bg-[var(--surface-container-lowest)] p-5 space-y-4"
                       >
                         <div className="flex flex-wrap items-start justify-between gap-3">
                           <div className="space-y-1">
-                            <div className="flex flex-wrap items-center gap-2 text-xs text-[#64748B]">
+                            <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--text-muted)]">
                               <span>
-                                <strong className="text-[#0F172A] dark:text-[#F1F5F9]">
+                                <strong className="text-[var(--foreground)] dark:text-[var(--surface-container-low)]">
                                   {post.authorName}
                                 </strong>{' '}
                                 (@{post.authorUsername})
@@ -917,11 +917,11 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
                                 {formatDateShort(post.updatedAt)}
                               </span>
                             </div>
-                            <h3 className="text-lg font-serif-display font-bold text-[#0F172A] dark:text-[#F1F5F9]">
+                            <h3 className="text-lg font-serif-display font-bold text-[var(--foreground)] dark:text-[var(--surface-container-low)]">
                               {post.title}
                             </h3>
                             {post.fields.subtitle && (
-                              <p className="text-xs text-[#475569] dark:text-[#94A3B8]">
+                              <p className="text-xs text-[var(--text-secondary)] dark:text-[var(--text-secondary)]">
                                 {String(post.fields.subtitle)}
                               </p>
                             )}
@@ -954,7 +954,7 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
                           </div>
                         </div>
 
-                        <p className="text-xs text-[#334155] dark:text-[#CBD5E1] leading-relaxed bg-[#F1F5F9]/60 dark:bg-[#111A2E] p-3 rounded-lg border border-[#E2E8F0] dark:border-[#1E293B]">
+                        <p className="text-xs text-[var(--on-surface-variant)] dark:text-[var(--outline-variant)] leading-relaxed bg-[var(--surface-container-low)]/60 dark:bg-[var(--surface-container-low)] p-3 rounded-lg border border-[var(--outline-variant)] dark:border-[var(--outline-variant)]">
                           <strong>{t('posts.card.abstract_label')}</strong>{' '}
                           {String(
                             post.fields.abstract ||
@@ -964,14 +964,14 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
                         </p>
 
                         {isExpanded && (
-                          <div className="p-4 rounded-lg border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F1F5F9]/40 dark:bg-[#111A2E] space-y-2.5 max-h-64 overflow-y-auto text-xs leading-relaxed">
+                          <div className="p-4 rounded-lg border border-[var(--outline-variant)] dark:border-[var(--outline-variant)] bg-[var(--surface-container-low)]/40 dark:bg-[var(--surface-container-low)] space-y-2.5 max-h-64 overflow-y-auto text-xs leading-relaxed">
                             {previewLoadingId === post.id ? (
-                              <div className="text-[11px] text-[#64748B]">
+                              <div className="text-[11px] text-[var(--text-muted)]">
                                 {t('common.loading')}
                               </div>
                             ) : previewPost ? (
                               <>
-                                <div className="text-[11px] font-semibold text-[#1E40AF] dark:text-[#38BDF8] border-b border-[#E2E8F0] dark:border-[#1E293B] pb-1.5">
+                                <div className="text-[11px] font-semibold text-[var(--primary)] dark:text-[var(--primary)] border-b border-[var(--outline-variant)] dark:border-[var(--outline-variant)] pb-1.5">
                                   {t('teamsync.blocks_count', {
                                     count: toPersianDigits(
                                       previewPost.contentBlocks?.length || 0
@@ -979,7 +979,7 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
                                   })}
                                 </div>
                                 {(previewPost.contentBlocks || []).map((blk) => (
-                                  <div key={blk.id} className="text-[#0F172A] dark:text-[#F1F5F9]">
+                                  <div key={blk.id} className="text-[var(--foreground)] dark:text-[var(--surface-container-low)]">
                                     {blk.type.startsWith('h') ? (
                                       <strong className="block font-serif-display text-sm mt-2">
                                         {blk.content}
@@ -1063,10 +1063,10 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
           <div className="lg:col-span-4">
             <form
               onSubmit={handleCreateUser}
-              className="p-5 rounded-xl border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F1F5F9]/70 dark:bg-[#111A2E] space-y-4"
+              className="p-5 rounded-xl border border-[var(--outline-variant)] dark:border-[var(--outline-variant)] bg-[var(--surface-container-low)]/70 dark:bg-[var(--surface-container-low)] space-y-4"
             >
-              <div className="flex items-center gap-2 border-b border-[#E2E8F0] dark:border-[#1E293B] pb-3">
-                <UserPlus className="w-4 h-4 text-[#1E40AF] dark:text-[#38BDF8]" />
+              <div className="flex items-center gap-2 border-b border-[var(--outline-variant)] dark:border-[var(--outline-variant)] pb-3">
+                <UserPlus className="w-4 h-4 text-[var(--primary)] dark:text-[var(--primary)]" />
                 <h2 className="text-sm font-semibold">{t('admin.users.create_title')}</h2>
               </div>
 
@@ -1130,7 +1130,7 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
               )}
 
               {userError && (
-                <div className="p-2.5 rounded-lg border border-destructive/40 bg-destructive/10 text-xs text-destructive dark:text-[#F87171]">
+                <div className="p-2.5 rounded-lg border border-destructive/40 bg-destructive/10 text-xs text-destructive dark:text-[var(--error)]">
                   {userError}
                 </div>
               )}
@@ -1144,14 +1144,14 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
           <div className="lg:col-span-8 space-y-6">
             <div
               ref={usersTableRef}
-              className="rounded-xl border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#0B111E] overflow-hidden"
+              className="rounded-xl border border-[var(--outline-variant)] dark:border-[var(--outline-variant)] bg-[var(--surface-container-lowest)] dark:bg-[var(--surface-container-lowest)] overflow-hidden"
             >
-              <div className="px-4 py-3 border-b border-[#E2E8F0] dark:border-[#1E293B] bg-[#F1F5F9] dark:bg-[#111A2E] flex items-center justify-between">
+              <div className="px-4 py-3 border-b border-[var(--outline-variant)] dark:border-[var(--outline-variant)] bg-[var(--surface-container-low)] dark:bg-[var(--surface-container-low)] flex items-center justify-between">
                 <span className="text-xs font-semibold">{t('admin.users.list_title')}</span>
               </div>
               <table className="w-full text-right border-collapse text-xs">
                 <thead>
-                  <tr className="border-b border-[#E2E8F0] dark:border-[#1E293B] text-[#64748B]">
+                  <tr className="border-b border-[var(--outline-variant)] dark:border-[var(--outline-variant)] text-[var(--text-muted)]">
                     <th className="py-2.5 px-4">{t('modal.auth.username')}</th>
                     <th className="py-2.5 px-4">{t('modal.auth.display_name')}</th>
                     <th className="py-2.5 px-4">{t('admin.users.role_label')}</th>
@@ -1159,16 +1159,16 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
                     <th className="py-2.5 px-4 text-left">{t('admin.users.actions_label')}</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#E2E8F0] dark:divide-[#1E293B]">
+                <tbody className="divide-y divide-[var(--outline-variant)] dark:divide-[var(--outline-variant)]">
                   {usersPagination.visibleItems.length === 0 ? (
                     <tr>
-                      <td colSpan={5} className="py-8 text-center text-[#64748B]">
+                      <td colSpan={5} className="py-8 text-center text-[var(--text-muted)]">
                         {t('admin.users.empty')}
                       </td>
                     </tr>
                   ) : (
                     usersPagination.visibleItems.map((u) => (
-                    <tr key={u.id} className="hover:bg-[#F1F5F9]/50 dark:hover:bg-[#111A2E]/50">
+                    <tr key={u.id} className="hover:bg-[var(--surface-container-low)]/50 dark:hover:bg-[var(--surface-container-low)]/50">
                       <td className="py-2.5 px-4  font-medium" dir="ltr">
                         @{u.username}
                       </td>
@@ -1177,8 +1177,8 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
                         <span
                           className={
                             u.role === 'ADMIN'
-                              ? 'text-[#1E40AF] dark:text-[#38BDF8] font-semibold'
-                              : 'text-[#0F172A] dark:text-[#F1F5F9]'
+                              ? 'text-[var(--primary)] dark:text-[var(--primary)] font-semibold'
+                              : 'text-[var(--foreground)] dark:text-[var(--surface-container-low)]'
                           }
                         >
                           {u.role === 'ADMIN' ? t('app.role.admin') : t('app.role.editor')}
@@ -1222,7 +1222,7 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
                 )}
                 </tbody>
               </table>
-              <div className="px-4 py-3 border-t border-[#E2E8F0] dark:border-[#1E293B]">
+              <div className="px-4 py-3 border-t border-[var(--outline-variant)] dark:border-[var(--outline-variant)]">
                 <PaginationControls
                   page={usersPagination.page}
                   totalPages={usersPagination.totalPages}
@@ -1238,26 +1238,26 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
             </div>
 
             {/* Audit Log */}
-            <div className="rounded-xl border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#0B111E] overflow-hidden">
-              <div className="px-4 py-3 border-b border-[#E2E8F0] dark:border-[#1E293B] bg-[#F1F5F9] dark:bg-[#111A2E] flex items-center justify-between">
+            <div className="rounded-xl border border-[var(--outline-variant)] dark:border-[var(--outline-variant)] bg-[var(--surface-container-lowest)] dark:bg-[var(--surface-container-lowest)] overflow-hidden">
+              <div className="px-4 py-3 border-b border-[var(--outline-variant)] dark:border-[var(--outline-variant)] bg-[var(--surface-container-low)] dark:bg-[var(--surface-container-low)] flex items-center justify-between">
                 <span className="text-xs font-semibold">{t('admin.audit.title')}</span>
-                <KeyRound className="w-3.5 h-3.5 text-[#64748B]" />
+                <KeyRound className="w-3.5 h-3.5 text-[var(--text-muted)]" />
               </div>
-              <div className="max-h-56 overflow-y-auto divide-y divide-[#E2E8F0] dark:divide-[#1E293B] text-xs">
+              <div className="max-h-56 overflow-y-auto divide-y divide-[var(--outline-variant)] dark:divide-[var(--outline-variant)] text-xs">
                 {auditLogs.map((log) => (
                   <div key={log.id} className="px-4 py-2 flex items-center justify-between gap-4">
                     <div className="flex items-center gap-2 truncate">
-                      <span className=" font-semibold text-[#1E40AF] dark:text-[#38BDF8]">
+                      <span className=" font-semibold text-[var(--primary)] dark:text-[var(--primary)]">
                         {log.action}
                       </span>
-                      <span className="text-[#64748B]" dir="ltr">
+                      <span className="text-[var(--text-muted)]" dir="ltr">
                         @{log.username}
                       </span>
-                      <span className="text-[#334155] dark:text-[#CBD5E1] truncate">
+                      <span className="text-[var(--on-surface-variant)] dark:text-[var(--outline-variant)] truncate">
                         — {log.details}
                       </span>
                     </div>
-                    <span className="text-[11px]  text-[#64748B] shrink-0">
+                    <span className="text-[11px]  text-[var(--text-muted)] shrink-0">
                       {formatDateShort(log.createdAt)}
                     </span>
                   </div>
@@ -1274,11 +1274,11 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
           <div className="lg:col-span-5 space-y-6">
             <form
               onSubmit={handleCreateField}
-              className="p-5 rounded-xl border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F1F5F9]/70 dark:bg-[#111A2E] space-y-4"
+              className="p-5 rounded-xl border border-[var(--outline-variant)] dark:border-[var(--outline-variant)] bg-[var(--surface-container-low)]/70 dark:bg-[var(--surface-container-low)] space-y-4"
             >
-              <div className="border-b border-[#E2E8F0] dark:border-[#1E293B] pb-3">
+              <div className="border-b border-[var(--outline-variant)] dark:border-[var(--outline-variant)] pb-3">
                 <h2 className="text-sm font-semibold">{t('admin.fields.create_title')}</h2>
-                <p className="text-xs text-[#64748B] mt-1">{t('admin.fields.create_desc')}</p>
+                <p className="text-xs text-[var(--text-muted)] mt-1">{t('admin.fields.create_desc')}</p>
               </div>
 
               <div className="space-y-1">
@@ -1335,7 +1335,7 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
               )}
 
               {fieldError && (
-                <div className="p-2.5 rounded-lg border border-destructive/40 bg-destructive/10 text-xs text-destructive dark:text-[#F87171]">
+                <div className="p-2.5 rounded-lg border border-destructive/40 bg-destructive/10 text-xs text-destructive dark:text-[var(--error)]">
                   {fieldError}
                 </div>
               )}
@@ -1352,7 +1352,7 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
               className="p-5 rounded-xl border border-border bg-surface/60 space-y-3"
             >
               <div className="flex items-center gap-2">
-                <TagIcon className="w-4 h-4 text-[#1E40AF] dark:text-[#38BDF8]" />
+                <TagIcon className="w-4 h-4 text-[var(--primary)] dark:text-[var(--primary)]" />
                 <h2 className="text-sm font-semibold">{t('admin.tags.create_title')}</h2>
               </div>
               <div className="space-y-2.5">
@@ -1380,24 +1380,24 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
           <div className="lg:col-span-7 space-y-6">
             <div
               ref={fieldsTableRef}
-              className="rounded-xl border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#0B111E] overflow-hidden"
+              className="rounded-xl border border-[var(--outline-variant)] dark:border-[var(--outline-variant)] bg-[var(--surface-container-lowest)] dark:bg-[var(--surface-container-lowest)] overflow-hidden"
             >
-              <div className="px-4 py-3 border-b border-[#E2E8F0] dark:border-[#1E293B] bg-[#F1F5F9] dark:bg-[#111A2E] flex items-center justify-between">
+              <div className="px-4 py-3 border-b border-[var(--outline-variant)] dark:border-[var(--outline-variant)] bg-[var(--surface-container-low)] dark:bg-[var(--surface-container-low)] flex items-center justify-between">
                 <span className="text-xs font-semibold">{t('admin.fields.active_title')}</span>
               </div>
               <table className="w-full text-right border-collapse text-xs">
                 <thead>
-                  <tr className="border-b border-[#E2E8F0] dark:border-[#1E293B] text-[#64748B]">
+                  <tr className="border-b border-[var(--outline-variant)] dark:border-[var(--outline-variant)] text-[var(--text-muted)]">
                     <th className="py-2.5 px-4">{t('admin.fields.label_input')}</th>
                     <th className="py-2.5 px-4">{t('admin.fields.key_input')}</th>
                     <th className="py-2.5 px-4">{t('admin.fields.type_input')}</th>
                     <th className="py-2.5 px-4 text-left">{t('admin.users.actions_label')}</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#E2E8F0] dark:divide-[#1E293B]">
+                <tbody className="divide-y divide-[var(--outline-variant)] dark:divide-[var(--outline-variant)]">
                   {fieldsPagination.visibleItems.length === 0 ? (
                     <tr>
-                      <td colSpan={4} className="py-8 text-center text-[#64748B]">
+                      <td colSpan={4} className="py-8 text-center text-[var(--text-muted)]">
                         {t('admin.fields.empty')}
                       </td>
                     </tr>
@@ -1405,7 +1405,7 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
                     fieldsPagination.visibleItems.map((f) => (
                     <tr key={f.id}>
                       <td className="py-2.5 px-4 font-medium">{f.label}</td>
-                      <td className="py-2.5 px-4  text-[#64748B]" dir="ltr">
+                      <td className="py-2.5 px-4  text-[var(--text-muted)]" dir="ltr">
                         {f.name}
                       </td>
                       <td className="py-2.5 px-4 ">{f.type}</td>
@@ -1414,7 +1414,7 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
                           <button
                             type="button"
                             onClick={() => handleDeleteField(f.id)}
-                            className="p-1 text-[#64748B] hover:text-red-600"
+                            className="p-1 text-[var(--text-muted)] hover:text-red-600"
                             title={t('common.delete')}
                           >
                             <Trash2 className="w-3.5 h-3.5 inline" />
@@ -1426,7 +1426,7 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
                 )}
                 </tbody>
               </table>
-              <div className="px-4 py-3 border-t border-[#E2E8F0] dark:border-[#1E293B]">
+              <div className="px-4 py-3 border-t border-[var(--outline-variant)] dark:border-[var(--outline-variant)]">
                 <PaginationControls
                   page={fieldsPagination.page}
                   totalPages={fieldsPagination.totalPages}
@@ -1443,7 +1443,7 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
 
             <div
               ref={tagsListRef}
-              className="p-5 rounded-xl border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#0B111E] space-y-3"
+              className="p-5 rounded-xl border border-[var(--outline-variant)] dark:border-[var(--outline-variant)] bg-[var(--surface-container-lowest)] dark:bg-[var(--surface-container-lowest)] space-y-3"
             >
               <div className="flex items-center justify-between">
                 <span className="text-xs font-semibold">
@@ -1452,7 +1452,7 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
               </div>
               <div className="space-y-2.5">
                 {tagsPagination.visibleItems.length === 0 ? (
-                  <div className="p-8 text-center text-xs text-[#64748B] rounded-xl border border-dashed border-[#E2E8F0] dark:border-[#1E293B]">
+                  <div className="p-8 text-center text-xs text-[var(--text-muted)] rounded-xl border border-dashed border-[var(--outline-variant)] dark:border-[var(--outline-variant)]">
                     {t('admin.tags.empty')}
                   </div>
                 ) : (
@@ -1461,12 +1461,12 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
                   return (
                     <div
                       key={tagItem.id}
-                      className="p-3 rounded-xl border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F1F5F9]/70 dark:bg-[#111A2E] text-xs space-y-2"
+                      className="p-3 rounded-xl border border-[var(--outline-variant)] dark:border-[var(--outline-variant)] bg-[var(--surface-container-low)]/70 dark:bg-[var(--surface-container-low)] text-xs space-y-2"
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <div className="flex items-center gap-2 font-semibold text-[#0F172A] dark:text-[#F1F5F9]">
+                        <div className="flex items-center gap-2 font-semibold text-[var(--foreground)] dark:text-[var(--surface-container-low)]">
                           <span>#{tagItem.name}</span>
-                          <span className=" text-[11px] font-normal text-[#64748B]">
+                          <span className=" text-[11px] font-normal text-[var(--text-muted)]">
                             ({t('common.articles_count', { count: toPersianDigits(tagItem.postCount || 0) })})
                           </span>
                         </div>
@@ -1483,7 +1483,7 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
                                 setEditingTagDesc(tagItem.description || '');
                               }
                             }}
-                            className="h-6 px-2 text-[11px] text-[#1E40AF] dark:text-[#38BDF8]"
+                            className="h-6 px-2 text-[11px] text-[var(--primary)] dark:text-[var(--primary)]"
                           >
                             {isEditingThis ? t('common.cancel') : t('common.edit')}
                           </Button>
@@ -1550,10 +1550,10 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
         <div className="space-y-8">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 className="text-lg font-serif-display font-bold text-[#0F172A] dark:text-[#F1F5F9]">
+              <h2 className="text-lg font-serif-display font-bold text-[var(--foreground)] dark:text-[var(--surface-container-low)]">
                 {t('admin.analytics.title')}
               </h2>
-              <p className="text-xs text-[#64748B]">{t('admin.analytics.subtitle')}</p>
+              <p className="text-xs text-[var(--text-muted)]">{t('admin.analytics.subtitle')}</p>
             </div>
 
             <Button
@@ -1564,7 +1564,7 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
               disabled={analyticsLoading}
             >
               <RefreshCw
-                className={`w-3.5 h-3.5 text-[#1E40AF] dark:text-[#38BDF8] ${
+                className={`w-3.5 h-3.5 text-[var(--primary)] dark:text-[var(--primary)] ${
                   analyticsLoading ? 'animate-spin' : ''
                 }`}
               />
@@ -1573,53 +1573,53 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
           </div>
 
           {!analyticsData ? (
-            <div className="p-12 text-center text-xs text-[#64748B] rounded-xl border border-[#E2E8F0] dark:border-[#1E293B]">
+            <div className="p-12 text-center text-xs text-[var(--text-muted)] rounded-xl border border-[var(--outline-variant)] dark:border-[var(--outline-variant)]">
               {t('common.loading')}
             </div>
           ) : (
             <>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                <div className="p-4 rounded-xl border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F1F5F9]/70 dark:bg-[#111A2E] space-y-1">
-                  <div className="flex items-center justify-between text-xs text-[#64748B]">
+                <div className="p-4 rounded-xl border border-[var(--outline-variant)] dark:border-[var(--outline-variant)] bg-[var(--surface-container-low)]/70 dark:bg-[var(--surface-container-low)] space-y-1">
+                  <div className="flex items-center justify-between text-xs text-[var(--text-muted)]">
                     <span>{t('admin.analytics.kpi_visitors')}</span>
-                    <Cookie className="w-4 h-4 text-[#1E40AF] dark:text-[#38BDF8]" />
+                    <Cookie className="w-4 h-4 text-[var(--primary)] dark:text-[var(--primary)]" />
                   </div>
-                  <div className="text-2xl  font-bold text-[#0F172A] dark:text-[#F1F5F9]">
+                  <div className="text-2xl  font-bold text-[var(--foreground)] dark:text-[var(--surface-container-low)]">
                     {toPersianDigits(analyticsData.summary.totalVisitors)}
                   </div>
                 </div>
 
-                <div className="p-4 rounded-xl border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F1F5F9]/70 dark:bg-[#111A2E] space-y-1">
-                  <div className="flex items-center justify-between text-xs text-[#64748B]">
+                <div className="p-4 rounded-xl border border-[var(--outline-variant)] dark:border-[var(--outline-variant)] bg-[var(--surface-container-low)]/70 dark:bg-[var(--surface-container-low)] space-y-1">
+                  <div className="flex items-center justify-between text-xs text-[var(--text-muted)]">
                     <span>{t('admin.analytics.kpi_views_likes')}</span>
-                    <Heart className="w-4 h-4 text-[#1E40AF] dark:text-[#38BDF8]" />
+                    <Heart className="w-4 h-4 text-[var(--primary)] dark:text-[var(--primary)]" />
                   </div>
-                  <div className="text-2xl  font-bold text-[#0F172A] dark:text-[#F1F5F9]">
+                  <div className="text-2xl  font-bold text-[var(--foreground)] dark:text-[var(--surface-container-low)]">
                     {toPersianDigits(analyticsData.summary.totalPostViews)} •{' '}
-                    <span className="text-[#1E40AF] dark:text-[#38BDF8]">
+                    <span className="text-[var(--primary)] dark:text-[var(--primary)]">
                       {toPersianDigits(analyticsData.summary.totalLikes)}
                     </span>
                   </div>
                 </div>
 
-                <div className="p-4 rounded-xl border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F1F5F9]/70 dark:bg-[#111A2E] space-y-1">
-                  <div className="flex items-center justify-between text-xs text-[#64748B]">
+                <div className="p-4 rounded-xl border border-[var(--outline-variant)] dark:border-[var(--outline-variant)] bg-[var(--surface-container-low)]/70 dark:bg-[var(--surface-container-low)] space-y-1">
+                  <div className="flex items-center justify-between text-xs text-[var(--text-muted)]">
                     <span>{t('admin.analytics.kpi_dwell')}</span>
-                    <Clock className="w-4 h-4 text-[#1E40AF] dark:text-[#38BDF8]" />
+                    <Clock className="w-4 h-4 text-[var(--primary)] dark:text-[var(--primary)]" />
                   </div>
-                  <div className="text-2xl  font-bold text-[#0F172A] dark:text-[#F1F5F9]">
+                  <div className="text-2xl  font-bold text-[var(--foreground)] dark:text-[var(--surface-container-low)]">
                     {t('common.seconds_short', {
                       sec: toPersianDigits(analyticsData.summary.avgDwellSeconds),
                     })}
                   </div>
                 </div>
 
-                <div className="p-4 rounded-xl border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F1F5F9]/70 dark:bg-[#111A2E] space-y-1">
-                  <div className="flex items-center justify-between text-xs text-[#64748B]">
+                <div className="p-4 rounded-xl border border-[var(--outline-variant)] dark:border-[var(--outline-variant)] bg-[var(--surface-container-low)]/70 dark:bg-[var(--surface-container-low)] space-y-1">
+                  <div className="flex items-center justify-between text-xs text-[var(--text-muted)]">
                     <span>{t('admin.analytics.kpi_interactions')}</span>
-                    <Network className="w-4 h-4 text-[#1E40AF] dark:text-[#38BDF8]" />
+                    <Network className="w-4 h-4 text-[var(--primary)] dark:text-[var(--primary)]" />
                   </div>
-                  <div className="text-2xl  font-bold text-[#0F172A] dark:text-[#F1F5F9]">
+                  <div className="text-2xl  font-bold text-[var(--foreground)] dark:text-[var(--surface-container-low)]">
                     {toPersianDigits(analyticsData.summary.totalGraphInteractions)} •{' '}
                     {toPersianDigits(analyticsData.summary.totalFeatureEvents)}
                   </div>
@@ -1628,15 +1628,15 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
 
               <div
                 ref={analyticsTableRef}
-                className="rounded-xl border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#0B111E] overflow-hidden"
+                className="rounded-xl border border-[var(--outline-variant)] dark:border-[var(--outline-variant)] bg-[var(--surface-container-lowest)] dark:bg-[var(--surface-container-lowest)] overflow-hidden"
               >
-                <div className="px-4 py-3 border-b border-[#E2E8F0] dark:border-[#1E293B] bg-[#F1F5F9] dark:bg-[#111A2E] flex items-center justify-between">
+                <div className="px-4 py-3 border-b border-[var(--outline-variant)] dark:border-[var(--outline-variant)] bg-[var(--surface-container-low)] dark:bg-[var(--surface-container-low)] flex items-center justify-between">
                   <span className="text-xs font-semibold">{t('admin.analytics.top_posts_title')}</span>
                 </div>
                 <div className="overflow-x-auto">
                   <table className="w-full text-right border-collapse text-xs">
                     <thead>
-                      <tr className="border-b border-[#E2E8F0] dark:border-[#1E293B] text-[#64748B]">
+                      <tr className="border-b border-[var(--outline-variant)] dark:border-[var(--outline-variant)] text-[var(--text-muted)]">
                         <th className="py-2.5 px-4">{t('admin.analytics.col_title')}</th>
                         <th className="py-2.5 px-4">{t('admin.analytics.col_type')}</th>
                         <th className="py-2.5 px-4">{t('admin.analytics.col_readers')}</th>
@@ -1646,21 +1646,21 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
                         <th className="py-2.5 px-4">{t('admin.analytics.col_scroll')}</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#E2E8F0] dark:divide-[#1E293B]">
+                    <tbody className="divide-y divide-[var(--outline-variant)] dark:divide-[var(--outline-variant)]">
                       {topPostsPagination.visibleItems.length === 0 ? (
                         <tr>
-                          <td colSpan={7} className="py-12 text-center text-[#64748B]">
-                            <Cookie className="w-6 h-6 mx-auto mb-2 opacity-40 text-[#1E40AF] dark:text-[#38BDF8]" />
+                          <td colSpan={7} className="py-12 text-center text-[var(--text-muted)]">
+                            <Cookie className="w-6 h-6 mx-auto mb-2 opacity-40 text-[var(--primary)] dark:text-[var(--primary)]" />
                             <span>{t('admin.analytics.empty')}</span>
                           </td>
                         </tr>
                       ) : (
                         topPostsPagination.visibleItems.map((tp) => (
-                        <tr key={tp.postId} className="hover:bg-[#F1F5F9]/50 dark:hover:bg-[#111A2E]/50">
+                        <tr key={tp.postId} className="hover:bg-[var(--surface-container-low)]/50 dark:hover:bg-[var(--surface-container-low)]/50">
                           <td className="py-2.5 px-4 font-serif-display font-bold text-sm">
                             {tp.title}
                           </td>
-                          <td className="py-2.5 px-4 text-[#1E40AF] dark:text-[#38BDF8] font-medium">
+                          <td className="py-2.5 px-4 text-[var(--primary)] dark:text-[var(--primary)] font-medium">
                             {tp.type}
                           </td>
                           <td className="py-2.5 px-4 ">
@@ -1669,7 +1669,7 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
                           <td className="py-2.5 px-4 ">
                             {toPersianDigits(tp.totalViews)}
                           </td>
-                          <td className="py-2.5 px-4  font-semibold text-[#1E40AF] dark:text-[#38BDF8]">
+                          <td className="py-2.5 px-4  font-semibold text-[var(--primary)] dark:text-[var(--primary)]">
                             ♥ {toPersianDigits(tp.likesCount)}
                           </td>
                           <td className="py-2.5 px-4 ">
@@ -1686,7 +1686,7 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
                     </tbody>
                   </table>
                 </div>
-                <div className="px-4 py-3 border-t border-[#E2E8F0] dark:border-[#1E293B]">
+                <div className="px-4 py-3 border-t border-[var(--outline-variant)] dark:border-[var(--outline-variant)]">
                   <PaginationControls
                     page={topPostsPagination.page}
                     totalPages={topPostsPagination.totalPages}
@@ -1708,32 +1708,32 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
       {/* SECTION 3: ARCHITECTURE */}
       {activeSection === 'airgap' && (
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="p-5 rounded-xl border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F1F5F9]/60 dark:bg-[#111A2E] space-y-2">
-            <div className="flex items-center gap-2 text-xs font-semibold text-[#1E40AF] dark:text-[#38BDF8]">
+          <div className="p-5 rounded-xl border border-[var(--outline-variant)] dark:border-[var(--outline-variant)] bg-[var(--surface-container-low)]/60 dark:bg-[var(--surface-container-low)] space-y-2">
+            <div className="flex items-center gap-2 text-xs font-semibold text-[var(--primary)] dark:text-[var(--primary)]">
               <CheckCircle2 className="w-4 h-4" />
               <span>{t('admin.arch.card1_title')}</span>
             </div>
-            <p className="text-xs text-[#475569] dark:text-[#94A3B8] leading-relaxed">
+            <p className="text-xs text-[var(--text-secondary)] dark:text-[var(--text-secondary)] leading-relaxed">
               {t('admin.arch.card1_desc')}
             </p>
           </div>
 
-          <div className="p-5 rounded-xl border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F1F5F9]/60 dark:bg-[#111A2E] space-y-2">
-            <div className="flex items-center gap-2 text-xs font-semibold text-[#1E40AF] dark:text-[#38BDF8]">
+          <div className="p-5 rounded-xl border border-[var(--outline-variant)] dark:border-[var(--outline-variant)] bg-[var(--surface-container-low)]/60 dark:bg-[var(--surface-container-low)] space-y-2">
+            <div className="flex items-center gap-2 text-xs font-semibold text-[var(--primary)] dark:text-[var(--primary)]">
               <CheckCircle2 className="w-4 h-4" />
               <span>{t('admin.arch.card2_title')}</span>
             </div>
-            <p className="text-xs text-[#475569] dark:text-[#94A3B8] leading-relaxed">
+            <p className="text-xs text-[var(--text-secondary)] dark:text-[var(--text-secondary)] leading-relaxed">
               {t('admin.arch.card2_desc')}
             </p>
           </div>
 
-          <div className="p-5 rounded-xl border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F1F5F9]/60 dark:bg-[#111A2E] space-y-2">
-            <div className="flex items-center gap-2 text-xs font-semibold text-[#1E40AF] dark:text-[#38BDF8]">
+          <div className="p-5 rounded-xl border border-[var(--outline-variant)] dark:border-[var(--outline-variant)] bg-[var(--surface-container-low)]/60 dark:bg-[var(--surface-container-low)] space-y-2">
+            <div className="flex items-center gap-2 text-xs font-semibold text-[var(--primary)] dark:text-[var(--primary)]">
               <CheckCircle2 className="w-4 h-4" />
               <span>{t('admin.arch.card3_title')}</span>
             </div>
-            <p className="text-xs text-[#475569] dark:text-[#94A3B8] leading-relaxed">
+            <p className="text-xs text-[var(--text-secondary)] dark:text-[var(--text-secondary)] leading-relaxed">
               {t('admin.arch.card3_desc')}
             </p>
           </div>

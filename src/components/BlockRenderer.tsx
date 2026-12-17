@@ -108,8 +108,8 @@ const MermaidDiagramBlock: React.FC<{ code: string }> = ({ code }) => {
   );
 
   return (
-    <div className="my-6 p-5 rounded-lg border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F1F5F9]/70 dark:bg-[#111A2E]">
-      <div className="flex items-center justify-between mb-3 text-xs text-[#64748B] dark:text-[#94A3B8] font-sans-ui">
+    <div className="my-6 p-5 rounded-lg border border-[var(--outline-variant)] dark:border-[var(--outline-variant)] bg-[var(--surface-container-low)]/70 dark:bg-[var(--surface-container-low)]">
+      <div className="flex items-center justify-between mb-3 text-xs text-[var(--text-muted)] dark:text-[var(--text-secondary)] font-sans-ui">
         <span>{t('block.diagram.title')}</span>
       </div>
       {uniqueNodes.length > 0 ? (
@@ -117,19 +117,19 @@ const MermaidDiagramBlock: React.FC<{ code: string }> = ({ code }) => {
           {edges.map((edge, idx) => (
             <React.Fragment key={idx}>
               {idx === 0 && (
-                <div className="px-3.5 py-2 rounded-md border border-[#CBD5E1] dark:border-[#334155] bg-[#F8FAFC] dark:bg-[#0B111E] text-xs font-sans-ui font-medium shadow-2xs">
+                <div className="px-3.5 py-2 rounded-md border border-[var(--outline-variant)] dark:border-[var(--on-surface-variant)] bg-[var(--surface-container-lowest)] dark:bg-[var(--surface-container-lowest)] text-xs font-sans-ui font-medium shadow-2xs">
                   {toPersianDigits(nodeLabels[edge.fromId] || edge.fromLabel)}
                 </div>
               )}
-              <div className="flex flex-col items-center text-[11px] text-[#64748B]  px-1">
+              <div className="flex flex-col items-center text-[11px] text-[var(--text-muted)]  px-1">
                 {edge.edgeLabel && (
-                  <span className="text-[10px] text-[#1E40AF] dark:text-[#38BDF8] mb-0.5">
+                  <span className="text-[10px] text-[var(--primary)] dark:text-[var(--primary)] mb-0.5">
                     {toPersianDigits(edge.edgeLabel)}
                   </span>
                 )}
                 <span>───▶</span>
               </div>
-              <div className="px-3.5 py-2 rounded-md border border-[#1E40AF]/35 dark:border-[#38BDF8]/35 bg-[#F8FAFC] dark:bg-[#0B111E] text-xs font-sans-ui font-medium shadow-2xs">
+              <div className="px-3.5 py-2 rounded-md border border-[var(--primary)]/35 dark:border-[var(--primary)]/35 bg-[var(--surface-container-lowest)] dark:bg-[var(--surface-container-lowest)] text-xs font-sans-ui font-medium shadow-2xs">
                 {toPersianDigits(nodeLabels[edge.toId] || edge.toLabel)}
               </div>
             </React.Fragment>
@@ -175,9 +175,9 @@ const MathEquationBlock: React.FC<{ latex: string }> = ({ latex }) => {
   return (
     <div
       dir="ltr"
-      className="my-6 py-4 px-6 rounded-lg border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F1F5F9]/60 dark:bg-[#111A2E]/60 text-center"
+      className="my-6 py-4 px-6 rounded-lg border border-[var(--outline-variant)] dark:border-[var(--outline-variant)] bg-[var(--surface-container-low)]/60 dark:bg-[var(--surface-container-low)]/60 text-center"
     >
-      <div className="text-base sm:text-lg font-serif-display italic tracking-wide text-[#0F172A] dark:text-[#F1F5F9]">
+      <div className="text-base sm:text-lg font-serif-display italic tracking-wide text-[var(--foreground)] dark:text-[var(--surface-container-low)]">
         {formatted}
       </div>
     </div>
@@ -281,8 +281,8 @@ const WikiLinkToken: React.FC<{
         }}
         className={`inline-flex items-center gap-0.5 border-b border-dashed transition-colors font-medium ${
           matchedPost
-            ? 'text-[#1E40AF] dark:text-[#38BDF8] border-[#1E40AF]/60 dark:border-[#38BDF8]/60 hover:border-[#1E40AF]'
-            : 'text-[#64748B] border-[#64748B]/50 cursor-default'
+            ? 'text-[var(--primary)] dark:text-[var(--primary)] border-[var(--primary)]/60 dark:border-[var(--primary)]/60 hover:border-[var(--primary)]'
+            : 'text-[var(--text-muted)] border-[var(--text-muted)]/50 cursor-default'
         }`}
       >
         <bdi>{toPersianDigits(displayLabel)}</bdi>
@@ -293,10 +293,10 @@ const WikiLinkToken: React.FC<{
         <span
           role="tooltip"
           dir="rtl"
-          className="absolute right-0 bottom-full mb-2 z-20 w-72 sm:w-80 p-3.5 rounded-lg border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#111A2E] shadow-xl text-right font-sans-ui block pointer-events-auto"
+          className="absolute right-0 bottom-full mb-2 z-20 w-72 sm:w-80 p-3.5 rounded-lg border border-[var(--outline-variant)] dark:border-[var(--outline-variant)] bg-[var(--surface-container-lowest)] dark:bg-[var(--surface-container-low)] shadow-xl text-right font-sans-ui block pointer-events-auto"
         >
           {matchedPost.coverImage && (
-            <span className="block w-full h-28 rounded overflow-hidden mb-2.5 bg-[#E2E8F0] dark:bg-[#1E293B]">
+            <span className="block w-full h-28 rounded overflow-hidden mb-2.5 bg-[var(--outline-variant)] dark:bg-[var(--outline-variant)]">
               <ImageWithFallback
                 src={matchedPost.coverImage}
                 alt={matchedPost.title}
@@ -304,8 +304,8 @@ const WikiLinkToken: React.FC<{
               />
             </span>
           )}
-          <span className="block text-[11px] text-[#64748B] dark:text-[#94A3B8] mb-1">
-            <span className="text-[#1E40AF] dark:text-[#38BDF8] font-medium">
+          <span className="block text-[11px] text-[var(--text-muted)] dark:text-[var(--text-secondary)] mb-1">
+            <span className="text-[var(--primary)] dark:text-[var(--primary)] font-medium">
               {toPersianDigits(
                 String(
                   matchedPost.fields.type ||
@@ -317,10 +317,10 @@ const WikiLinkToken: React.FC<{
             <span aria-hidden="true"> • </span>
             <span>{formatDateShort(matchedPost.publishedAt || matchedPost.updatedAt)}</span>
           </span>
-          <span className="block text-sm font-serif-display font-semibold text-[#0F172A] dark:text-[#F1F5F9] leading-snug mb-1">
+          <span className="block text-sm font-serif-display font-semibold text-[var(--foreground)] dark:text-[var(--surface-container-low)] leading-snug mb-1">
             {toPersianDigits(matchedPost.title)}
           </span>
-          <span className="block text-xs text-[#475569] dark:text-[#94A3B8] line-clamp-2 leading-relaxed">
+          <span className="block text-xs text-[var(--text-secondary)] dark:text-[var(--text-secondary)] line-clamp-2 leading-relaxed">
             {toPersianDigits(
               String(
                 matchedPost.fields.abstract ||
@@ -386,13 +386,13 @@ const ReaderHighlightMark: React.FC<ReaderHighlightMarkProps> = ({
         }}
         className={`px-1 py-0.5 rounded-xs cursor-pointer transition-colors ${
           hasHandwrittenNote
-            ? 'bg-[#EAB308]/28 dark:bg-[#EAB308]/32 text-inherit border-b-2 border-[#CA8A04] dark:border-[#EAB308] hover:bg-[#EAB308]/40'
-            : 'bg-[#EAB308]/20 dark:bg-[#EAB308]/25 text-inherit border-b border-[#CA8A04] hover:bg-[#EAB308]/32'
+            ? 'bg-[var(--tertiary)]/28 dark:bg-[var(--tertiary)]/32 text-inherit border-b-2 border-[var(--tertiary)] dark:border-[var(--tertiary)] hover:bg-[var(--tertiary)]/40'
+            : 'bg-[var(--tertiary)]/20 dark:bg-[var(--tertiary)]/25 text-inherit border-b border-[var(--tertiary)] hover:bg-[var(--tertiary)]/32'
         }`}
       >
         {toPersianDigits(matchedText)}
         {hasHandwrittenNote && (
-          <sup className="inline-flex items-center mr-1 text-[10px] font-sans-ui font-bold text-[#A16207] dark:text-[#FACC15]">
+          <sup className="inline-flex items-center mr-1 text-[10px] font-sans-ui font-bold text-[var(--on-tertiary-container)] dark:text-[var(--on-tertiary-container)]">
             <MessageSquareText className="w-3 h-3 inline" />
           </sup>
         )}
@@ -404,18 +404,18 @@ const ReaderHighlightMark: React.FC<ReaderHighlightMarkProps> = ({
           onMouseEnter={openMenu}
           onMouseLeave={scheduleCloseMenu}
           onClick={(e) => e.stopPropagation()}
-          className="absolute z-20 bottom-full right-0 mb-2 w-72 sm:w-80 p-3.5 rounded-xl border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#111A2E] shadow-2xl font-sans-ui text-right block"
+          className="absolute z-20 bottom-full right-0 mb-2 w-72 sm:w-80 p-3.5 rounded-xl border border-[var(--outline-variant)] dark:border-[var(--outline-variant)] bg-[var(--surface-container-lowest)] dark:bg-[var(--surface-container-low)] shadow-2xl font-sans-ui text-right block"
         >
-          <span className="flex items-center justify-between gap-2 pb-2 mb-2 border-b border-[#E2E8F0] dark:border-[#1E293B]">
-            <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#1E40AF] dark:text-[#38BDF8]">
+          <span className="flex items-center justify-between gap-2 pb-2 mb-2 border-b border-[var(--outline-variant)] dark:border-[var(--outline-variant)]">
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[var(--primary)] dark:text-[var(--primary)]">
               {hasHandwrittenNote ? (
                 <>
-                  <MessageSquareText className="w-3.5 h-3.5 text-[#CA8A04]" />
+                  <MessageSquareText className="w-3.5 h-3.5 text-[var(--tertiary)]" />
                   <span>{t('reader.note.hover_label')}</span>
                 </>
               ) : (
                 <>
-                  <Highlighter className="w-3.5 h-3.5 text-[#CA8A04]" />
+                  <Highlighter className="w-3.5 h-3.5 text-[var(--tertiary)]" />
                   <span>{t('reader.note.highlighted_only')}</span>
                 </>
               )}
@@ -620,7 +620,7 @@ export function renderInlineObsidianContent(
         <span
           key={idx}
           style={widthPx ? { maxWidth: `${widthPx}px` } : undefined}
-          className="my-4 block rounded-lg overflow-hidden border border-[#E2E8F0] dark:border-[#1E293B] bg-[#E2E8F0] dark:bg-[#1E293B]"
+          className="my-4 block rounded-lg overflow-hidden border border-[var(--outline-variant)] dark:border-[var(--outline-variant)] bg-[var(--outline-variant)] dark:bg-[var(--outline-variant)]"
         >
           <ImageWithFallback
             src={srcUrl}
@@ -630,7 +630,7 @@ export function renderInlineObsidianContent(
             className="w-full h-auto max-h-[520px] object-cover"
           />
           {caption && (
-            <span className="block px-3 py-1.5 text-xs font-serif-prose italic text-[#64748B] dark:text-[#94A3B8] text-center bg-[#F8FAFC] dark:bg-[#111A2E]">
+            <span className="block px-3 py-1.5 text-xs font-serif-prose italic text-[var(--text-muted)] dark:text-[var(--text-secondary)] text-center bg-[var(--surface-container-lowest)] dark:bg-[var(--surface-container-low)]">
               {toPersianDigits(caption)}
             </span>
           )}
@@ -647,7 +647,7 @@ export function renderInlineObsidianContent(
         return (
           <span
             key={idx}
-            className="my-4 block rounded-lg overflow-hidden border border-[#E2E8F0] dark:border-[#1E293B] bg-[#E2E8F0] dark:bg-[#1E293B]"
+            className="my-4 block rounded-lg overflow-hidden border border-[var(--outline-variant)] dark:border-[var(--outline-variant)] bg-[var(--outline-variant)] dark:bg-[var(--outline-variant)]"
           >
             <ImageWithFallback
               src={resolved?.url || rawUrl}
@@ -657,7 +657,7 @@ export function renderInlineObsidianContent(
               className="w-full h-auto max-h-[520px] object-cover"
             />
             {alt && (
-              <span className="block px-3 py-1.5 text-xs font-serif-prose italic text-[#64748B] dark:text-[#94A3B8] text-center bg-[#F8FAFC] dark:bg-[#111A2E]">
+              <span className="block px-3 py-1.5 text-xs font-serif-prose italic text-[var(--text-muted)] dark:text-[var(--text-secondary)] text-center bg-[var(--surface-container-lowest)] dark:bg-[var(--surface-container-low)]">
                 {toPersianDigits(alt)}
               </span>
             )}
@@ -681,7 +681,7 @@ export function renderInlineObsidianContent(
           return (
             <span
               key={idx}
-              className="my-4 block rounded-lg overflow-hidden border border-[#E2E8F0] dark:border-[#1E293B] bg-[#E2E8F0] dark:bg-[#1E293B]"
+              className="my-4 block rounded-lg overflow-hidden border border-[var(--outline-variant)] dark:border-[var(--outline-variant)] bg-[var(--outline-variant)] dark:bg-[var(--outline-variant)]"
             >
               <ImageWithFallback
                 src={resolved.url}
@@ -715,7 +715,7 @@ export function renderInlineObsidianContent(
             href={m[2]}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-[#1E40AF] dark:text-[#38BDF8] underline underline-offset-3 decoration-[#1E40AF]/50 hover:decoration-[#1E40AF]"
+            className="text-[var(--primary)] dark:text-[var(--primary)] underline underline-offset-3 decoration-[var(--primary)]/50 hover:decoration-[var(--primary)]"
           >
             <bdi>{toPersianDigits(m[1])}</bdi>
           </a>
@@ -729,7 +729,7 @@ export function renderInlineObsidianContent(
           key={idx}
           dir="ltr"
           style={{ unicodeBidi: 'isolate' }}
-          className="px-1.5 py-0.5 rounded bg-[#E2E8F0] dark:bg-[#1E293B] font-mono text-[0.85em] text-[#1E40AF] dark:text-[#38BDF8] inline-block align-baseline"
+          className="px-1.5 py-0.5 rounded bg-[var(--outline-variant)] dark:bg-[var(--outline-variant)] font-mono text-[0.85em] text-[var(--primary)] dark:text-[var(--primary)] inline-block align-baseline"
         >
           {part.slice(1, -1)}
         </code>
@@ -742,7 +742,7 @@ export function renderInlineObsidianContent(
           key={idx}
           dir="ltr"
           style={{ unicodeBidi: 'isolate' }}
-          className="px-1.5 py-0.5 rounded bg-[#F1F5F9] dark:bg-[#111A2E] font-serif-display italic text-[#0F172A] dark:text-[#F1F5F9] border border-[#E2E8F0] dark:border-[#1E293B] inline-block align-baseline"
+          className="px-1.5 py-0.5 rounded bg-[var(--surface-container-low)] dark:bg-[var(--surface-container-low)] font-serif-display italic text-[var(--foreground)] dark:text-[var(--surface-container-low)] border border-[var(--outline-variant)] dark:border-[var(--outline-variant)] inline-block align-baseline"
           title={part}
         >
           {formatLatexTokens(part.slice(1, -1))}
@@ -752,7 +752,7 @@ export function renderInlineObsidianContent(
 
     if (part.startsWith('***') && part.endsWith('***') && part.length > 6) {
       return (
-        <strong key={idx} className="font-semibold italic text-[#0F172A] dark:text-[#F8FAFC]">
+        <strong key={idx} className="font-semibold italic text-[var(--foreground)] dark:text-[var(--surface-container-lowest)]">
           {toPersianDigits(part.slice(3, -3))}
         </strong>
       );
@@ -764,7 +764,7 @@ export function renderInlineObsidianContent(
       part.length > 4
     ) {
       return (
-        <strong key={idx} className="font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
+        <strong key={idx} className="font-semibold text-[var(--foreground)] dark:text-[var(--surface-container-lowest)]">
           {toPersianDigits(part.slice(2, -2))}
         </strong>
       );
@@ -772,7 +772,7 @@ export function renderInlineObsidianContent(
 
     if (part.startsWith('~~') && part.endsWith('~~') && part.length > 4) {
       return (
-        <del key={idx} className="line-through text-[#64748B] dark:text-[#94A3B8]">
+        <del key={idx} className="line-through text-[var(--text-muted)] dark:text-[var(--text-secondary)]">
           {toPersianDigits(part.slice(2, -2))}
         </del>
       );
@@ -782,7 +782,7 @@ export function renderInlineObsidianContent(
       return (
         <mark
           key={idx}
-          className="px-1 py-0.5 rounded-xs bg-[#EAB308]/25 dark:bg-[#EAB308]/30 text-[#0F172A] dark:text-[#F8FAFC]"
+          className="px-1 py-0.5 rounded-xs bg-[var(--tertiary)]/25 dark:bg-[var(--tertiary)]/30 text-[var(--foreground)] dark:text-[var(--surface-container-lowest)]"
         >
           {toPersianDigits(part.slice(2, -2))}
         </mark>
@@ -801,7 +801,7 @@ export function renderInlineObsidianContent(
       return (
         <sup
           key={idx}
-          className=" text-[11px] text-[#1E40AF] dark:text-[#38BDF8] ml-0.5 font-semibold"
+          className=" text-[11px] text-[var(--primary)] dark:text-[var(--primary)] ml-0.5 font-semibold"
         >
           [{toPersianDigits(part.slice(2, -1))}]
         </sup>
@@ -813,7 +813,7 @@ export function renderInlineObsidianContent(
       return (
         <span
           key={idx}
-          className=" text-xs text-[#64748B] border-b border-[#E2E8F0] dark:border-[#1E293B] mx-0.5"
+          className=" text-xs text-[var(--text-muted)] border-b border-[var(--outline-variant)] dark:border-[var(--outline-variant)] mx-0.5"
         >
           {toPersianDigits(k.trim())}: {toPersianDigits(v.trim())}
         </span>
@@ -829,7 +829,7 @@ export function renderInlineObsidianContent(
           <bdi
             dir="ltr"
             style={{ unicodeBidi: 'isolate' }}
-            className="font-sans-ui text-[0.88em] text-[#1E40AF] dark:text-[#38BDF8] font-medium inline-block"
+            className="font-sans-ui text-[0.88em] text-[var(--primary)] dark:text-[var(--primary)] font-medium inline-block"
           >
             {tagText}
           </bdi>
@@ -890,7 +890,7 @@ export const BlockRenderer: React.FC<BlockRendererProps> = ({
         return (
           <h1
             dir={blockDir}
-            className={`text-3xl sm:text-4xl lg:text-[40px] font-serif-display font-black text-[#0F172A] dark:text-[#F8FAFC] tracking-tight pt-7 pb-2 leading-tight ${headingAlignClass}`}
+            className={`text-3xl sm:text-4xl lg:text-[40px] font-serif-display font-black text-[var(--foreground)] dark:text-[var(--surface-container-lowest)] tracking-tight pt-7 pb-2 leading-tight ${headingAlignClass}`}
           >
             {renderContent(block.content)}
           </h1>
@@ -900,7 +900,7 @@ export const BlockRenderer: React.FC<BlockRendererProps> = ({
         return (
           <h2
             dir={blockDir}
-            className={`text-2xl sm:text-[30px] font-serif-display font-extrabold text-[#0F172A] dark:text-[#F8FAFC] tracking-tight pt-6 pb-2 border-b border-[#E2E8F0] dark:border-[#1E293B] leading-snug ${headingAlignClass}`}
+            className={`text-2xl sm:text-[30px] font-serif-display font-extrabold text-[var(--foreground)] dark:text-[var(--surface-container-lowest)] tracking-tight pt-6 pb-2 border-b border-[var(--outline-variant)] dark:border-[var(--outline-variant)] leading-snug ${headingAlignClass}`}
           >
             {renderContent(block.content)}
           </h2>
@@ -910,7 +910,7 @@ export const BlockRenderer: React.FC<BlockRendererProps> = ({
         return (
           <h3
             dir={blockDir}
-            className={`text-xl sm:text-2xl font-serif-display font-bold text-[#0F172A] dark:text-[#F1F5F9] pt-4 pb-1 leading-snug ${headingAlignClass}`}
+            className={`text-xl sm:text-2xl font-serif-display font-bold text-[var(--foreground)] dark:text-[var(--surface-container-low)] pt-4 pb-1 leading-snug ${headingAlignClass}`}
           >
             {renderContent(block.content)}
           </h3>
@@ -920,7 +920,7 @@ export const BlockRenderer: React.FC<BlockRendererProps> = ({
         return (
           <h4
             dir={blockDir}
-            className={`text-lg sm:text-xl font-serif-display font-bold text-[#1E293B] dark:text-[#E2E8F0] pt-3 pb-1 leading-snug ${headingAlignClass}`}
+            className={`text-lg sm:text-xl font-serif-display font-bold text-[var(--outline-variant)] dark:text-[var(--outline-variant)] pt-3 pb-1 leading-snug ${headingAlignClass}`}
           >
             {renderContent(block.content)}
           </h4>
@@ -930,7 +930,7 @@ export const BlockRenderer: React.FC<BlockRendererProps> = ({
         return (
           <h5
             dir={blockDir}
-            className={`text-base font-serif-display font-semibold text-[#334155] dark:text-[#CBD5E1] pt-2 leading-snug ${headingAlignClass}`}
+            className={`text-base font-serif-display font-semibold text-[var(--on-surface-variant)] dark:text-[var(--outline-variant)] pt-2 leading-snug ${headingAlignClass}`}
           >
             {renderContent(block.content)}
           </h5>
@@ -940,7 +940,7 @@ export const BlockRenderer: React.FC<BlockRendererProps> = ({
         return (
           <h6
             dir={blockDir}
-            className={`text-sm font-serif-display font-semibold uppercase tracking-wider text-[#64748B] dark:text-[#94A3B8] pt-1.5 leading-snug ${headingAlignClass}`}
+            className={`text-sm font-serif-display font-semibold uppercase tracking-wider text-[var(--text-muted)] dark:text-[var(--text-secondary)] pt-1.5 leading-snug ${headingAlignClass}`}
           >
             {renderContent(block.content)}
           </h6>
@@ -950,7 +950,7 @@ export const BlockRenderer: React.FC<BlockRendererProps> = ({
         return (
           <blockquote
             dir={blockDir}
-            className="my-8 py-5 px-6 border-y border-[#E2E8F0] dark:border-[#1E293B] bg-[#F1F5F9]/50 dark:bg-[#111A2E]/50 text-xl sm:text-2xl font-serif-display italic text-[#0F172A] dark:text-[#F1F5F9] text-center leading-relaxed"
+            className="my-8 py-5 px-6 border-y border-[var(--outline-variant)] dark:border-[var(--outline-variant)] bg-[var(--surface-container-low)]/50 dark:bg-[var(--surface-container-low)]/50 text-xl sm:text-2xl font-serif-display italic text-[var(--foreground)] dark:text-[var(--surface-container-low)] text-center leading-relaxed"
           >
             {renderContent(block.content)}
           </blockquote>
@@ -978,13 +978,13 @@ export const BlockRenderer: React.FC<BlockRendererProps> = ({
         return (
           <div
             dir={blockDir}
-            className="my-6 p-5 rounded-lg border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F1F5F9] dark:bg-[#111A2E] font-sans-ui"
+            className="my-6 p-5 rounded-lg border border-[var(--outline-variant)] dark:border-[var(--outline-variant)] bg-[var(--surface-container-low)] dark:bg-[var(--surface-container-low)] font-sans-ui"
           >
-            <div className="flex items-center gap-2 text-xs font-semibold text-[#1E40AF] dark:text-[#38BDF8] mb-1.5">
+            <div className="flex items-center gap-2 text-xs font-semibold text-[var(--primary)] dark:text-[var(--primary)] mb-1.5">
               <IconComponent className="w-4 h-4 shrink-0" />
               <span>{toPersianDigits(block.calloutTitle || t('block.callout.default_title'))}</span>
             </div>
-            <div className="text-sm text-[#1E293B] dark:text-[#E2E8F0] leading-relaxed">
+            <div className="text-sm text-[var(--outline-variant)] dark:text-[var(--outline-variant)] leading-relaxed">
               {renderContent(block.content)}
             </div>
           </div>
@@ -1011,7 +1011,7 @@ export const BlockRenderer: React.FC<BlockRendererProps> = ({
             style={{ width: `${Math.min(100, Math.max(25, widthPct))}%` }}
             className={`my-8 ${containerAlign}`}
           >
-            <div className="overflow-hidden rounded-lg border border-[#E2E8F0] dark:border-[#1E293B] bg-[#E2E8F0] dark:bg-[#1E293B]">
+            <div className="overflow-hidden rounded-lg border border-[var(--outline-variant)] dark:border-[var(--outline-variant)] bg-[var(--outline-variant)] dark:bg-[var(--outline-variant)]">
               <ImageWithFallback
                 src={resolved?.url || block.mediaUrl || ''}
                 alt={block.mediaAlt || block.mediaCaption || t('lightbox.archival_media')}
@@ -1021,7 +1021,7 @@ export const BlockRenderer: React.FC<BlockRendererProps> = ({
               />
             </div>
             {(block.mediaCaption || block.content) && (
-              <figcaption className="mt-2.5 text-xs font-serif-prose italic text-[#64748B] dark:text-[#94A3B8] text-center">
+              <figcaption className="mt-2.5 text-xs font-serif-prose italic text-[var(--text-muted)] dark:text-[var(--text-secondary)] text-center">
                 {toPersianDigits(block.mediaCaption || block.content)}
               </figcaption>
             )}
@@ -1035,30 +1035,30 @@ export const BlockRenderer: React.FC<BlockRendererProps> = ({
         const headerRow = rows[0];
         const bodyRows = rows.slice(1);
         return (
-          <div className="my-6 overflow-x-auto rounded-lg border border-[#E2E8F0] dark:border-[#1E293B] font-sans-ui">
+          <div className="my-6 overflow-x-auto rounded-lg border border-[var(--outline-variant)] dark:border-[var(--outline-variant)] font-sans-ui">
             <table className="w-full text-right border-collapse text-xs sm:text-sm">
               <thead>
-                <tr className="border-b border-[#E2E8F0] dark:border-[#1E293B] bg-[#F1F5F9] dark:bg-[#111A2E]">
+                <tr className="border-b border-[var(--outline-variant)] dark:border-[var(--outline-variant)] bg-[var(--surface-container-low)] dark:bg-[var(--surface-container-low)]">
                   {headerRow.map((cell, cIdx) => (
                     <th
                       key={cIdx}
-                      className="py-2.5 px-4 font-semibold text-[#0F172A] dark:text-[#F1F5F9]"
+                      className="py-2.5 px-4 font-semibold text-[var(--foreground)] dark:text-[var(--surface-container-low)]"
                     >
                       {renderInlineObsidianContent(cell, allPosts, onNavigatePost, vaultAssets)}
                     </th>
                   ))}
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E2E8F0] dark:divide-[#1E293B]">
+              <tbody className="divide-y divide-[var(--outline-variant)] dark:divide-[var(--outline-variant)]">
                 {bodyRows.map((row, rIdx) => (
                   <tr
                     key={rIdx}
-                    className="hover:bg-[#F1F5F9]/50 dark:hover:bg-[#111A2E]/50 transition-colors"
+                    className="hover:bg-[var(--surface-container-low)]/50 dark:hover:bg-[var(--surface-container-low)]/50 transition-colors"
                   >
                     {row.map((cell, cIdx) => (
                       <td
                         key={cIdx}
-                        className="py-2.5 px-4  text-[#1E293B] dark:text-[#E2E8F0]"
+                        className="py-2.5 px-4  text-[var(--outline-variant)] dark:text-[var(--outline-variant)]"
                       >
                         {renderInlineObsidianContent(cell, allPosts, onNavigatePost, vaultAssets)}
                       </td>
@@ -1082,10 +1082,10 @@ export const BlockRenderer: React.FC<BlockRendererProps> = ({
           <div
             dir="ltr"
             style={{ unicodeBidi: 'isolate' }}
-            className="my-5 rounded-lg border border-[#E2E8F0] dark:border-[#1E293B] bg-[#0F172A] text-[#F1F5F9] p-4 overflow-x-auto text-left font-mono"
+            className="my-5 rounded-lg border border-[var(--outline-variant)] dark:border-[var(--outline-variant)] bg-[var(--foreground)] text-[var(--surface-container-low)] p-4 overflow-x-auto text-left font-mono"
           >
             {block.language && (
-              <div className="text-[11px] text-[#94A3B8] mb-2 font-mono">
+              <div className="text-[11px] text-[var(--text-secondary)] mb-2 font-mono">
                 {block.language}
               </div>
             )}
@@ -1110,9 +1110,9 @@ export const BlockRenderer: React.FC<BlockRendererProps> = ({
                 {typeof item.checked === 'boolean' ? (
                   <span className="inline-flex items-center gap-2">
                     {item.checked ? (
-                      <CheckSquare className="w-4 h-4 text-[#1E40AF] dark:text-[#38BDF8] shrink-0" />
+                      <CheckSquare className="w-4 h-4 text-[var(--primary)] dark:text-[var(--primary)] shrink-0" />
                     ) : (
-                      <Square className="w-4 h-4 text-[#64748B] shrink-0" />
+                      <Square className="w-4 h-4 text-[var(--text-muted)] shrink-0" />
                     )}
                     <span className={item.checked ? 'line-through opacity-75' : ''}>
                       {renderContent(item.text)}
@@ -1151,7 +1151,7 @@ export const BlockRenderer: React.FC<BlockRendererProps> = ({
 
       case 'divider':
         return (
-          <hr className="my-10 border-t border-[#E2E8F0] dark:border-[#1E293B]" />
+          <hr className="my-10 border-t border-[var(--outline-variant)] dark:border-[var(--outline-variant)]" />
         );
 
       default: {
@@ -1174,7 +1174,7 @@ export const BlockRenderer: React.FC<BlockRendererProps> = ({
   return (
     <div
       dir={documentDirection === 'RTL' ? 'rtl' : 'ltr'}
-      className="space-y-6 font-serif-prose text-[17px] leading-[1.88] text-[#1E293B] dark:text-[#E2E8F0]"
+      className="space-y-6 font-serif-prose text-[17px] leading-[1.88] text-[var(--outline-variant)] dark:text-[var(--outline-variant)]"
     >
       {blocks.map((block) => {
         const blockDir =
@@ -1216,7 +1216,7 @@ export const BlockRenderer: React.FC<BlockRendererProps> = ({
             data-block-type={block.type}
             className={`scroll-mt-24 transition-all duration-500 ${
               isTargetHighlighted
-                ? 'ring-2 ring-[#1E40AF] dark:ring-[#38BDF8] bg-[#CA8A04]/15 dark:bg-[#EAB308]/20 rounded-xl px-3.5 py-2 -mx-3.5 shadow-[0_0_24px_rgba(30,64,175,0.18)]'
+                ? 'ring-2 ring-[var(--primary)] dark:ring-[var(--primary)] bg-[var(--tertiary)]/15 dark:bg-[var(--tertiary)]/20 rounded-xl px-3.5 py-2 -mx-3.5 shadow-[0_0_24px_rgba(30,64,175,0.18)]'
                 : ''
             }`}
           >

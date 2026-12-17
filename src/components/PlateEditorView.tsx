@@ -1955,8 +1955,8 @@ export const PlateEditorView: React.FC<PlateEditorViewProps> = ({
     >
       {/* CONCURRENCY LOCK BANNER */}
       {isLockedByOther && lockHolder && (
-        <div className="bg-[#CA8A04]/15 border-b border-[#CA8A04]/40 px-6 py-2.5 flex flex-wrap items-center justify-between gap-4">
-          <div className="flex items-center gap-2.5 text-xs text-[#A16207] dark:text-[#EAB308]">
+        <div className="bg-[var(--tertiary)]/15 border-b border-[var(--tertiary)]/40 px-6 py-2.5 flex flex-wrap items-center justify-between gap-4">
+          <div className="flex items-center gap-2.5 text-xs text-[var(--on-tertiary-container)] dark:text-[var(--tertiary)]">
             <Lock className="w-4 h-4 shrink-0" />
             <span>
               {t('plate.lock.banner_text', {
@@ -2059,10 +2059,10 @@ export const PlateEditorView: React.FC<PlateEditorViewProps> = ({
                   className="justify-between"
                 >
                   <span className="flex items-center gap-2 text-foreground">
-                    <Languages className="w-3.5 h-3.5 text-[#1E40AF] dark:text-[#38BDF8]" />
+                    <Languages className="w-3.5 h-3.5 text-[var(--primary)] dark:text-[var(--primary)]" />
                     <span>{t('plate.menu.direction')}</span>
                   </span>
-                  <span className="px-1.5 py-0.5 rounded bg-surface-alt text-[#1E40AF] dark:text-[#38BDF8] font-semibold">
+                  <span className="px-1.5 py-0.5 rounded bg-surface-alt text-[var(--primary)] dark:text-[var(--primary)] font-semibold">
                     {direction === 'RTL' ? t('reader.direction_rtl') : t('reader.direction_ltr')}
                   </span>
                 </DropdownMenuItem>
@@ -2076,7 +2076,7 @@ export const PlateEditorView: React.FC<PlateEditorViewProps> = ({
                 >
                   <span className="flex items-center gap-2 text-foreground">
                     {justifyParagraphs ? (
-                      <AlignJustify className="w-3.5 h-3.5 text-[#1E40AF] dark:text-[#38BDF8]" />
+                      <AlignJustify className="w-3.5 h-3.5 text-[var(--primary)] dark:text-[var(--primary)]" />
                     ) : (
                       <AlignLeft className="w-3.5 h-3.5 text-muted-foreground" />
                     )}
@@ -2085,7 +2085,7 @@ export const PlateEditorView: React.FC<PlateEditorViewProps> = ({
                   <span
                     className={`px-1.5 py-0.5 rounded ${
                       justifyParagraphs
-                        ? 'bg-[#1E40AF]/15 text-[#1E40AF] dark:text-[#38BDF8] font-semibold'
+                        ? 'bg-[var(--primary)]/15 text-[var(--primary)] dark:text-[var(--primary)] font-semibold'
                         : 'bg-surface-alt text-muted-foreground'
                     }`}
                   >
@@ -2101,7 +2101,7 @@ export const PlateEditorView: React.FC<PlateEditorViewProps> = ({
 
                 <DropdownMenuItem
                   onSelect={() => setShortcutsGuideOpen((v) => !v)}
-                  className="text-[#1E40AF] dark:text-[#38BDF8]"
+                  className="text-[var(--primary)] dark:text-[var(--primary)]"
                 >
                   <Keyboard className="w-3.5 h-3.5" />
                   <span>{t('plate.menu.shortcuts')}</span>
@@ -2120,7 +2120,7 @@ export const PlateEditorView: React.FC<PlateEditorViewProps> = ({
                 onClick={handleSimulatePeerLock}
                 className="h-8 gap-1 text-[11px] text-muted-foreground hover:text-foreground"
               >
-                <Users className="w-3 h-3 text-[#CA8A04]" />
+                <Users className="w-3 h-3 text-[var(--tertiary)]" />
                 <span className="hidden lg:inline">{t('plate.header.simulate_lock')}</span>
               </Button>
             )}
@@ -2202,7 +2202,7 @@ export const PlateEditorView: React.FC<PlateEditorViewProps> = ({
           className={`border-b px-6 py-2.5 text-xs ${
             status === 'REJECTED'
               ? 'bg-red-500/10 border-red-500/30 text-red-900 dark:text-red-200'
-              : 'bg-[#1E40AF]/10 border-[#1E40AF]/30 text-[#1E40AF] dark:text-[#38BDF8]'
+              : 'bg-[var(--primary)]/10 border-[var(--primary)]/30 text-[var(--primary)] dark:text-[var(--primary)]'
           }`}
           dir="rtl"
         >
@@ -2236,25 +2236,25 @@ export const PlateEditorView: React.FC<PlateEditorViewProps> = ({
           <div className="max-w-4xl mx-auto flex flex-wrap items-center justify-between gap-3 text-xs">
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] text-text-secondary">
               <span>
-                <strong className="text-[#1E40AF] dark:text-[#38BDF8]">/</strong> Slash Menu
+                <strong className="text-[var(--primary)] dark:text-[var(--primary)]">/</strong> Slash Menu
               </span>
               <span>
-                <strong className="text-[#1E40AF] dark:text-[#38BDF8]">[[</strong> Link Post
+                <strong className="text-[var(--primary)] dark:text-[var(--primary)]">[[</strong> Link Post
               </span>
               <span>
-                <strong className="text-[#1E40AF] dark:text-[#38BDF8]">![[</strong> Embed Media
+                <strong className="text-[var(--primary)] dark:text-[var(--primary)]">![[</strong> Embed Media
               </span>
               <span>
-                <strong className="text-[#1E40AF] dark:text-[#38BDF8]">#tag</strong> Tag
+                <strong className="text-[var(--primary)] dark:text-[var(--primary)]">#tag</strong> Tag
               </span>
               <span>
-                <strong className="text-[#1E40AF] dark:text-[#38BDF8]">&gt; [!</strong> Callout
+                <strong className="text-[var(--primary)] dark:text-[var(--primary)]">&gt; [!</strong> Callout
               </span>
               <span>
-                <strong className="text-[#1E40AF] dark:text-[#38BDF8]">#..######</strong> H1–H6
+                <strong className="text-[var(--primary)] dark:text-[var(--primary)]">#..######</strong> H1–H6
               </span>
               <span>
-                <strong className="text-[#1E40AF] dark:text-[#38BDF8]">**B** *I* ~~S~~ ==H== `C` $M$</strong>
+                <strong className="text-[var(--primary)] dark:text-[var(--primary)]">**B** *I* ~~S~~ ==H== `C` $M$</strong>
               </span>
             </div>
             <Button
@@ -2271,7 +2271,7 @@ export const PlateEditorView: React.FC<PlateEditorViewProps> = ({
 
       {/* FLOATING SELECTION FORMATTING TOOLBAR */}
       {selectionRange && !isLockedByOther && editorMode === 'write' && (
-        <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 flex flex-wrap items-center gap-1 px-3 py-1.5 rounded-xl bg-[#0F172A] text-[#F1F5F9] shadow-2xl border border-white/15">
+        <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 flex flex-wrap items-center gap-1 px-3 py-1.5 rounded-xl bg-[var(--foreground)] text-[var(--surface-container-low)] shadow-2xl border border-white/15">
           <button
             type="button"
             onMouseDown={(e) => {
@@ -2375,7 +2375,7 @@ export const PlateEditorView: React.FC<PlateEditorViewProps> = ({
                 setSelectionRange(null);
               }
             }}
-            className="px-2 py-1 rounded hover:bg-white/15 text-xs text-[#38BDF8] font-medium"
+            className="px-2 py-1 rounded hover:bg-white/15 text-xs text-[var(--primary)] font-medium"
           >
             [[WikiLink]]
           </button>
@@ -2392,7 +2392,7 @@ export const PlateEditorView: React.FC<PlateEditorViewProps> = ({
           <div>
             {/* 1. COVER IMAGE BANNER (hidden in Focus Mode for distraction-free writing) */}
             {!focusMode && (coverImage ? (
-              <div className="group relative mb-8 -mx-4 sm:-mx-8 rounded-xl overflow-hidden border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F1F5F9] dark:bg-[#111A2E] aspect-[21/9]">
+              <div className="group relative mb-8 -mx-4 sm:-mx-8 rounded-xl overflow-hidden border border-[var(--outline-variant)] dark:border-[var(--outline-variant)] bg-[var(--surface-container-low)] dark:bg-[var(--surface-container-low)] aspect-[21/9]">
                 <ImageWithFallback
                   src={coverImage}
                   alt={title}
@@ -2420,11 +2420,11 @@ export const PlateEditorView: React.FC<PlateEditorViewProps> = ({
               </div>
             ) : (
               !isLockedByOther && (
-                <div className="mb-3 flex items-center gap-4 text-xs text-[#64748B] opacity-75 hover:opacity-100 transition-opacity">
+                <div className="mb-3 flex items-center gap-4 text-xs text-[var(--text-muted)] opacity-75 hover:opacity-100 transition-opacity">
                   <button
                     type="button"
                     onClick={() => openMediaVaultModal({ mode: 'cover' })}
-                    className="inline-flex items-center gap-1.5 hover:text-[#0F172A] dark:hover:text-white"
+                    className="inline-flex items-center gap-1.5 hover:text-[var(--foreground)] dark:hover:text-white"
                   >
                     <ImageIcon className="w-3.5 h-3.5" />
                     <span>{t('plate.cover.add')}</span>
@@ -2438,7 +2438,7 @@ export const PlateEditorView: React.FC<PlateEditorViewProps> = ({
               dir={direction === 'RTL' ? 'rtl' : 'ltr'}
               className="flex flex-wrap items-center gap-2 mb-2.5 text-xs font-sans-ui"
             >
-              <div className="inline-flex items-center gap-1 rounded-lg border border-[#1E40AF]/30 bg-[#1E40AF]/10 px-2 py-0.5 text-[#1E40AF] dark:text-[#38BDF8]">
+              <div className="inline-flex items-center gap-1 rounded-lg border border-[var(--primary)]/30 bg-[var(--primary)]/10 px-2 py-0.5 text-[var(--primary)] dark:text-[var(--primary)]">
                 <Hash className="w-3 h-3 shrink-0" />
                 <Select
                   dir="rtl"
@@ -2453,7 +2453,7 @@ export const PlateEditorView: React.FC<PlateEditorViewProps> = ({
                 >
                   <SelectTrigger
                     aria-label={t('app.new_post.default_type')}
-                    className="h-6 w-auto border-0 bg-transparent px-1 py-0 text-xs font-semibold text-[#1E40AF] dark:text-[#38BDF8] shadow-none focus:ring-0"
+                    className="h-6 w-auto border-0 bg-transparent px-1 py-0 text-xs font-semibold text-[var(--primary)] dark:text-[var(--primary)] shadow-none focus:ring-0"
                   >
                     <SelectValue />
                   </SelectTrigger>
@@ -2472,7 +2472,7 @@ export const PlateEditorView: React.FC<PlateEditorViewProps> = ({
                 </Select>
               </div>
 
-              <span className="text-[#64748B]/50" aria-hidden="true">
+              <span className="text-[var(--text-muted)]/50" aria-hidden="true">
                 •
               </span>
 
@@ -2485,7 +2485,7 @@ export const PlateEditorView: React.FC<PlateEditorViewProps> = ({
                   setFields((prev) => ({ ...prev, subSubtitle: e.target.value }))
                 }
                 placeholder={t('plate.placeholder.subsubtitle')}
-                className="flex-1 min-w-[220px] bg-transparent border-0 focus:outline-none text-xs  text-[#64748B] dark:text-[#94A3B8] placeholder:text-[#64748B]/45"
+                className="flex-1 min-w-[220px] bg-transparent border-0 focus:outline-none text-xs  text-[var(--text-muted)] dark:text-[var(--text-secondary)] placeholder:text-[var(--text-muted)]/45"
               />
             </div>
 
@@ -2507,7 +2507,7 @@ export const PlateEditorView: React.FC<PlateEditorViewProps> = ({
                 }
               }}
               placeholder={t('plate.placeholder.title')}
-              className="text-3xl sm:text-5xl font-serif-display font-black text-[#0F172A] dark:text-[#F1F5F9] leading-[1.15] tracking-tight placeholder:text-[#64748B]/40 mb-2"
+              className="text-3xl sm:text-5xl font-serif-display font-black text-[var(--foreground)] dark:text-[var(--surface-container-low)] leading-[1.15] tracking-tight placeholder:text-[var(--text-muted)]/40 mb-2"
             />
 
             {/* 4. SEAMLESS SUBTITLE */}
@@ -2528,7 +2528,7 @@ export const PlateEditorView: React.FC<PlateEditorViewProps> = ({
                 }
               }}
               placeholder={t('plate.placeholder.subtitle')}
-              className="text-lg sm:text-2xl font-serif-display font-bold text-[#334155] dark:text-[#CBD5E1] leading-relaxed placeholder:text-[#64748B]/40 mb-4"
+              className="text-lg sm:text-2xl font-serif-display font-bold text-[var(--on-surface-variant)] dark:text-[var(--outline-variant)] leading-relaxed placeholder:text-[var(--text-muted)]/40 mb-4"
             />
 
             {/* 5. INLINE TAGS BAR */}
@@ -2552,8 +2552,8 @@ export const PlateEditorView: React.FC<PlateEditorViewProps> = ({
                     }
                     className={`px-2.5 py-0.5 rounded-md text-[11px] transition-colors ${
                       active
-                        ? 'bg-[#1E40AF] text-white font-medium'
-                        : 'bg-[#F1F5F9] dark:bg-[#111A2E] text-[#64748B] hover:text-[#0F172A] dark:hover:text-white'
+                        ? 'bg-[var(--primary)] text-white font-medium'
+                        : 'bg-[var(--surface-container-low)] dark:bg-[var(--surface-container-low)] text-[var(--text-muted)] hover:text-[var(--foreground)] dark:hover:text-white'
                     }`}
                   >
                     #{tag.name}
@@ -2565,9 +2565,9 @@ export const PlateEditorView: React.FC<PlateEditorViewProps> = ({
             {/* 6. EDITORIAL ABSTRACT BLOCK */}
             <div
               dir={direction === 'RTL' ? 'rtl' : 'ltr'}
-              className="mb-4 rounded-xl border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F1F5F9]/60 dark:bg-[#111A2E]/60 p-3.5"
+              className="mb-4 rounded-xl border border-[var(--outline-variant)] dark:border-[var(--outline-variant)] bg-[var(--surface-container-low)]/60 dark:bg-[var(--surface-container-low)]/60 p-3.5"
             >
-              <div className="flex items-center justify-between text-[10px]  uppercase tracking-wider text-[#64748B] mb-1">
+              <div className="flex items-center justify-between text-[10px]  uppercase tracking-wider text-[var(--text-muted)] mb-1">
                 <span>{t('reader.abstract_heading')}</span>
               </div>
               <AutoResizeTextarea
@@ -2588,22 +2588,22 @@ export const PlateEditorView: React.FC<PlateEditorViewProps> = ({
                   }
                 }}
                 placeholder={t('plate.placeholder.abstract')}
-                className="text-sm font-serif-prose text-[#334155] dark:text-[#CBD5E1] leading-relaxed placeholder:text-[#64748B]/50"
+                className="text-sm font-serif-prose text-[var(--on-surface-variant)] dark:text-[var(--outline-variant)] leading-relaxed placeholder:text-[var(--text-muted)]/50"
               />
             </div>
 
             {/* 7. COLLAPSIBLE PAGE PROPERTIES HEADER */}
-            <div className="mb-8 border-y border-[#E2E8F0] dark:border-[#1E293B] py-2.5">
+            <div className="mb-8 border-y border-[var(--outline-variant)] dark:border-[var(--outline-variant)] py-2.5">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <button
                   type="button"
                   onClick={() => setPropertiesExpanded((v) => !v)}
-                  className="inline-flex items-center gap-1.5 text-xs font-medium text-[#64748B] hover:text-[#0F172A] dark:hover:text-white transition-colors"
+                  className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--text-muted)] hover:text-[var(--foreground)] dark:hover:text-white transition-colors"
                 >
                   {propertiesExpanded ? (
-                    <ChevronDown className="w-3.5 h-3.5 text-[#1E40AF] dark:text-[#38BDF8]" />
+                    <ChevronDown className="w-3.5 h-3.5 text-[var(--primary)] dark:text-[var(--primary)]" />
                   ) : (
-                    <ChevronRight className="w-3.5 h-3.5 text-[#1E40AF] dark:text-[#38BDF8]" />
+                    <ChevronRight className="w-3.5 h-3.5 text-[var(--primary)] dark:text-[var(--primary)]" />
                   )}
                   <span>{t('plate.menu.properties')}</span>
                   <span aria-hidden="true">•</span>
@@ -2615,14 +2615,14 @@ export const PlateEditorView: React.FC<PlateEditorViewProps> = ({
                 <button
                   type="button"
                   onClick={() => setShortcutsGuideOpen((v) => !v)}
-                  className="text-[11px]  text-[#64748B] hover:text-[#1E40AF] dark:hover:text-[#38BDF8] transition-colors"
+                  className="text-[11px]  text-[var(--text-muted)] hover:text-[var(--primary)] dark:hover:text-[var(--primary)] transition-colors"
                 >
                   / • [[ • ![[ • #
                 </button>
               </div>
 
               {propertiesExpanded && (
-                <div className="mt-3 pt-3 border-t border-[#E2E8F0]/60 dark:border-[#1E293B] space-y-2 text-xs">
+                <div className="mt-3 pt-3 border-t border-[var(--outline-variant)]/60 dark:border-[var(--outline-variant)] space-y-2 text-xs">
                   {fieldDefinitions
                     .filter((f) => f.name !== 'description')
                     .map((fieldDef) => {
@@ -2633,9 +2633,9 @@ export const PlateEditorView: React.FC<PlateEditorViewProps> = ({
                       return (
                         <div
                           key={fieldDef.id}
-                          className="grid grid-cols-1 sm:grid-cols-12 items-start sm:items-center gap-1 sm:gap-3 py-1 rounded-lg hover:bg-[#F1F5F9]/60 dark:hover:bg-[#111A2E]/60 px-2"
+                          className="grid grid-cols-1 sm:grid-cols-12 items-start sm:items-center gap-1 sm:gap-3 py-1 rounded-lg hover:bg-[var(--surface-container-low)]/60 dark:hover:bg-[var(--surface-container-low)]/60 px-2"
                         >
-                          <label className="sm:col-span-4 text-[#64748B] font-medium flex items-center gap-1.5">
+                          <label className="sm:col-span-4 text-[var(--text-muted)] font-medium flex items-center gap-1.5">
                             <span>{fieldDef.label}</span>
                           </label>
                           <div className="sm:col-span-8">
@@ -2651,7 +2651,7 @@ export const PlateEditorView: React.FC<PlateEditorViewProps> = ({
                                     description: e.target.value,
                                   }))
                                 }
-                                className="w-full bg-transparent border-0 focus:outline-none focus:ring-0 text-[#0F172A] dark:text-[#F1F5F9]"
+                                className="w-full bg-transparent border-0 focus:outline-none focus:ring-0 text-[var(--foreground)] dark:text-[var(--surface-container-low)]"
                               />
                             ) : fieldDef.type === 'KEYWORD' &&
                               fieldDef.options &&
@@ -2713,7 +2713,7 @@ export const PlateEditorView: React.FC<PlateEditorViewProps> = ({
                                         : e.target.value,
                                   }))
                                 }
-                                className="w-full bg-transparent border-0 focus:outline-none  text-[#0F172A] dark:text-[#F1F5F9]"
+                                className="w-full bg-transparent border-0 focus:outline-none  text-[var(--foreground)] dark:text-[var(--surface-container-low)]"
                               />
                             )}
                           </div>
@@ -2727,7 +2727,7 @@ export const PlateEditorView: React.FC<PlateEditorViewProps> = ({
             {/* 4. CONTINUOUS BORDERLESS DOCUMENT BLOCK STREAM */}
             <div
               dir={direction === 'RTL' ? 'rtl' : 'ltr'}
-              className="space-y-3 font-serif-prose text-[17px] leading-[1.82] text-[#1E293B] dark:text-[#E2E8F0]"
+              className="space-y-3 font-serif-prose text-[17px] leading-[1.82] text-[var(--outline-variant)] dark:text-[var(--outline-variant)]"
             >
               {blocks.map((block, index) => {
                 const isFocused = focusedBlockId === block.id;
@@ -2787,7 +2787,7 @@ export const PlateEditorView: React.FC<PlateEditorViewProps> = ({
                             });
                             setTimeout(() => focusBlock(newId, 'end'), 10);
                           }}
-                          className="w-5 h-6 rounded flex items-center justify-center text-[#64748B] hover:text-[#0F172A] dark:hover:text-white hover:bg-[#E2E8F0] dark:hover:bg-[#1E293B]"
+                          className="w-5 h-6 rounded flex items-center justify-center text-[var(--text-muted)] hover:text-[var(--foreground)] dark:hover:text-white hover:bg-[var(--outline-variant)] dark:hover:bg-[var(--outline-variant)]"
                         >
                           <Plus className="w-3.5 h-3.5" />
                         </button>
@@ -2801,7 +2801,7 @@ export const PlateEditorView: React.FC<PlateEditorViewProps> = ({
                                 prev === block.id ? null : block.id
                               );
                             }}
-                            className="w-5 h-6 rounded flex items-center justify-center text-[#64748B] hover:text-[#0F172A] dark:hover:text-white hover:bg-[#E2E8F0] dark:hover:bg-[#1E293B]"
+                            className="w-5 h-6 rounded flex items-center justify-center text-[var(--text-muted)] hover:text-[var(--foreground)] dark:hover:text-white hover:bg-[var(--outline-variant)] dark:hover:bg-[var(--outline-variant)]"
                           >
                             <GripVertical className="w-3.5 h-3.5" />
                           </button>
@@ -2809,7 +2809,7 @@ export const PlateEditorView: React.FC<PlateEditorViewProps> = ({
                           {isGutterMenuOpen && (
                             <div
                               onClick={(e) => e.stopPropagation()}
-                              className="absolute left-0 top-full mt-1 z-50 w-56 rounded-xl border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#0B111E] shadow-xl p-1.5 font-sans-ui text-xs space-y-1"
+                              className="absolute left-0 top-full mt-1 z-50 w-56 rounded-xl border border-[var(--outline-variant)] dark:border-[var(--outline-variant)] bg-[var(--surface-container-lowest)] dark:bg-[var(--surface-container-lowest)] shadow-xl p-1.5 font-sans-ui text-xs space-y-1"
                             >
                               {(
                                 [
@@ -2831,9 +2831,9 @@ export const PlateEditorView: React.FC<PlateEditorViewProps> = ({
                                     updateBlock(block.id, { type: opt.type });
                                     setGutterMenuBlockId(null);
                                   }}
-                                  className={`w-full text-right px-2 py-1 rounded hover:bg-[#F1F5F9] dark:hover:bg-[#111A2E] flex items-center justify-between ${
+                                  className={`w-full text-right px-2 py-1 rounded hover:bg-[var(--surface-container-low)] dark:hover:bg-[var(--surface-container-low)] flex items-center justify-between ${
                                     block.type === opt.type
-                                      ? 'text-[#1E40AF] dark:text-[#38BDF8] font-semibold'
+                                      ? 'text-[var(--primary)] dark:text-[var(--primary)] font-semibold'
                                       : ''
                                   }`}
                                 >
@@ -2841,11 +2841,11 @@ export const PlateEditorView: React.FC<PlateEditorViewProps> = ({
                                 </button>
                               ))}
 
-                              <div className="border-t border-[#E2E8F0] dark:border-[#1E293B] my-1 pt-1">
+                              <div className="border-t border-[var(--outline-variant)] dark:border-[var(--outline-variant)] my-1 pt-1">
                                 <button
                                   type="button"
                                   onClick={() => duplicateBlock(index)}
-                                  className="w-full text-left px-2 py-1 rounded hover:bg-[#F1F5F9] dark:hover:bg-[#111A2E] flex items-center gap-2"
+                                  className="w-full text-left px-2 py-1 rounded hover:bg-[var(--surface-container-low)] dark:hover:bg-[var(--surface-container-low)] flex items-center gap-2"
                                 >
                                   <Copy className="w-3 h-3" />
                                   <span>Duplicate</span>
@@ -2856,7 +2856,7 @@ export const PlateEditorView: React.FC<PlateEditorViewProps> = ({
                                     type="button"
                                     disabled={index === 0}
                                     onClick={() => moveBlock(index, -1)}
-                                    className="flex-1 px-2 py-1 rounded hover:bg-[#F1F5F9] dark:hover:bg-[#111A2E] disabled:opacity-30 flex items-center justify-center gap-1"
+                                    className="flex-1 px-2 py-1 rounded hover:bg-[var(--surface-container-low)] dark:hover:bg-[var(--surface-container-low)] disabled:opacity-30 flex items-center justify-center gap-1"
                                   >
                                     <ArrowUp className="w-3 h-3" />
                                   </button>
@@ -2864,7 +2864,7 @@ export const PlateEditorView: React.FC<PlateEditorViewProps> = ({
                                     type="button"
                                     disabled={index === blocks.length - 1}
                                     onClick={() => moveBlock(index, 1)}
-                                    className="flex-1 px-2 py-1 rounded hover:bg-[#F1F5F9] dark:hover:bg-[#111A2E] disabled:opacity-30 flex items-center justify-center gap-1"
+                                    className="flex-1 px-2 py-1 rounded hover:bg-[var(--surface-container-low)] dark:hover:bg-[var(--surface-container-low)] disabled:opacity-30 flex items-center justify-center gap-1"
                                   >
                                     <ArrowDown className="w-3 h-3" />
                                   </button>
@@ -2904,13 +2904,13 @@ export const PlateEditorView: React.FC<PlateEditorViewProps> = ({
                           block.type === 'h1'
                             ? 'pt-5 pb-1'
                             : block.type === 'h2'
-                            ? 'pt-4 pb-1 border-b border-[#E2E8F0] dark:border-[#1E293B]'
+                            ? 'pt-4 pb-1 border-b border-[var(--outline-variant)] dark:border-[var(--outline-variant)]'
                             : block.type === 'h3'
                             ? 'pt-2'
                             : block.type === 'h4'
                             ? 'pt-1.5'
                             : block.type === 'blockquote'
-                            ? 'my-4 py-3 px-6 border-y border-[#E2E8F0] dark:border-[#1E293B] bg-[#F1F5F9]/50 dark:bg-[#111A2E]/50 text-center'
+                            ? 'my-4 py-3 px-6 border-y border-[var(--outline-variant)] dark:border-[var(--outline-variant)] bg-[var(--surface-container-low)]/50 dark:bg-[var(--surface-container-low)]/50 text-center'
                             : ''
                         }
                       >
@@ -2923,19 +2923,19 @@ export const PlateEditorView: React.FC<PlateEditorViewProps> = ({
                             dir={blockDir}
                             className={`cursor-text ${
                               block.type === 'h1'
-                                ? 'text-3xl sm:text-4xl lg:text-[40px] font-serif-display font-black text-[#0F172A] dark:text-[#F1F5F9] tracking-tight leading-tight'
+                                ? 'text-3xl sm:text-4xl lg:text-[40px] font-serif-display font-black text-[var(--foreground)] dark:text-[var(--surface-container-low)] tracking-tight leading-tight'
                                 : block.type === 'h2'
-                                ? 'text-2xl sm:text-[30px] font-serif-display font-extrabold text-[#0F172A] dark:text-[#F1F5F9] tracking-tight leading-snug'
+                                ? 'text-2xl sm:text-[30px] font-serif-display font-extrabold text-[var(--foreground)] dark:text-[var(--surface-container-low)] tracking-tight leading-snug'
                                 : block.type === 'h3'
-                                ? 'text-xl sm:text-2xl font-serif-display font-bold text-[#0F172A] dark:text-[#F1F5F9] leading-snug'
+                                ? 'text-xl sm:text-2xl font-serif-display font-bold text-[var(--foreground)] dark:text-[var(--surface-container-low)] leading-snug'
                                 : block.type === 'h4'
-                                ? 'text-lg sm:text-xl font-serif-display font-bold text-[#1E293B] dark:text-[#E2E8F0] leading-snug'
+                                ? 'text-lg sm:text-xl font-serif-display font-bold text-[var(--outline-variant)] dark:text-[var(--outline-variant)] leading-snug'
                                 : block.type === 'h5'
-                                ? 'text-base font-serif-display font-semibold text-[#334155] dark:text-[#CBD5E1] leading-snug'
+                                ? 'text-base font-serif-display font-semibold text-[var(--on-surface-variant)] dark:text-[var(--outline-variant)] leading-snug'
                                 : block.type === 'h6'
-                                ? 'text-sm font-serif-display font-semibold uppercase tracking-wider text-[#64748B] dark:text-[#94A3B8] leading-snug'
+                                ? 'text-sm font-serif-display font-semibold uppercase tracking-wider text-[var(--text-muted)] dark:text-[var(--text-secondary)] leading-snug'
                                 : block.type === 'blockquote'
-                                ? 'text-xl sm:text-2xl font-serif-display italic text-[#0F172A] dark:text-[#F1F5F9]'
+                                ? 'text-xl sm:text-2xl font-serif-display italic text-[var(--foreground)] dark:text-[var(--surface-container-low)]'
                                 : shouldJustify
                                 ? 'text-justify'
                                 : ''
@@ -2988,23 +2988,23 @@ export const PlateEditorView: React.FC<PlateEditorViewProps> = ({
                             }
                             className={`${
                               block.type === 'h1'
-                                ? 'text-3xl sm:text-4xl lg:text-[40px] font-serif-display font-black text-[#0F172A] dark:text-[#F1F5F9] tracking-tight leading-tight'
+                                ? 'text-3xl sm:text-4xl lg:text-[40px] font-serif-display font-black text-[var(--foreground)] dark:text-[var(--surface-container-low)] tracking-tight leading-tight'
                                 : block.type === 'h2'
-                                ? 'text-2xl sm:text-[30px] font-serif-display font-extrabold text-[#0F172A] dark:text-[#F1F5F9] tracking-tight leading-snug'
+                                ? 'text-2xl sm:text-[30px] font-serif-display font-extrabold text-[var(--foreground)] dark:text-[var(--surface-container-low)] tracking-tight leading-snug'
                                 : block.type === 'h3'
-                                ? 'text-xl sm:text-2xl font-serif-display font-bold text-[#0F172A] dark:text-[#F1F5F9] leading-snug'
+                                ? 'text-xl sm:text-2xl font-serif-display font-bold text-[var(--foreground)] dark:text-[var(--surface-container-low)] leading-snug'
                                 : block.type === 'h4'
-                                ? 'text-lg sm:text-xl font-serif-display font-bold text-[#1E293B] dark:text-[#E2E8F0] leading-snug'
+                                ? 'text-lg sm:text-xl font-serif-display font-bold text-[var(--outline-variant)] dark:text-[var(--outline-variant)] leading-snug'
                                 : block.type === 'h5'
-                                ? 'text-base font-serif-display font-semibold text-[#334155] dark:text-[#CBD5E1] leading-snug'
+                                ? 'text-base font-serif-display font-semibold text-[var(--on-surface-variant)] dark:text-[var(--outline-variant)] leading-snug'
                                 : block.type === 'h6'
-                                ? 'text-sm font-serif-display font-semibold uppercase tracking-wider text-[#64748B] dark:text-[#94A3B8] leading-snug'
+                                ? 'text-sm font-serif-display font-semibold uppercase tracking-wider text-[var(--text-muted)] dark:text-[var(--text-secondary)] leading-snug'
                                 : block.type === 'blockquote'
-                                ? 'text-xl sm:text-2xl font-serif-display italic text-[#0F172A] dark:text-[#F1F5F9] text-center'
+                                ? 'text-xl sm:text-2xl font-serif-display italic text-[var(--foreground)] dark:text-[var(--surface-container-low)] text-center'
                                 : `font-serif-prose text-[17px] leading-[1.82] ${
                                     shouldJustify ? 'text-justify' : ''
                                   }`
-                            } placeholder:text-[#64748B]/45`}
+                            } placeholder:text-[var(--text-muted)]/45`}
                           />
                         )}
                       </div>
@@ -3015,7 +3015,7 @@ export const PlateEditorView: React.FC<PlateEditorViewProps> = ({
                       <div
                         dir={blockDir}
                         onClick={() => setFocusedBlockId(block.id)}
-                        className="my-4 p-4 sm:p-5 rounded-xl border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F1F5F9]/85 dark:bg-[#111A2E] font-sans-ui space-y-2"
+                        className="my-4 p-4 sm:p-5 rounded-xl border border-[var(--outline-variant)] dark:border-[var(--outline-variant)] bg-[var(--surface-container-low)]/85 dark:bg-[var(--surface-container-low)] font-sans-ui space-y-2"
                       >
                         <div className="flex items-center justify-between gap-2">
                           <div className="flex items-center gap-2 flex-1">
@@ -3040,7 +3040,7 @@ export const PlateEditorView: React.FC<PlateEditorViewProps> = ({
                                   ];
                                 updateBlock(block.id, { calloutVariant: nextVariant });
                               }}
-                              className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-[#1E40AF]/10 text-[#1E40AF] dark:text-[#38BDF8] text-[11px]  uppercase"
+                              className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-[var(--primary)]/10 text-[var(--primary)] dark:text-[var(--primary)] text-[11px]  uppercase"
                             >
                               {block.calloutVariant === 'warning' ||
                               block.calloutVariant === 'danger' ? (
@@ -3066,7 +3066,7 @@ export const PlateEditorView: React.FC<PlateEditorViewProps> = ({
                               onChange={(e) =>
                                 updateBlock(block.id, { calloutTitle: e.target.value })
                               }
-                              className="flex-1 bg-transparent border-0 focus:outline-none text-xs font-semibold text-[#0F172A] dark:text-[#F1F5F9]"
+                              className="flex-1 bg-transparent border-0 focus:outline-none text-xs font-semibold text-[var(--foreground)] dark:text-[var(--surface-container-low)]"
                             />
                           </div>
                         </div>
@@ -3081,7 +3081,7 @@ export const PlateEditorView: React.FC<PlateEditorViewProps> = ({
                           onFocus={() => setFocusedBlockId(block.id)}
                           onChange={(val, e) => handleBlockTextChange(block, index, val, e.target)}
                           onKeyDown={(e) => handleBlockKeyDown(e, block, index)}
-                          className="text-sm text-[#1E293B] dark:text-[#E2E8F0] leading-relaxed"
+                          className="text-sm text-[var(--outline-variant)] dark:text-[var(--outline-variant)] leading-relaxed"
                         />
                       </div>
                     )}
@@ -3104,19 +3104,19 @@ export const PlateEditorView: React.FC<PlateEditorViewProps> = ({
                                     );
                                     updateBlock(block.id, { listItems: nextList });
                                   }}
-                                  className="mt-1.5 text-[#1E40AF] dark:text-[#38BDF8] shrink-0"
+                                  className="mt-1.5 text-[var(--primary)] dark:text-[var(--primary)] shrink-0"
                                 >
                                   {li.checked ? (
                                     <CheckSquare className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
                                   ) : (
-                                    <Square className="w-4 h-4 text-[#64748B]" />
+                                    <Square className="w-4 h-4 text-[var(--text-muted)]" />
                                   )}
                                 </button>
                               ) : (
-                                <span className="mt-2.5 w-1.5 h-1.5 rounded-full bg-[#64748B] shrink-0" />
+                                <span className="mt-2.5 w-1.5 h-1.5 rounded-full bg-[var(--text-muted)] shrink-0" />
                               )
                             ) : (
-                              <span className="mt-0.5 text-sm  text-[#64748B] w-5 shrink-0">
+                              <span className="mt-0.5 text-sm  text-[var(--text-muted)] w-5 shrink-0">
                                 {toPersianDigits(lIdx + 1)}.
                               </span>
                             )}
@@ -3228,7 +3228,7 @@ export const PlateEditorView: React.FC<PlateEditorViewProps> = ({
                                   onClick={() => updateBlock(block.id, { mediaAlign: alignOpt })}
                                   className={`px-1.5 py-0.5 rounded capitalize ${
                                     (block.mediaAlign || 'center') === alignOpt
-                                      ? 'bg-[#1E40AF] text-white'
+                                      ? 'bg-[var(--primary)] text-white'
                                       : 'text-white/75 hover:text-white'
                                   }`}
                                 >
@@ -3246,7 +3246,7 @@ export const PlateEditorView: React.FC<PlateEditorViewProps> = ({
                               onChange={(e) =>
                                 updateBlock(block.id, { mediaWidth: Number(e.target.value) })
                               }
-                              className="w-20 accent-[#38BDF8]"
+                              className="w-20 accent-[var(--primary)]"
                             />
                             <span className=" text-[11px]">
                               {toPersianDigits(block.mediaWidth || 100)}٪
@@ -3257,14 +3257,14 @@ export const PlateEditorView: React.FC<PlateEditorViewProps> = ({
                               onClick={() =>
                                 openMediaVaultModal({ mode: 'single-block', blockId: block.id })
                               }
-                              className="text-[#38BDF8] hover:underline"
+                              className="text-[var(--primary)] hover:underline"
                             >
                               {t('common.edit')}
                             </button>
                           </div>
                         )}
 
-                        <div className="overflow-hidden rounded-xl border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F1F5F9] dark:bg-[#111A2E]">
+                        <div className="overflow-hidden rounded-xl border border-[var(--outline-variant)] dark:border-[var(--outline-variant)] bg-[var(--surface-container-low)] dark:bg-[var(--surface-container-low)]">
                           <ImageWithFallback
                             src={block.mediaUrl || ''}
                             alt={block.mediaCaption || ''}
@@ -3283,7 +3283,7 @@ export const PlateEditorView: React.FC<PlateEditorViewProps> = ({
                               content: e.target.value,
                             })
                           }
-                          className="mt-2 w-full bg-transparent border-0 focus:outline-none text-xs font-serif-prose italic text-[#64748B] text-center"
+                          className="mt-2 w-full bg-transparent border-0 focus:outline-none text-xs font-serif-prose italic text-[var(--text-muted)] text-center"
                         />
                       </figure>
                     )}
@@ -3314,7 +3314,7 @@ export const PlateEditorView: React.FC<PlateEditorViewProps> = ({
                     {/* F. INTERACTIVE EDITORIAL TABLE */}
                     {block.type === 'table' && (
                       <div className="my-6 font-sans-ui">
-                        <div className="overflow-x-auto rounded-xl border border-[#E2E8F0] dark:border-[#1E293B]">
+                        <div className="overflow-x-auto rounded-xl border border-[var(--outline-variant)] dark:border-[var(--outline-variant)]">
                           <table className="w-full border-collapse text-xs">
                             <tbody>
                               {(block.tableRows || []).map((row, rIdx) => (
@@ -3322,14 +3322,14 @@ export const PlateEditorView: React.FC<PlateEditorViewProps> = ({
                                   key={rIdx}
                                   className={
                                     rIdx === 0
-                                      ? 'bg-[#F1F5F9] dark:bg-[#111A2E] border-b border-[#E2E8F0] dark:border-[#1E293B]'
-                                      : 'border-b border-[#E2E8F0]/60 dark:border-[#1E293B]/60 last:border-0'
+                                      ? 'bg-[var(--surface-container-low)] dark:bg-[var(--surface-container-low)] border-b border-[var(--outline-variant)] dark:border-[var(--outline-variant)]'
+                                      : 'border-b border-[var(--outline-variant)]/60 dark:border-[var(--outline-variant)]/60 last:border-0'
                                   }
                                 >
                                   {row.map((cell, cIdx) => (
                                     <td
                                       key={cIdx}
-                                      className="p-2 border-r border-[#E2E8F0]/50 dark:border-[#1E293B]/50 last:border-r-0"
+                                      className="p-2 border-r border-[var(--outline-variant)]/50 dark:border-[var(--outline-variant)]/50 last:border-r-0"
                                     >
                                       <input
                                         type="text"
@@ -3347,8 +3347,8 @@ export const PlateEditorView: React.FC<PlateEditorViewProps> = ({
                                         }}
                                         className={`w-full bg-transparent border-0 focus:outline-none ${
                                           rIdx === 0
-                                            ? 'font-semibold text-[#0F172A] dark:text-[#F1F5F9]'
-                                            : ' text-[#1E293B] dark:text-[#E2E8F0]'
+                                            ? 'font-semibold text-[var(--foreground)] dark:text-[var(--surface-container-low)]'
+                                            : ' text-[var(--outline-variant)] dark:text-[var(--outline-variant)]'
                                         }`}
                                       />
                                     </td>
@@ -3359,7 +3359,7 @@ export const PlateEditorView: React.FC<PlateEditorViewProps> = ({
                           </table>
                         </div>
                         {!isLockedByOther && (
-                          <div className="mt-1.5 flex items-center gap-3 text-[11px] text-[#64748B] opacity-0 group-hover:opacity-100 transition-opacity">
+                          <div className="mt-1.5 flex items-center gap-3 text-[11px] text-[var(--text-muted)] opacity-0 group-hover:opacity-100 transition-opacity">
                             <button
                               type="button"
                               onClick={() => {
@@ -3371,7 +3371,7 @@ export const PlateEditorView: React.FC<PlateEditorViewProps> = ({
                                   ],
                                 });
                               }}
-                              className="hover:text-[#1E40AF] dark:hover:text-[#38BDF8]"
+                              className="hover:text-[var(--primary)] dark:hover:text-[var(--primary)]"
                             >
                               + Row
                             </button>
@@ -3384,7 +3384,7 @@ export const PlateEditorView: React.FC<PlateEditorViewProps> = ({
                                 ]);
                                 updateBlock(block.id, { tableRows: nextRows });
                               }}
-                              className="hover:text-[#1E40AF] dark:hover:text-[#38BDF8]"
+                              className="hover:text-[var(--primary)] dark:hover:text-[var(--primary)]"
                             >
                               + Column
                             </button>
@@ -3409,7 +3409,7 @@ export const PlateEditorView: React.FC<PlateEditorViewProps> = ({
                           vaultAssets={vaultAssets}
                         />
                         {isFocused && !isLockedByOther && (
-                          <div className="mt-1 p-3 rounded-lg border border-[#1E40AF]/40 bg-[#F1F5F9] dark:bg-[#111A2E] font-sans-ui">
+                          <div className="mt-1 p-3 rounded-lg border border-[var(--primary)]/40 bg-[var(--surface-container-low)] dark:bg-[var(--surface-container-low)] font-sans-ui">
                             <AutoResizeTextarea
                               inputRef={(el) => {
                                 blockInputRefs.current[block.id] = el;
@@ -3417,7 +3417,7 @@ export const PlateEditorView: React.FC<PlateEditorViewProps> = ({
                               value={block.content}
                               onChange={(val) => updateBlock(block.id, { content: val })}
                               onKeyDown={(e) => handleBlockKeyDown(e, block, index)}
-                              className=" text-xs text-[#0F172A] dark:text-[#F1F5F9]"
+                              className=" text-xs text-[var(--foreground)] dark:text-[var(--surface-container-low)]"
                             />
                           </div>
                         )}
@@ -3426,15 +3426,15 @@ export const PlateEditorView: React.FC<PlateEditorViewProps> = ({
 
                     {/* H. CODE BLOCK */}
                     {block.type === 'code' && (
-                      <div className="my-4 rounded-xl border border-[#E2E8F0] dark:border-[#1E293B] bg-[#0F172A] text-[#F1F5F9] p-4 ">
-                        <div className="flex items-center justify-between text-[11px] text-[#94A3B8] mb-2">
+                      <div className="my-4 rounded-xl border border-[var(--outline-variant)] dark:border-[var(--outline-variant)] bg-[var(--foreground)] text-[var(--surface-container-low)] p-4 ">
+                        <div className="flex items-center justify-between text-[11px] text-[var(--text-secondary)] mb-2">
                           <input
                             type="text"
                             value={block.language || 'typescript'}
                             onChange={(e) =>
                               updateBlock(block.id, { language: e.target.value })
                             }
-                            className="bg-transparent border-0 focus:outline-none w-28 text-[#38BDF8]"
+                            className="bg-transparent border-0 focus:outline-none w-28 text-[var(--primary)]"
                           />
                         </div>
                         <AutoResizeTextarea
@@ -3446,7 +3446,7 @@ export const PlateEditorView: React.FC<PlateEditorViewProps> = ({
                           onFocus={() => setFocusedBlockId(block.id)}
                           onChange={(val) => updateBlock(block.id, { content: val })}
                           onKeyDown={(e) => handleBlockKeyDown(e, block, index)}
-                          className="text-xs  text-[#F1F5F9] leading-relaxed"
+                          className="text-xs  text-[var(--surface-container-low)] leading-relaxed"
                         />
                       </div>
                     )}
@@ -3454,7 +3454,7 @@ export const PlateEditorView: React.FC<PlateEditorViewProps> = ({
                     {/* I. DIVIDER BLOCK */}
                     {block.type === 'divider' && (
                       <div className="py-4">
-                        <hr className="border-t border-[#E2E8F0] dark:border-[#1E293B]" />
+                        <hr className="border-t border-[var(--outline-variant)] dark:border-[var(--outline-variant)]" />
                       </div>
                     )}
 
@@ -3471,7 +3471,7 @@ export const PlateEditorView: React.FC<PlateEditorViewProps> = ({
                           top: `${slashMenuState.position.top}px`,
                           left: `${slashMenuState.position.left}px`,
                         }}
-                        className="absolute z-50 w-80 rounded-xl border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#0B111E] shadow-2xl overflow-hidden font-sans-ui transition-[top,left] duration-75"
+                        className="absolute z-50 w-80 rounded-xl border border-[var(--outline-variant)] dark:border-[var(--outline-variant)] bg-[var(--surface-container-lowest)] dark:bg-[var(--surface-container-lowest)] shadow-2xl overflow-hidden font-sans-ui transition-[top,left] duration-75"
                       >
                         <div
                           ref={slashListRef}
@@ -3479,7 +3479,7 @@ export const PlateEditorView: React.FC<PlateEditorViewProps> = ({
                           className="max-h-64 overflow-y-auto p-1.5 space-y-0.5 scroll-smooth overscroll-contain"
                         >
                           {filteredSlashCommands.length === 0 ? (
-                            <div className="px-3 py-4 text-center text-xs text-[#64748B]">
+                            <div className="px-3 py-4 text-center text-xs text-[var(--text-muted)]">
                               {t('common.no_results') || 'دستوری یافت نشد'}
                             </div>
                           ) : (
@@ -3507,14 +3507,14 @@ export const PlateEditorView: React.FC<PlateEditorViewProps> = ({
                                     blockDir === 'rtl' ? 'text-right' : 'text-left'
                                   } px-2.5 py-2 rounded-lg flex items-center justify-between gap-3 transition-colors ${
                                     isSelected
-                                      ? 'bg-[#1E40AF] text-white'
-                                      : 'hover:bg-[#F1F5F9] dark:hover:bg-[#111A2E] text-[#0F172A] dark:text-[#F1F5F9]'
+                                      ? 'bg-[var(--primary)] text-white'
+                                      : 'hover:bg-[var(--surface-container-low)] dark:hover:bg-[var(--surface-container-low)] text-[var(--foreground)] dark:text-[var(--surface-container-low)]'
                                   }`}
                                 >
                                   <div className="flex items-center gap-2.5 min-w-0">
                                     <IconComp
                                       className={`w-4 h-4 shrink-0 ${
-                                        isSelected ? 'text-white' : 'text-[#1E40AF] dark:text-[#38BDF8]'
+                                        isSelected ? 'text-white' : 'text-[var(--primary)] dark:text-[var(--primary)]'
                                       }`}
                                     />
                                     <div className={`truncate ${blockDir === 'rtl' ? 'text-right' : 'text-left'}`}>
@@ -3523,7 +3523,7 @@ export const PlateEditorView: React.FC<PlateEditorViewProps> = ({
                                       </div>
                                       <div
                                         className={`text-[11px] truncate ${
-                                          isSelected ? 'text-white/80' : 'text-[#64748B]'
+                                          isSelected ? 'text-white/80' : 'text-[var(--text-muted)]'
                                         }`}
                                       >
                                         {cmd.description}
@@ -3534,7 +3534,7 @@ export const PlateEditorView: React.FC<PlateEditorViewProps> = ({
                                     className={`text-[10px] px-1.5 py-0.5 rounded shrink-0 ${
                                       isSelected
                                         ? 'bg-white/20 text-white'
-                                        : 'bg-[#E2E8F0] dark:bg-[#1E293B] text-[#64748B]'
+                                        : 'bg-[var(--outline-variant)] dark:bg-[var(--outline-variant)] text-[var(--text-muted)]'
                                     }`}
                                     dir="ltr"
                                   >
@@ -3552,7 +3552,7 @@ export const PlateEditorView: React.FC<PlateEditorViewProps> = ({
                     {embedMenuState && embedMenuState.blockId === block.id && (
                       <div
                         dir="rtl"
-                        className="absolute left-0 top-full mt-1.5 z-50 w-80 rounded-xl border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#0B111E] shadow-2xl overflow-hidden font-sans-ui"
+                        className="absolute left-0 top-full mt-1.5 z-50 w-80 rounded-xl border border-[var(--outline-variant)] dark:border-[var(--outline-variant)] bg-[var(--surface-container-lowest)] dark:bg-[var(--surface-container-lowest)] shadow-2xl overflow-hidden font-sans-ui"
                       >
                         <div className="max-h-60 overflow-y-auto p-1.5 space-y-0.5">
                           <button
@@ -3572,8 +3572,8 @@ export const PlateEditorView: React.FC<PlateEditorViewProps> = ({
                             }}
                             className={`w-full text-right px-2.5 py-2 rounded-lg flex items-center gap-2.5 transition-colors ${
                               embedMenuState.selectedIndex === 0
-                                ? 'bg-[#1E40AF] text-white'
-                                : 'hover:bg-[#F1F5F9] dark:hover:bg-[#111A2E] text-[#1E40AF] dark:text-[#38BDF8]'
+                                ? 'bg-[var(--primary)] text-white'
+                                : 'hover:bg-[var(--surface-container-low)] dark:hover:bg-[var(--surface-container-low)] text-[var(--primary)] dark:text-[var(--primary)]'
                             }`}
                           >
                             <Upload className="w-4 h-4 shrink-0" />
@@ -3600,8 +3600,8 @@ export const PlateEditorView: React.FC<PlateEditorViewProps> = ({
                                 onClick={() => insertMediaEmbedIntoBlock(block.id, index, asset)}
                                 className={`w-full text-right px-2.5 py-1.5 rounded-lg flex items-center justify-between gap-2 transition-colors ${
                                   isSelected
-                                    ? 'bg-[#1E40AF] text-white'
-                                    : 'hover:bg-[#F1F5F9] dark:hover:bg-[#111A2E]'
+                                    ? 'bg-[var(--primary)] text-white'
+                                    : 'hover:bg-[var(--surface-container-low)] dark:hover:bg-[var(--surface-container-low)]'
                                 }`}
                               >
                                 <div className="flex items-center gap-2 min-w-0">
@@ -3616,7 +3616,7 @@ export const PlateEditorView: React.FC<PlateEditorViewProps> = ({
                                 </div>
                                 <span
                                   className={`text-[10px]  shrink-0 ${
-                                    isSelected ? 'text-white/80' : 'text-[#64748B]'
+                                    isSelected ? 'text-white/80' : 'text-[var(--text-muted)]'
                                   }`}
                                 >
                                   {formatBytes(asset.sizeBytes)}
@@ -3632,7 +3632,7 @@ export const PlateEditorView: React.FC<PlateEditorViewProps> = ({
                     {wikiMenuState && wikiMenuState.blockId === block.id && (
                       <div
                         dir="rtl"
-                        className="absolute left-0 top-full mt-1.5 z-50 w-80 rounded-xl border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#0B111E] shadow-2xl overflow-hidden font-sans-ui"
+                        className="absolute left-0 top-full mt-1.5 z-50 w-80 rounded-xl border border-[var(--outline-variant)] dark:border-[var(--outline-variant)] bg-[var(--surface-container-lowest)] dark:bg-[var(--surface-container-lowest)] shadow-2xl overflow-hidden font-sans-ui"
                       >
                         <div ref={wikiListRef} className="max-h-56 overflow-y-auto p-1.5 space-y-0.5 scroll-smooth">
                           {filteredWikiPosts.map((target, wIdx) => {
@@ -3653,8 +3653,8 @@ export const PlateEditorView: React.FC<PlateEditorViewProps> = ({
                                 onClick={() => insertWikiLinkIntoBlock(block.id, target)}
                                 className={`w-full text-right px-2.5 py-2 rounded-lg transition-colors ${
                                   isSelected
-                                    ? 'bg-[#1E40AF] text-white'
-                                    : 'hover:bg-[#F1F5F9] dark:hover:bg-[#111A2E]'
+                                    ? 'bg-[var(--primary)] text-white'
+                                    : 'hover:bg-[var(--surface-container-low)] dark:hover:bg-[var(--surface-container-low)]'
                                 }`}
                               >
                                 <div className="text-xs font-medium truncate">
@@ -3671,7 +3671,7 @@ export const PlateEditorView: React.FC<PlateEditorViewProps> = ({
                     {tagMenuState && tagMenuState.blockId === block.id && (
                       <div
                         dir="rtl"
-                        className="absolute left-0 top-full mt-1.5 z-50 w-64 rounded-xl border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#0B111E] shadow-2xl overflow-hidden font-sans-ui"
+                        className="absolute left-0 top-full mt-1.5 z-50 w-64 rounded-xl border border-[var(--outline-variant)] dark:border-[var(--outline-variant)] bg-[var(--surface-container-lowest)] dark:bg-[var(--surface-container-lowest)] shadow-2xl overflow-hidden font-sans-ui"
                       >
                         <div ref={tagListRef} className="max-h-48 overflow-y-auto p-1 space-y-0.5 scroll-smooth">
                           {filteredTags.map((tagItem, tIdx) => {
@@ -3692,8 +3692,8 @@ export const PlateEditorView: React.FC<PlateEditorViewProps> = ({
                                 onClick={() => insertHashtagIntoBlock(block.id, tagItem.name)}
                                 className={`w-full text-right px-2.5 py-1.5 rounded-lg flex items-center gap-2 text-xs ${
                                   isSelected
-                                    ? 'bg-[#1E40AF] text-white'
-                                    : 'hover:bg-[#F1F5F9] dark:hover:bg-[#111A2E]'
+                                    ? 'bg-[var(--primary)] text-white'
+                                    : 'hover:bg-[var(--surface-container-low)] dark:hover:bg-[var(--surface-container-low)]'
                                 }`}
                               >
                                 <Hash className="w-3 h-3 shrink-0" />
@@ -3706,7 +3706,7 @@ export const PlateEditorView: React.FC<PlateEditorViewProps> = ({
                               type="button"
                               onMouseDown={(e) => e.preventDefault()}
                               onClick={() => insertHashtagIntoBlock(block.id, tagMenuState.query)}
-                              className="w-full text-right px-2.5 py-1.5 rounded-lg bg-[#1E40AF] text-white text-xs flex items-center gap-2"
+                              className="w-full text-right px-2.5 py-1.5 rounded-lg bg-[var(--primary)] text-white text-xs flex items-center gap-2"
                             >
                               <Plus className="w-3 h-3" />
                               <span>#{tagMenuState.query}</span>
@@ -3720,7 +3720,7 @@ export const PlateEditorView: React.FC<PlateEditorViewProps> = ({
                     {calloutMenuState && calloutMenuState.blockId === block.id && (
                       <div
                         dir="rtl"
-                        className="absolute left-0 top-full mt-1.5 z-50 w-72 rounded-xl border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#0B111E] shadow-2xl overflow-hidden font-sans-ui"
+                        className="absolute left-0 top-full mt-1.5 z-50 w-72 rounded-xl border border-[var(--outline-variant)] dark:border-[var(--outline-variant)] bg-[var(--surface-container-lowest)] dark:bg-[var(--surface-container-lowest)] shadow-2xl overflow-hidden font-sans-ui"
                       >
                         <div ref={calloutListRef} className="max-h-56 overflow-y-auto p-1 space-y-0.5 scroll-smooth">
                           {filteredCalloutVariants.map((c, cIdx) => {
@@ -3750,8 +3750,8 @@ export const PlateEditorView: React.FC<PlateEditorViewProps> = ({
                                 }}
                                 className={`w-full text-right px-2.5 py-1.5 rounded-lg flex items-center justify-between text-xs ${
                                   isSelected
-                                    ? 'bg-[#1E40AF] text-white'
-                                    : 'hover:bg-[#F1F5F9] dark:hover:bg-[#111A2E]'
+                                    ? 'bg-[var(--primary)] text-white'
+                                    : 'hover:bg-[var(--surface-container-low)] dark:hover:bg-[var(--surface-container-low)]'
                                 }`}
                               >
                                 <span className=" font-semibold" dir="ltr">
@@ -3759,7 +3759,7 @@ export const PlateEditorView: React.FC<PlateEditorViewProps> = ({
                                 </span>
                                 <span
                                   className={`text-[11px] truncate ml-2 ${
-                                    isSelected ? 'text-white/80' : 'text-[#64748B]'
+                                    isSelected ? 'text-white/80' : 'text-[var(--text-muted)]'
                                   }`}
                                 >
                                   {c.description}
@@ -3790,7 +3790,7 @@ export const PlateEditorView: React.FC<PlateEditorViewProps> = ({
                       setTimeout(() => focusBlock(newId, 'start'), 10);
                     }
                   }}
-                  className="h-20 cursor-text flex items-start pt-4 text-xs text-[#64748B]/50 hover:text-[#64748B] transition-colors font-sans-ui select-none"
+                  className="h-20 cursor-text flex items-start pt-4 text-xs text-[var(--text-muted)]/50 hover:text-[var(--text-muted)] transition-colors font-sans-ui select-none"
                 >
                   <span>{t('plate.placeholder.block')}</span>
                 </div>
@@ -3799,9 +3799,9 @@ export const PlateEditorView: React.FC<PlateEditorViewProps> = ({
               {/* 8. OPTIONAL RESOURCES & REFERENCES FOOTER */}
               <div
                 dir={direction === 'RTL' ? 'rtl' : 'ltr'}
-                className="mt-8 pt-6 border-t border-[#E2E8F0] dark:border-[#1E293B] font-sans-ui space-y-2"
+                className="mt-8 pt-6 border-t border-[var(--outline-variant)] dark:border-[var(--outline-variant)] font-sans-ui space-y-2"
               >
-                <div className="flex items-center justify-between text-xs text-[#64748B]">
+                <div className="flex items-center justify-between text-xs text-[var(--text-muted)]">
                   <span className="font-semibold uppercase tracking-wider text-[11px] ">
                     {t('reader.resources_heading')}
                   </span>
@@ -3818,17 +3818,17 @@ export const PlateEditorView: React.FC<PlateEditorViewProps> = ({
                   }
                   onKeyDown={() => {}}
                   placeholder={t('plate.placeholder.resources')}
-                  className="w-full p-3 rounded-xl border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F1F5F9]/50 dark:bg-[#111A2E]/60 text-xs  text-[#1E293B] dark:text-[#E2E8F0] placeholder:text-[#64748B]/50"
+                  className="w-full p-3 rounded-xl border border-[var(--outline-variant)] dark:border-[var(--outline-variant)] bg-[var(--surface-container-low)]/50 dark:bg-[var(--surface-container-low)]/60 text-xs  text-[var(--outline-variant)] dark:text-[var(--outline-variant)] placeholder:text-[var(--text-muted)]/50"
                 />
                 {fields.resources && (
-                  <div className="pt-1 text-xs text-[#475569] dark:text-[#94A3B8] space-y-1">
+                  <div className="pt-1 text-xs text-[var(--text-secondary)] dark:text-[var(--text-secondary)] space-y-1">
                     {String(fields.resources)
                       .split(/\n|[·•]/)
                       .map((r) => r.trim())
                       .filter(Boolean)
                       .map((item, rIdx) => (
                         <div key={rIdx} className="flex items-start gap-2">
-                          <span className="text-[#1E40AF] dark:text-[#38BDF8] ">
+                          <span className="text-[var(--primary)] dark:text-[var(--primary)] ">
                             [{toPersianDigits(rIdx + 1)}]
                           </span>
                           <span>
@@ -3900,10 +3900,10 @@ export const PlateEditorView: React.FC<PlateEditorViewProps> = ({
               showEmptyState={true}
             />
 
-            <div className="mt-10 pt-8 border-t border-[#E2E8F0] dark:border-[#1E293B]">
+            <div className="mt-10 pt-8 border-t border-[var(--outline-variant)] dark:border-[var(--outline-variant)]">
               <Suspense
                 fallback={
-                  <div className="h-[340px] rounded-xl border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F1F5F9]/60 dark:bg-[#111A2E]/60 flex items-center justify-center text-xs text-[#64748B]">
+                  <div className="h-[340px] rounded-xl border border-[var(--outline-variant)] dark:border-[var(--outline-variant)] bg-[var(--surface-container-low)]/60 dark:bg-[var(--surface-container-low)]/60 flex items-center justify-center text-xs text-[var(--text-muted)]">
                     {t('common.loading')}
                   </div>
                 }

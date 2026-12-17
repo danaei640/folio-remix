@@ -36,7 +36,7 @@ function renderFormattedSnippet(snippet: string): React.ReactNode {
     parts.push(
       <span
         key={`wl-${keyIdx++}`}
-        className="text-[#1E40AF] dark:text-[#38BDF8] font-medium"
+        className="text-[var(--primary)] dark:text-[var(--primary)] font-medium"
       >
         {label}
       </span>
@@ -111,10 +111,10 @@ export const BacklinksPanel: React.FC<BacklinksPanelProps> = ({
                     className="w-full text-right group space-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-md cursor-pointer"
                   >
                     <div className="flex items-start justify-between gap-2">
-                      <span className="text-sm font-serif-display font-bold text-foreground group-hover:text-[#1E40AF] dark:group-hover:text-[#38BDF8] transition-colors leading-snug">
+                      <span className="text-sm font-serif-display font-bold text-foreground group-hover:text-[var(--primary)] dark:group-hover:text-[var(--primary)] transition-colors leading-snug">
                         {item.sourcePost.title}
                       </span>
-                      <ArrowUpLeft className="w-3.5 h-3.5 text-muted-foreground group-hover:text-[#1E40AF] dark:group-hover:text-[#38BDF8] shrink-0 mt-0.5 transition-colors" />
+                      <ArrowUpLeft className="w-3.5 h-3.5 text-muted-foreground group-hover:text-[var(--primary)] dark:group-hover:text-[var(--primary)] shrink-0 mt-0.5 transition-colors" />
                     </div>
                     <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-muted-foreground tabular-nums">
                       <span>
@@ -184,7 +184,7 @@ export const BacklinksPanel: React.FC<BacklinksPanelProps> = ({
                       className="w-full text-right group flex items-center justify-between gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-md cursor-pointer"
                     >
                       <div className="min-w-0">
-                        <div className="text-sm font-medium text-foreground group-hover:text-[#1E40AF] dark:group-hover:text-[#38BDF8] transition-colors truncate">
+                        <div className="text-sm font-medium text-foreground group-hover:text-[var(--primary)] dark:group-hover:text-[var(--primary)] transition-colors truncate">
                           {link.resolvedPost.title}
                         </div>
                         {link.displayLabel !== link.resolvedPost.title && (
@@ -193,7 +193,7 @@ export const BacklinksPanel: React.FC<BacklinksPanelProps> = ({
                           </div>
                         )}
                       </div>
-                      <Link2 className="w-3.5 h-3.5 text-[#1E40AF] dark:text-[#38BDF8] shrink-0" />
+                      <Link2 className="w-3.5 h-3.5 text-[var(--primary)] dark:text-[var(--primary)] shrink-0" />
                     </button>
                   ) : (
                     <div className="flex items-center justify-between gap-2 text-xs text-muted-foreground">

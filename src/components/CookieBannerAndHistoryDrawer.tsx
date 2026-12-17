@@ -104,7 +104,7 @@ export const PersistentCookieBanner: React.FC<PersistentCookieBannerProps> = ({
       >
         <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
           <div className="flex items-start sm:items-center gap-3 min-w-0">
-            <div className="w-8 h-8 rounded-lg border border-[#1E40AF]/20 bg-[#1E40AF]/8 text-[#1E40AF] dark:text-[#38BDF8] flex items-center justify-center shrink-0 mt-0.5 sm:mt-0">
+            <div className="w-8 h-8 rounded-lg border border-[var(--primary)]/20 bg-[var(--primary)]/8 text-[var(--primary)] dark:text-[var(--primary)] flex items-center justify-center shrink-0 mt-0.5 sm:mt-0">
               <Cookie className="w-4 h-4" />
             </div>
             <div className="space-y-0.5 min-w-0">
@@ -232,7 +232,7 @@ export const ReaderAccountMergeModal: React.FC<ReaderAccountMergeModalProps> = (
     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
       <DialogContent className="max-w-lg p-0">
         <DialogHeader>
-          <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#1E40AF] dark:text-[#38BDF8]">
+          <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[var(--primary)] dark:text-[var(--primary)]">
             <Link2 className="w-3.5 h-3.5" />
             <span>{t('drawer.account.guest_title')}</span>
           </div>
@@ -248,8 +248,8 @@ export const ReaderAccountMergeModal: React.FC<ReaderAccountMergeModalProps> = (
 
         <div className="p-5 space-y-4 max-h-[78vh] overflow-y-auto">
           {pendingLikePost && (
-            <div className="p-3.5 rounded-lg border border-[#1E40AF]/25 bg-[#1E40AF]/6 dark:bg-[#38BDF8]/10 flex items-start gap-3">
-              <Heart className="w-4 h-4 text-[#1E40AF] dark:text-[#38BDF8] fill-current shrink-0 mt-0.5" />
+            <div className="p-3.5 rounded-lg border border-[var(--primary)]/25 bg-[var(--primary)]/6 dark:bg-[var(--primary)]/10 flex items-start gap-3">
+              <Heart className="w-4 h-4 text-[var(--primary)] dark:text-[var(--primary)] fill-current shrink-0 mt-0.5" />
               <div className="text-xs font-semibold text-foreground">
                 {toPersianDigits(pendingLikePost.title)}
               </div>
@@ -257,8 +257,8 @@ export const ReaderAccountMergeModal: React.FC<ReaderAccountMergeModalProps> = (
           )}
 
           {pendingReadLaterPost && (
-            <div className="p-3.5 rounded-lg border border-[#CA8A04]/30 bg-[#CA8A04]/8 flex items-start gap-3">
-              <Bookmark className="w-4 h-4 text-[#CA8A04] dark:text-[#FACC15] fill-current shrink-0 mt-0.5" />
+            <div className="p-3.5 rounded-lg border border-[var(--tertiary)]/30 bg-[var(--tertiary)]/8 flex items-start gap-3">
+              <Bookmark className="w-4 h-4 text-[var(--tertiary)] dark:text-[var(--on-tertiary-container)] fill-current shrink-0 mt-0.5" />
               <div className="text-xs font-semibold text-foreground">
                 {toPersianDigits(pendingReadLaterPost.title)}
               </div>
@@ -279,7 +279,7 @@ export const ReaderAccountMergeModal: React.FC<ReaderAccountMergeModalProps> = (
                 <div className="text-[10px] text-muted-foreground">{t('drawer.stat.read')}</div>
               </div>
               <div className="p-2 rounded-md bg-card border border-border">
-                <div className="font-bold text-[#1E40AF] dark:text-[#38BDF8] tabular-nums">
+                <div className="font-bold text-[var(--primary)] dark:text-[var(--primary)] tabular-nums">
                   {toPersianDigits(notesCount)}
                 </div>
                 <div className="text-[10px] text-muted-foreground">{t('drawer.stat.notes')}</div>
@@ -321,7 +321,7 @@ export const ReaderAccountMergeModal: React.FC<ReaderAccountMergeModalProps> = (
           </Tabs>
 
           {errorMsg && (
-            <div className="p-3 rounded-lg border border-destructive/35 bg-destructive/10 text-destructive dark:text-[#F87171] text-xs">
+            <div className="p-3 rounded-lg border border-destructive/35 bg-destructive/10 text-destructive dark:text-[var(--error)] text-xs">
               {toPersianDigits(errorMsg)}
             </div>
           )}
@@ -529,7 +529,7 @@ export const ReaderHistoryDrawer: React.FC<ReaderHistoryDrawerProps> = ({
         <div className="border-b border-border bg-surface/90 shrink-0">
           <SheetHeader className="border-b-0 bg-transparent pb-2">
             <div className="flex items-center gap-2">
-              <BookOpen className="w-4 h-4 text-[#1E40AF] dark:text-[#38BDF8]" />
+              <BookOpen className="w-4 h-4 text-[var(--primary)] dark:text-[var(--primary)]" />
               <SheetTitle>{t('drawer.title')}</SheetTitle>
             </div>
             <SheetDescription>{t('drawer.subtitle')}</SheetDescription>
@@ -539,7 +539,7 @@ export const ReaderHistoryDrawer: React.FC<ReaderHistoryDrawerProps> = ({
             {/* Account Sync Banner */}
             <div className="p-3 rounded-lg border border-border bg-card flex items-center justify-between gap-2 text-xs">
               {linkedDisplayName ? (
-                <div className="flex items-center gap-1.5 text-[11px] text-[#1E40AF] dark:text-[#38BDF8] font-medium">
+                <div className="flex items-center gap-1.5 text-[11px] text-[var(--primary)] dark:text-[var(--primary)] font-medium">
                   <Link2 className="w-3.5 h-3.5 shrink-0" />
                   <span>
                     {t('drawer.account.logged_in_as')}: <strong>{linkedDisplayName}</strong>
@@ -574,13 +574,13 @@ export const ReaderHistoryDrawer: React.FC<ReaderHistoryDrawerProps> = ({
                 <div className="text-[10px] text-muted-foreground">{t('drawer.stat.read')}</div>
               </div>
               <div className="p-2 rounded-md border border-border bg-card">
-                <div className="text-sm font-bold text-[#1E40AF] dark:text-[#38BDF8] tabular-nums">
+                <div className="text-sm font-bold text-[var(--primary)] dark:text-[var(--primary)] tabular-nums">
                   {toPersianDigits(notesList.length)}
                 </div>
                 <div className="text-[10px] text-muted-foreground">{t('drawer.stat.notes')}</div>
               </div>
               <div className="p-2 rounded-md border border-border bg-card">
-                <div className="text-sm font-bold text-[#1E40AF] dark:text-[#38BDF8] tabular-nums">
+                <div className="text-sm font-bold text-[var(--primary)] dark:text-[var(--primary)] tabular-nums">
                   {toPersianDigits(likedItems.length)}
                 </div>
                 <div className="text-[10px] text-muted-foreground">{t('drawer.stat.liked')}</div>
@@ -625,7 +625,7 @@ export const ReaderHistoryDrawer: React.FC<ReaderHistoryDrawerProps> = ({
           {sortedAffinityTags.length > 0 && (
             <div className="space-y-2 pb-4 border-b border-border">
               <div className="text-xs font-semibold text-foreground flex items-center gap-1.5">
-                <Sparkles className="w-3.5 h-3.5 text-[#1E40AF] dark:text-[#38BDF8]" />
+                <Sparkles className="w-3.5 h-3.5 text-[var(--primary)] dark:text-[var(--primary)]" />
                 <span>{t('drawer.affinity.title')}</span>
               </div>
               <div className="flex flex-wrap items-center gap-1.5">
@@ -639,7 +639,7 @@ export const ReaderHistoryDrawer: React.FC<ReaderHistoryDrawerProps> = ({
                       onOpenTag(item.tag);
                     }}
                   >
-                    <Hash className="w-3 h-3 text-[#1E40AF] dark:text-[#38BDF8]" />
+                    <Hash className="w-3 h-3 text-[var(--primary)] dark:text-[var(--primary)]" />
                     <span>{item.tag}</span>
                   </Button>
                 ))}
@@ -664,7 +664,7 @@ export const ReaderHistoryDrawer: React.FC<ReaderHistoryDrawerProps> = ({
                   return (
                     <div
                       key={post.id}
-                      className="p-3.5 rounded-lg border border-border bg-card hover:border-[#1E40AF]/45 dark:hover:border-[#38BDF8]/45 transition-colors space-y-2"
+                      className="p-3.5 rounded-lg border border-border bg-card hover:border-[var(--primary)]/45 dark:hover:border-[var(--primary)]/45 transition-colors space-y-2"
                     >
                       <div className="flex items-start justify-between gap-2">
                         <button
@@ -673,7 +673,7 @@ export const ReaderHistoryDrawer: React.FC<ReaderHistoryDrawerProps> = ({
                             onClose();
                             onOpenPost(post.id, resumePct >= 5 && resumePct < 95);
                           }}
-                          className="text-right font-serif-display font-bold text-sm text-foreground hover:text-[#1E40AF] dark:hover:text-[#38BDF8] leading-snug cursor-pointer"
+                          className="text-right font-serif-display font-bold text-sm text-foreground hover:text-[var(--primary)] dark:hover:text-[var(--primary)] leading-snug cursor-pointer"
                         >
                           {toPersianDigits(post.title)}
                         </button>
@@ -712,7 +712,7 @@ export const ReaderHistoryDrawer: React.FC<ReaderHistoryDrawerProps> = ({
                       <div className="w-full h-1.5 rounded-full bg-surface-alt overflow-hidden">
                         <div
                           style={{ width: `${Math.max(5, entry.maxScrollPct)}%` }}
-                          className="h-full bg-[#1E40AF] dark:bg-[#38BDF8]"
+                          className="h-full bg-[var(--primary)] dark:bg-[var(--primary)]"
                         />
                       </div>
 
@@ -763,7 +763,7 @@ export const ReaderHistoryDrawer: React.FC<ReaderHistoryDrawerProps> = ({
                             onClose();
                             onOpenPost(post.id, resumePct >= 5 && resumePct < 95);
                           }}
-                          className="text-right font-serif-display font-bold text-sm text-foreground hover:text-[#1E40AF] dark:hover:text-[#38BDF8] leading-snug cursor-pointer"
+                          className="text-right font-serif-display font-bold text-sm text-foreground hover:text-[var(--primary)] dark:hover:text-[var(--primary)] leading-snug cursor-pointer"
                         >
                           {toPersianDigits(post.title)}
                         </button>
@@ -813,14 +813,14 @@ export const ReaderHistoryDrawer: React.FC<ReaderHistoryDrawerProps> = ({
               {notesList.length > 0 && (
                 <div className="flex items-center justify-between pb-2.5 border-b border-border">
                   <div className="flex items-center gap-1.5 text-xs font-semibold text-foreground">
-                    <Highlighter className="w-3.5 h-3.5 text-[#CA8A04] dark:text-[#EAB308]" />
+                    <Highlighter className="w-3.5 h-3.5 text-[var(--tertiary)] dark:text-[var(--tertiary)]" />
                     <span>{t('drawer.tab.notes', { count: notesList.length })}</span>
                   </div>
 
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
                       <Button variant="outline" size="xs">
-                        <MoreHorizontal className="w-3.5 h-3.5 text-[#1E40AF] dark:text-[#38BDF8]" />
+                        <MoreHorizontal className="w-3.5 h-3.5 text-[var(--primary)] dark:text-[var(--primary)]" />
                         <span>{t('reader.notes.export_dropdown')}</span>
                       </Button>
                     </DropdownMenuTrigger>
@@ -833,7 +833,7 @@ export const ReaderHistoryDrawer: React.FC<ReaderHistoryDrawerProps> = ({
                           })
                         }
                       >
-                        <Printer className="w-3.5 h-3.5 text-[#1E40AF] dark:text-[#38BDF8] shrink-0" />
+                        <Printer className="w-3.5 h-3.5 text-[var(--primary)] dark:text-[var(--primary)] shrink-0" />
                         <span>{t('reader.notes.export_pdf')}</span>
                       </DropdownMenuItem>
                       <DropdownMenuItem
@@ -844,7 +844,7 @@ export const ReaderHistoryDrawer: React.FC<ReaderHistoryDrawerProps> = ({
                           })
                         }
                       >
-                        <FileText className="w-3.5 h-3.5 text-[#CA8A04] dark:text-[#EAB308] shrink-0" />
+                        <FileText className="w-3.5 h-3.5 text-[var(--tertiary)] dark:text-[var(--tertiary)] shrink-0" />
                         <span>{t('reader.notes.export_markdown')}</span>
                       </DropdownMenuItem>
                     </DropdownMenuContent>
@@ -873,7 +873,7 @@ export const ReaderHistoryDrawer: React.FC<ReaderHistoryDrawerProps> = ({
                             onClose();
                             onOpenPost(note.postId);
                           }}
-                          className="text-right text-xs font-serif-display font-bold text-[#1E40AF] dark:text-[#38BDF8] hover:underline leading-snug cursor-pointer"
+                          className="text-right text-xs font-serif-display font-bold text-[var(--primary)] dark:text-[var(--primary)] hover:underline leading-snug cursor-pointer"
                         >
                           {toPersianDigits(
                             post?.title || note.postTitle || t('app.new_post.default_type')
@@ -926,7 +926,7 @@ export const ReaderHistoryDrawer: React.FC<ReaderHistoryDrawerProps> = ({
                                   })
                                 }
                               >
-                                <Printer className="w-3.5 h-3.5 text-[#1E40AF] dark:text-[#38BDF8] shrink-0" />
+                                <Printer className="w-3.5 h-3.5 text-[var(--primary)] dark:text-[var(--primary)] shrink-0" />
                                 <span>{t('reader.notes.export_single_pdf')}</span>
                               </DropdownMenuItem>
                               <DropdownMenuItem
@@ -940,7 +940,7 @@ export const ReaderHistoryDrawer: React.FC<ReaderHistoryDrawerProps> = ({
                                   })
                                 }
                               >
-                                <FileText className="w-3.5 h-3.5 text-[#CA8A04] dark:text-[#EAB308] shrink-0" />
+                                <FileText className="w-3.5 h-3.5 text-[var(--tertiary)] dark:text-[var(--tertiary)] shrink-0" />
                                 <span>{t('reader.notes.export_single_markdown')}</span>
                               </DropdownMenuItem>
                             </DropdownMenuContent>
@@ -948,7 +948,7 @@ export const ReaderHistoryDrawer: React.FC<ReaderHistoryDrawerProps> = ({
                         </div>
                       </div>
 
-                      <blockquote className="p-2.5 rounded-md border border-[#CA8A04]/25 bg-[#CA8A04]/10 text-xs text-foreground leading-relaxed">
+                      <blockquote className="p-2.5 rounded-md border border-[var(--tertiary)]/25 bg-[var(--tertiary)]/10 text-xs text-foreground leading-relaxed">
                         «{toPersianDigits(note.selectedText)}»
                       </blockquote>
 
@@ -981,7 +981,7 @@ export const ReaderHistoryDrawer: React.FC<ReaderHistoryDrawerProps> = ({
                         </div>
                       ) : note.noteText ? (
                         <div className="p-2.5 rounded-md bg-surface/70 border border-border text-xs text-text-secondary space-y-1">
-                          <div className="flex items-center gap-1 text-[10px] font-semibold text-[#1E40AF] dark:text-[#38BDF8]">
+                          <div className="flex items-center gap-1 text-[10px] font-semibold text-[var(--primary)] dark:text-[var(--primary)]">
                             <MessageSquareText className="w-3 h-3" />
                             <span>{t('reader.note.hover_label')}:</span>
                           </div>
@@ -997,7 +997,7 @@ export const ReaderHistoryDrawer: React.FC<ReaderHistoryDrawerProps> = ({
                             setEditingNoteId(note.id);
                             setEditingNoteText('');
                           }}
-                          className="text-muted-foreground hover:text-[#1E40AF] px-1"
+                          className="text-muted-foreground hover:text-[var(--primary)] px-1"
                         >
                           <MessageSquareText className="w-3 h-3" />
                           <span>+ {t('reader.selection.add_note')}</span>
@@ -1012,7 +1012,7 @@ export const ReaderHistoryDrawer: React.FC<ReaderHistoryDrawerProps> = ({
                             onClose();
                             onOpenPost(note.postId);
                           }}
-                          className="text-[#1E40AF] dark:text-[#38BDF8] font-medium inline-flex items-center gap-1 hover:underline cursor-pointer"
+                          className="text-[var(--primary)] dark:text-[var(--primary)] font-medium inline-flex items-center gap-1 hover:underline cursor-pointer"
                         >
                           <span>{t('posts.card.read_more')}</span>
                           <ArrowLeft className="w-3 h-3" />
@@ -1050,7 +1050,7 @@ export const ReaderHistoryDrawer: React.FC<ReaderHistoryDrawerProps> = ({
                           onClose();
                           onOpenPost(post.id);
                         }}
-                        className="text-right font-serif-display font-bold text-sm text-foreground hover:text-[#1E40AF] dark:hover:text-[#38BDF8] leading-snug cursor-pointer"
+                        className="text-right font-serif-display font-bold text-sm text-foreground hover:text-[var(--primary)] dark:hover:text-[var(--primary)] leading-snug cursor-pointer"
                       >
                         {toPersianDigits(post.title)}
                       </button>
@@ -1082,7 +1082,7 @@ export const ReaderHistoryDrawer: React.FC<ReaderHistoryDrawerProps> = ({
             {/* TAB 5: PREFERENCES (WITH SHADCN SWITCHES) */}
             <TabsContent value="preferences" className="space-y-4 mt-0">
               <div className="flex items-center gap-2 text-xs font-semibold text-foreground">
-                <Sliders className="w-3.5 h-3.5 text-[#1E40AF] dark:text-[#38BDF8]" />
+                <Sliders className="w-3.5 h-3.5 text-[var(--primary)] dark:text-[var(--primary)]" />
                 <span>{t('drawer.tab.settings')}</span>
               </div>
 

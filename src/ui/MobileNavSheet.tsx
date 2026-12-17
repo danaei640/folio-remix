@@ -31,7 +31,7 @@ export const MobileNavSheet: React.FC<MobileNavSheetProps> = ({ state, actions }
             }}
             className={`px-3 py-2.5 rounded-lg transition-colors ${
               route.pathname.startsWith('/posts')
-                ? 'bg-[#1E40AF]/10 text-[#1E40AF] dark:bg-[#38BDF8]/15 dark:text-[#38BDF8] font-semibold'
+                ? 'bg-[var(--primary)]/10 text-[var(--primary)] dark:bg-[var(--primary)]/15 dark:text-[var(--primary)] font-semibold'
                 : 'text-foreground hover:bg-surface-alt'
             }`}
           >
@@ -46,7 +46,7 @@ export const MobileNavSheet: React.FC<MobileNavSheetProps> = ({ state, actions }
             }}
             className={`px-3 py-2.5 rounded-lg transition-colors ${
               route.pathname.startsWith('/tags')
-                ? 'bg-[#1E40AF]/10 text-[#1E40AF] dark:bg-[#38BDF8]/15 dark:text-[#38BDF8] font-semibold'
+                ? 'bg-[var(--primary)]/10 text-[var(--primary)] dark:bg-[var(--primary)]/15 dark:text-[var(--primary)] font-semibold'
                 : 'text-foreground hover:bg-surface-alt'
             }`}
           >
@@ -72,7 +72,7 @@ export const MobileNavSheet: React.FC<MobileNavSheetProps> = ({ state, actions }
               }}
               className={`px-3 py-2.5 rounded-lg transition-colors ${
                 route.pathname.startsWith('/editor')
-                  ? 'bg-[#1E40AF]/10 text-[#1E40AF] dark:bg-[#38BDF8]/15 dark:text-[#38BDF8] font-semibold'
+                  ? 'bg-[var(--primary)]/10 text-[var(--primary)] dark:bg-[var(--primary)]/15 dark:text-[var(--primary)] font-semibold'
                   : 'text-foreground hover:bg-surface-alt'
               }`}
             >
@@ -89,7 +89,7 @@ export const MobileNavSheet: React.FC<MobileNavSheetProps> = ({ state, actions }
               }}
               className={`px-3 py-2.5 rounded-lg transition-colors ${
                 route.pathname.startsWith('/admin')
-                  ? 'bg-[#1E40AF]/10 text-[#1E40AF] dark:bg-[#38BDF8]/15 dark:text-[#38BDF8] font-semibold'
+                  ? 'bg-[var(--primary)]/10 text-[var(--primary)] dark:bg-[var(--primary)]/15 dark:text-[var(--primary)] font-semibold'
                   : 'text-foreground hover:bg-surface-alt'
               }`}
             >

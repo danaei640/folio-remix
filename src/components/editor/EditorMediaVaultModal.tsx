@@ -94,8 +94,8 @@ export const EditorMediaVaultModal: React.FC<EditorMediaVaultModalProps> = ({
                 }}
                 className={`group relative text-right rounded-xl overflow-hidden border cursor-pointer transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                   isSelected
-                    ? 'border-[#1E40AF] dark:border-[#38BDF8] ring-2 ring-[#1E40AF] dark:ring-[#38BDF8]'
-                    : 'border-border hover:border-[#1E40AF] dark:hover:border-[#38BDF8]'
+                    ? 'border-[var(--primary)] dark:border-[var(--primary)] ring-2 ring-[var(--primary)] dark:ring-[var(--primary)]'
+                    : 'border-border hover:border-[var(--primary)] dark:hover:border-[var(--primary)]'
                 }`}
               >
                 <div className="aspect-[4/3] bg-surface">
@@ -115,7 +115,7 @@ export const EditorMediaVaultModal: React.FC<EditorMediaVaultModalProps> = ({
                   </div>
                 </div>
                 {isSelected && (
-                  <div className="absolute top-2 right-2 w-6 h-6 rounded-full bg-[#1E40AF] text-white flex items-center justify-center">
+                  <div className="absolute top-2 right-2 w-6 h-6 rounded-full bg-[var(--primary)] text-white flex items-center justify-center">
                     <CheckCircle2 className="w-4 h-4" />
                   </div>
                 )}

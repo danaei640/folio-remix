@@ -14,7 +14,7 @@ export const SelectTrigger = React.forwardRef<
   <SelectPrimitive.Trigger
     ref={ref}
     className={cn(
-      'flex h-9 w-full items-center justify-between gap-2 rounded-lg border border-border bg-card px-3 py-1.5 text-xs font-sans-ui text-foreground shadow-2xs transition-colors hover:border-[#1E40AF]/45 dark:hover:border-[#38BDF8]/45 focus:outline-none focus:ring-2 focus:ring-ring/25 focus:border-ring disabled:cursor-not-allowed disabled:opacity-50 [&>span]:line-clamp-1 cursor-pointer',
+      'flex h-9 w-full items-center justify-between gap-2 rounded-lg border border-border bg-card px-3 py-1.5 text-xs font-sans-ui text-foreground shadow-2xs transition-colors hover:border-[var(--primary)]/45 dark:hover:border-[var(--primary)]/45 focus:outline-none focus:ring-2 focus:ring-ring/25 focus:border-ring disabled:cursor-not-allowed disabled:opacity-50 [&>span]:line-clamp-1 cursor-pointer',
       className
     )}
     {...props}
@@ -70,14 +70,14 @@ export const SelectItem = React.forwardRef<
   <SelectPrimitive.Item
     ref={ref}
     className={cn(
-      'relative flex w-full cursor-pointer select-none items-center rounded-md py-1.5 pr-3 pl-8 text-xs font-medium outline-none focus:bg-surface focus:text-[#1E40AF] dark:focus:text-[#38BDF8] data-[disabled]:pointer-events-none data-[disabled]:opacity-50',
+      'relative flex w-full cursor-pointer select-none items-center rounded-md py-1.5 pr-3 pl-8 text-xs font-medium outline-none focus:bg-surface focus:text-[var(--primary)] dark:focus:text-[var(--primary)] data-[disabled]:pointer-events-none data-[disabled]:opacity-50',
       className
     )}
     {...props}
   >
     <span className="absolute left-2 flex h-3.5 w-3.5 items-center justify-center">
       <SelectPrimitive.ItemIndicator>
-        <Check className="h-3.5 w-3.5 text-[#1E40AF] dark:text-[#38BDF8]" />
+        <Check className="h-3.5 w-3.5 text-[var(--primary)] dark:text-[var(--primary)]" />
       </SelectPrimitive.ItemIndicator>
     </span>
     <SelectPrimitive.ItemText>{children}</SelectPrimitive.ItemText>

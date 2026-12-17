@@ -437,9 +437,9 @@ export const ObsidianImportModal: React.FC<ObsidianImportModalProps> = ({
             <button
               type="button"
               onClick={() => folderInputRef.current?.click()}
-              className="flex flex-col items-start p-4 rounded-xl border border-dashed border-[#1E40AF]/40 dark:border-[#38BDF8]/40 bg-surface/70 hover:bg-surface transition-colors text-right cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="flex flex-col items-start p-4 rounded-xl border border-dashed border-[var(--primary)]/40 dark:border-[var(--primary)]/40 bg-surface/70 hover:bg-surface transition-colors text-right cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
-              <div className="flex items-center gap-2 text-xs font-semibold text-[#1E40AF] dark:text-[#38BDF8] mb-1">
+              <div className="flex items-center gap-2 text-xs font-semibold text-[var(--primary)] dark:text-[var(--primary)] mb-1">
                 <FolderUp className="w-4 h-4" />
                 <span>{t('obsidian.select_folder_btn')}</span>
               </div>
@@ -451,10 +451,10 @@ export const ObsidianImportModal: React.FC<ObsidianImportModalProps> = ({
             <button
               type="button"
               onClick={handleLoadSampleVault}
-              className="flex flex-col items-start p-4 rounded-xl border border-border bg-surface/70 hover:border-[#1E40AF] dark:hover:border-[#38BDF8] transition-colors text-right cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="flex flex-col items-start p-4 rounded-xl border border-border bg-surface/70 hover:border-[var(--primary)] dark:hover:border-[var(--primary)] transition-colors text-right cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <div className="flex items-center gap-2 text-xs font-semibold text-foreground mb-1">
-                <Sparkles className="w-4 h-4 text-[#CA8A04] dark:text-[#EAB308]" />
+                <Sparkles className="w-4 h-4 text-[var(--tertiary)] dark:text-[var(--tertiary)]" />
                 <span>{t('obsidian.load_sample_btn')}</span>
               </div>
               <p className="text-xs text-muted-foreground leading-relaxed">
@@ -467,7 +467,7 @@ export const ObsidianImportModal: React.FC<ObsidianImportModalProps> = ({
             <div className="rounded-xl border border-border bg-surface/60 p-4 space-y-3">
               <div className="flex items-center justify-between border-b border-border pb-2.5">
                 <div className="flex items-center gap-2 text-xs font-semibold text-foreground">
-                  <HardDrive className="w-3.5 h-3.5 text-[#1E40AF] dark:text-[#38BDF8]" />
+                  <HardDrive className="w-3.5 h-3.5 text-[var(--primary)] dark:text-[var(--primary)]" />
                   <span>{t('obsidian.folder_label', { name: folderName })}</span>
                 </div>
                 <div className="text-xs text-muted-foreground">
@@ -486,9 +486,9 @@ export const ObsidianImportModal: React.FC<ObsidianImportModalProps> = ({
                   >
                     <div className="flex items-center gap-2 truncate">
                       {file.isMarkdown ? (
-                        <FileText className="w-3.5 h-3.5 text-[#1E40AF] dark:text-[#38BDF8] shrink-0" />
+                        <FileText className="w-3.5 h-3.5 text-[var(--primary)] dark:text-[var(--primary)] shrink-0" />
                       ) : isVideoMedia(file.name, file.mimeType) ? (
-                        <Film className="w-3.5 h-3.5 text-[#1E40AF] dark:text-[#38BDF8] shrink-0" />
+                        <Film className="w-3.5 h-3.5 text-[var(--primary)] dark:text-[var(--primary)] shrink-0" />
                       ) : (
                         <ImageIcon className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400 shrink-0" />
                       )}
@@ -517,7 +517,7 @@ export const ObsidianImportModal: React.FC<ObsidianImportModalProps> = ({
           )}
 
           {error && (
-            <div className="p-3 rounded-lg border border-destructive/30 bg-destructive/10 text-xs text-destructive dark:text-[#F87171]">
+            <div className="p-3 rounded-lg border border-destructive/30 bg-destructive/10 text-xs text-destructive dark:text-[var(--error)]">
               {error}
             </div>
           )}

@@ -137,7 +137,7 @@ function highlightMatchedTerms(text: string, terms: string[]): React.ReactNode {
       return (
         <mark
           key={idx}
-          className="bg-[#1E40AF]/15 dark:bg-[#38BDF8]/25 text-[#1E40AF] dark:text-[#38BDF8] px-1 rounded font-semibold"
+          className="bg-[var(--primary)]/15 dark:bg-[var(--primary)]/25 text-[var(--primary)] px-1 rounded font-semibold"
         >
           {part}
         </mark>
@@ -188,13 +188,13 @@ export const GuestPostsIndexView: React.FC<GuestPostsIndexProps> = ({
   );
   const [dynamicFilters, setDynamicFilters] = useState<Record<string, string>>({});
   const [isFilterMenuOpen, setIsFilterMenuOpen] = useState<boolean>(false);
-  const [isDesktopLg, setIsDesktopLg] = useState<boolean>(() =>
-    typeof window !== 'undefined' ? window.matchMedia('(min-width: 1024px)').matches : true
+  const [isDesktopMd, setIsDesktopMd] = useState<boolean>(() =>
+    typeof window !== 'undefined' ? window.matchMedia('(min-width: 768px)').matches : true
   );
   useEffect(() => {
     if (typeof window === 'undefined') return;
-    const mq = window.matchMedia('(min-width: 1024px)');
-    const onChange = () => setIsDesktopLg(mq.matches);
+    const mq = window.matchMedia('(min-width: 768px)');
+    const onChange = () => setIsDesktopMd(mq.matches);
     onChange();
     mq.addEventListener('change', onChange);
     return () => mq.removeEventListener('change', onChange);
@@ -633,14 +633,14 @@ export const GuestPostsIndexView: React.FC<GuestPostsIndexProps> = ({
 
   const renderCollapsibleFilterMenuContent = (isSheetOrDrawer = false) => (
     <div className="flex flex-col h-full">
-      <div className="flex items-center justify-between gap-2 px-4 py-3.5 border-b border-[#E2E8F0] dark:border-[#1E293B] bg-[#F1F5F9]/90 dark:bg-[#111A2E]">
+      <div className="flex items-center justify-between gap-2 px-4 py-3.5 border-b border-[var(--outline-variant)] bg-[var(--surface-container-low)]/90">
         <div className="flex items-center gap-2">
-          <SlidersHorizontal className="w-4 h-4 text-[#1E40AF] dark:text-[#38BDF8]" />
-          <span className="text-xs font-serif-display font-bold text-[#0F172A] dark:text-[#F8FAFC]">
+          <SlidersHorizontal className="w-4 h-4 text-[var(--primary)]" />
+          <span className="text-xs font-serif-display font-bold text-[var(--foreground)]">
             {t('posts.filter.drawer_title')}
           </span>
           {activeFilterCount > 0 && (
-            <span className="px-1.5 py-0.5 rounded-full bg-[#1E40AF] text-white text-[10px]  font-semibold">
+            <span className="px-1.5 py-0.5 rounded-full bg-[var(--primary)] text-white text-[10px]  font-semibold">
               {toPersianDigits(activeFilterCount)}
             </span>
           )}
@@ -651,24 +651,26 @@ export const GuestPostsIndexView: React.FC<GuestPostsIndexProps> = ({
             <button
               type="button"
               onClick={resetAllFilters}
-              className="px-2 py-1 rounded text-[11px] font-medium text-[#1E40AF] dark:text-[#38BDF8] hover:bg-[#1E40AF]/10 transition-colors"
+              className="px-2 py-1 rounded text-[11px] font-medium text-[var(--primary)] hover:bg-[var(--primary)]/10 transition-colors"
             >
               {t('common.clear_all')}
             </button>
           )}
-          <button
-            type="button"
-            onClick={() => setIsFilterMenuOpen(false)}
-            title={t('posts.filter.close_tooltip')}
-            className="p-1 rounded-md text-[#64748B] hover:text-[#0F172A] dark:hover:text-white hover:bg-[#E2E8F0] dark:hover:bg-[#1E293B] transition-colors"
-          >
-            <X className="w-4 h-4" />
-          </button>
+          {isSheetOrDrawer && (
+            <button
+              type="button"
+              onClick={() => setIsFilterMenuOpen(false)}
+              title={t('posts.filter.close_tooltip')}
+              className="p-1 rounded-md text-[var(--text-muted)] hover:text-[var(--foreground)] dark:hover:text-white hover:bg-[var(--outline-variant)] dark:hover:bg-[var(--outline-variant)] transition-colors"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          )}
         </div>
       </div>
 
       <div
-        className={`divide-y divide-[#E2E8F0] dark:divide-[#1E293B] overflow-y-auto ${
+        className={`divide-y divide-[var(--outline-variant)] dark:divide-[var(--outline-variant)] overflow-y-auto ${
           isSheetOrDrawer ? 'max-h-[65vh] md:max-h-[calc(100vh-70px)]' : ''
         }`}
       >
@@ -677,16 +679,16 @@ export const GuestPostsIndexView: React.FC<GuestPostsIndexProps> = ({
           <button
             type="button"
             onClick={() => toggleFilterAccordionSection('sort')}
-            className="w-full flex items-center justify-between text-right text-xs font-semibold text-[#0F172A] dark:text-[#F8FAFC]"
+            className="w-full flex items-center justify-between text-right text-xs font-semibold text-[var(--foreground)]"
           >
             <span className="flex items-center gap-1.5">
               <span>{t('posts.filter.sort_heading')}</span>
               {sortBy !== 'NEWEST' && (
-                <span className="w-2 h-2 rounded-full bg-[#1E40AF]" />
+                <span className="w-2 h-2 rounded-full bg-[var(--primary)]" />
               )}
             </span>
             <ChevronDown
-              className={`w-4 h-4 text-[#64748B] transition-transform ${
+              className={`w-4 h-4 text-[var(--text-muted)] transition-transform ${
                 openFilterSections.sort ? 'rotate-180' : ''
               }`}
             />
@@ -708,8 +710,8 @@ export const GuestPostsIndexView: React.FC<GuestPostsIndexProps> = ({
                   onClick={() => setSortBy(opt.id)}
                   className={`w-full text-right px-3 py-1.5 rounded-md text-xs transition-colors flex items-center justify-between ${
                     sortBy === opt.id
-                      ? 'bg-[#1E40AF] text-white font-semibold'
-                      : 'bg-[#F8FAFC] dark:bg-[#0B111E] text-[#475569] dark:text-[#94A3B8] hover:bg-[#E2E8F0] dark:hover:bg-[#1E293B]'
+                      ? 'bg-[var(--primary)] text-white font-semibold'
+                      : 'bg-[var(--surface-container-lowest)] text-[var(--text-secondary)] hover:bg-[var(--outline-variant)] dark:hover:bg-[var(--outline-variant)]'
                   }`}
                 >
                   <span>{opt.label}</span>
@@ -725,18 +727,18 @@ export const GuestPostsIndexView: React.FC<GuestPostsIndexProps> = ({
           <button
             type="button"
             onClick={() => toggleFilterAccordionSection('type')}
-            className="w-full flex items-center justify-between text-right text-xs font-semibold text-[#0F172A] dark:text-[#F8FAFC]"
+            className="w-full flex items-center justify-between text-right text-xs font-semibold text-[var(--foreground)]"
           >
             <span className="flex items-center gap-1.5">
               <span>{t('posts.filter.type_heading')}</span>
               {selectedType !== 'ALL' && (
-                <span className="px-1.5 py-0.2 rounded bg-[#1E40AF]/15 text-[#1E40AF] dark:text-[#38BDF8] text-[10px]">
+                <span className="px-1.5 py-0.2 rounded bg-[var(--primary)]/15 text-[var(--primary)] text-[10px]">
                   {selectedType}
                 </span>
               )}
             </span>
             <ChevronDown
-              className={`w-4 h-4 text-[#64748B] transition-transform ${
+              className={`w-4 h-4 text-[var(--text-muted)] transition-transform ${
                 openFilterSections.type ? 'rotate-180' : ''
               }`}
             />
@@ -749,8 +751,8 @@ export const GuestPostsIndexView: React.FC<GuestPostsIndexProps> = ({
                 onClick={() => setSelectedType('ALL')}
                 className={`px-2.5 py-1 rounded-md text-xs transition-colors ${
                   selectedType === 'ALL'
-                    ? 'bg-[#1E40AF] text-white font-semibold'
-                    : 'bg-[#F8FAFC] dark:bg-[#0B111E] border border-[#E2E8F0] dark:border-[#1E293B] text-[#475569] dark:text-[#94A3B8]'
+                    ? 'bg-[var(--primary)] text-white font-semibold'
+                    : 'bg-[var(--surface-container-lowest)] border border-[var(--outline-variant)] text-[var(--text-secondary)]'
                 }`}
               >
                 {t('posts.filter.all_types', { count: facets?.total ?? 0 })}
@@ -764,8 +766,8 @@ export const GuestPostsIndexView: React.FC<GuestPostsIndexProps> = ({
                   }
                   className={`px-2.5 py-1 rounded-md text-xs transition-colors ${
                     selectedType === tp.name
-                      ? 'bg-[#1E40AF] text-white font-semibold'
-                      : 'bg-[#F8FAFC] dark:bg-[#0B111E] border border-[#E2E8F0] dark:border-[#1E293B] text-[#475569] dark:text-[#94A3B8] hover:border-[#1E40AF]'
+                      ? 'bg-[var(--primary)] text-white font-semibold'
+                      : 'bg-[var(--surface-container-lowest)] border border-[var(--outline-variant)] text-[var(--text-secondary)] hover:border-[var(--primary)]'
                   }`}
                 >
                   {tp.name} ({toPersianDigits(tp.count)})
@@ -780,18 +782,18 @@ export const GuestPostsIndexView: React.FC<GuestPostsIndexProps> = ({
           <button
             type="button"
             onClick={() => toggleFilterAccordionSection('tags')}
-            className="w-full flex items-center justify-between text-right text-xs font-semibold text-[#0F172A] dark:text-[#F8FAFC]"
+            className="w-full flex items-center justify-between text-right text-xs font-semibold text-[var(--foreground)]"
           >
             <span className="flex items-center gap-1.5">
               <span>{t('posts.filter.tags_heading')}</span>
               {selectedTag !== 'ALL' && (
-                <span className="px-1.5 py-0.2 rounded bg-[#1E40AF]/15 text-[#1E40AF] dark:text-[#38BDF8] text-[10px] ">
+                <span className="px-1.5 py-0.2 rounded bg-[var(--primary)]/15 text-[var(--primary)] text-[10px] ">
                   #{selectedTag}
                 </span>
               )}
             </span>
             <ChevronDown
-              className={`w-4 h-4 text-[#64748B] transition-transform ${
+              className={`w-4 h-4 text-[var(--text-muted)] transition-transform ${
                 openFilterSections.tags ? 'rotate-180' : ''
               }`}
             />
@@ -804,8 +806,8 @@ export const GuestPostsIndexView: React.FC<GuestPostsIndexProps> = ({
                 onClick={() => setSelectedTag('ALL')}
                 className={`px-2.5 py-1 rounded-md text-xs transition-colors ${
                   selectedTag === 'ALL'
-                    ? 'bg-[#0F172A] dark:bg-[#F8FAFC] text-white dark:text-[#0F172A] font-semibold'
-                    : 'bg-[#F8FAFC] dark:bg-[#0B111E] border border-[#E2E8F0] dark:border-[#1E293B] text-[#475569] dark:text-[#94A3B8]'
+                    ? 'bg-[var(--foreground)] text-white font-semibold'
+                    : 'bg-[var(--surface-container-lowest)] border border-[var(--outline-variant)] text-[var(--text-secondary)]'
                 }`}
               >
                 {t('posts.filter.all_tags')}
@@ -819,8 +821,8 @@ export const GuestPostsIndexView: React.FC<GuestPostsIndexProps> = ({
                   }
                   className={`px-2.5 py-1 rounded-md text-xs  transition-colors ${
                     selectedTag === tg.name
-                      ? 'bg-[#0F172A] dark:bg-[#F8FAFC] text-white dark:text-[#0F172A] font-semibold'
-                      : 'bg-[#F8FAFC] dark:bg-[#0B111E] border border-[#E2E8F0] dark:border-[#1E293B] text-[#475569] dark:text-[#94A3B8] hover:border-[#1E40AF]'
+                      ? 'bg-[var(--foreground)] text-white font-semibold'
+                      : 'bg-[var(--surface-container-lowest)] border border-[var(--outline-variant)] text-[var(--text-secondary)] hover:border-[var(--primary)]'
                   }`}
                 >
                   #{tg.name} ({toPersianDigits(tg.count)})
@@ -835,18 +837,18 @@ export const GuestPostsIndexView: React.FC<GuestPostsIndexProps> = ({
           <button
             type="button"
             onClick={() => toggleFilterAccordionSection('fields')}
-            className="w-full flex items-center justify-between text-right text-xs font-semibold text-[#0F172A] dark:text-[#F8FAFC]"
+            className="w-full flex items-center justify-between text-right text-xs font-semibold text-[var(--foreground)]"
           >
             <span className="flex items-center gap-1.5">
               <span>{t('posts.filter.fields_heading')}</span>
               {dynamicFilterActiveCount > 0 && (
-                <span className="px-1.5 py-0.2 rounded-full bg-[#1E40AF] text-white text-[10px] ">
+                <span className="px-1.5 py-0.2 rounded-full bg-[var(--primary)] text-white text-[10px] ">
                   {toPersianDigits(dynamicFilterActiveCount)}
                 </span>
               )}
             </span>
             <ChevronDown
-              className={`w-4 h-4 text-[#64748B] transition-transform ${
+              className={`w-4 h-4 text-[var(--text-muted)] transition-transform ${
                 openFilterSections.fields ? 'rotate-180' : ''
               }`}
             />
@@ -859,7 +861,7 @@ export const GuestPostsIndexView: React.FC<GuestPostsIndexProps> = ({
 
                 return (
                   <div key={fieldDef.id} className="space-y-1">
-                    <label className="block text-[11px] font-medium text-[#64748B] dark:text-[#94A3B8]">
+                    <label className="block text-[11px] font-medium text-[var(--text-muted)]">
                       {fieldDef.label}
                     </label>
                     {distinctValues.length > 0 && distinctValues.length <= 8 ? (
@@ -913,88 +915,90 @@ export const GuestPostsIndexView: React.FC<GuestPostsIndexProps> = ({
   );
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 sm:py-6">
-      <div
-        className={`${
-          isFilterMenuOpen && !isHeroSearchActive
-            ? 'lg:flex lg:items-start lg:gap-7'
-            : ''
-        }`}
+    <>
+      {/* ==========================================================================
+          FULL-BLEED NOCTURNE ARCHIVE HERO (Stitch index screen)
+          Coordinated mesh-gradient atmosphere, dominant search box, quick-find
+          tag chips and live archival counters.
+         ========================================================================== */}
+      <section
+        aria-label={t('posts.hero.aria_label')}
+        className="relative w-full overflow-hidden"
       >
-        <div className="flex-1 min-w-0 space-y-6">
-          {/* ==========================================================================
-              SECTIONS 1 & 2 OF FIRST SCROLL:
-              Compact Editorial Hero Banner + Logical Search Box
-             ========================================================================== */}
-          <section className="relative overflow-hidden rounded-2xl border border-[#CBD5E1] dark:border-[#1E293B] bg-[#F1F5F9] dark:bg-[#111A2E] px-5 py-6 sm:px-8 sm:py-7 shadow-xs">
-            {/* Theme-aware Hero Background Artwork */}
-            <img
-              src="/hero-image-light.webp"
-              alt=""
-              aria-hidden="true"
-              decoding="async"
-              fetchPriority="high"
-              className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-70 select-none dark:hidden"
-            />
-            <img
-              src="/hero-image-dark.webp"
-              alt=""
-              aria-hidden="true"
-              decoding="async"
-              fetchPriority="high"
-              className="pointer-events-none absolute inset-0 hidden h-full w-full object-cover object-center opacity-65 select-none dark:block"
-            />
+        {/* Base layer: theme-aware hero artwork */}
+        <img
+          src="/hero-image-light.webp"
+          alt=""
+          aria-hidden="true"
+          decoding="async"
+          fetchPriority="high"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center select-none dark:hidden"
+        />
+        <img
+          src="/hero-image-dark.webp"
+          alt=""
+          aria-hidden="true"
+          decoding="async"
+          fetchPriority="high"
+          className="pointer-events-none absolute inset-0 hidden h-full w-full object-cover object-center select-none dark:block"
+        />
+        {/* Atmosphere layer: Nocturne mesh gradient tinted over the artwork */}
+        <div
+          aria-hidden="true"
+          className="hero-mesh-bg pointer-events-none absolute inset-0"
+        />
+        {/* Readability scrim + bottom fade into the page background */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-background/15"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-linear-to-b from-transparent to-background"
+        />
 
-            {/* Subtle Readability Scrim + Cool Persian Blue & Sky Blue Ambient Tint */}
+        <div className="relative z-10 mx-auto flex w-full max-w-4xl flex-col items-center gap-6 px-4 pt-10 pb-10 text-center sm:px-6 sm:pt-14 sm:pb-14">
+          {/* Title & Subtitle */}
+          <div className="flex flex-col items-center gap-2">
+            <div className="inline-flex items-center gap-2 text-[11px] uppercase tracking-wider text-[var(--primary)] font-sans-ui">
+              <Compass className="w-3.5 h-3.5" />
+              <span>{t('posts.hero.badge')}</span>
+            </div>
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif-display font-black text-foreground leading-tight text-balance">
+              {t('posts.hero.title')}
+            </h1>
+            <p className="max-w-prose text-xs sm:text-sm font-serif-prose text-[var(--text-secondary)] leading-relaxed text-pretty">
+              {t('posts.hero.subtitle')}
+            </p>
+          </div>
+
+          {/* Live Archival Counter Pills */}
+          <div className="flex items-center gap-2 font-sans-ui text-xs">
+            <div className="px-3 py-1.5 rounded-full border border-[var(--outline-variant)] bg-[var(--surface-container-lowest)]/80 backdrop-blur-sm">
+              <span className="font-bold text-foreground tabular-nums">
+                {toPersianDigits(facets?.total ?? archiveTotal)}
+              </span>{' '}
+              <span className="text-[var(--text-muted)]">
+                {t('posts.hero.stat_posts')}
+              </span>
+            </div>
+            <div className="px-3 py-1.5 rounded-full border border-[var(--outline-variant)] bg-[var(--surface-container-lowest)]/80 backdrop-blur-sm">
+              <span className="font-bold text-[var(--primary)] tabular-nums">
+                {toPersianDigits(facetTags.length)}
+              </span>{' '}
+              <span className="text-[var(--text-muted)]">
+                {t('posts.hero.stat_tags')}
+              </span>
+            </div>
+          </div>
+
+          {/* SECTION 2: Fluent All-Inside-Searchbox Logical Search Experience */}
+          <div className="w-full max-w-2xl space-y-2.5 text-right">
             <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-linear-to-b from-[#F1F5F9]/60 via-[#F1F5F9]/35 to-[#F1F5F9]/70 dark:from-[#111A2E]/65 dark:via-[#111A2E]/40 dark:to-[#111A2E]/75"
-            />
-
-            <div className="relative z-10 max-w-4xl mx-auto space-y-5">
-              {/* SECTION 1: Hero Identity & Quick Stats */}
-              <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-                <div className="space-y-1.5">
-                  <div className="inline-flex items-center gap-2 text-[11px]  uppercase tracking-wider text-[#1E40AF] dark:text-[#38BDF8] font-sans-ui">
-                    <Compass className="w-3.5 h-3.5" />
-                    <span>{t('posts.hero.badge')}</span>
-                  </div>
-                  <h1 className="text-2xl sm:text-3xl lg:text-4xl font-serif-display font-black text-[#0F172A] dark:text-[#F8FAFC] leading-tight">
-                    {t('posts.hero.title')}
-                  </h1>
-                  <p className="text-xs sm:text-sm font-serif-prose text-[#475569] dark:text-[#94A3B8] max-w-2xl leading-relaxed">
-                    {t('posts.hero.subtitle')}
-                  </p>
-                </div>
-
-                {/* Compact Live Archival Counter Pills */}
-                <div className="flex items-center gap-2 shrink-0 font-sans-ui text-xs">
-                  <div className="px-3 py-1.5 rounded-lg border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC]/85 dark:bg-[#0B111E]/85">
-                    <span className=" font-bold text-[#0F172A] dark:text-[#F8FAFC]">
-                      {toPersianDigits(facets?.total ?? archiveTotal)}
-                    </span>{' '}
-                    <span className="text-[#64748B] dark:text-[#94A3B8]">
-                      {t('posts.hero.stat_posts')}
-                    </span>
-                  </div>
-                  <div className="px-3 py-1.5 rounded-lg border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC]/85 dark:bg-[#0B111E]/85">
-                    <span className=" font-bold text-[#1E40AF] dark:text-[#38BDF8]">
-                      {toPersianDigits(facetTags.length)}
-                    </span>{' '}
-                    <span className="text-[#64748B] dark:text-[#94A3B8]">
-                      {t('posts.hero.stat_tags')}
-                    </span>
-                  </div>
-                </div>
-              </div>
-
-              {/* SECTION 2: Fluent All-Inside-Searchbox Logical Search Experience */}
-              <div className="space-y-2.5">
-                <div
-                  onClick={() => heroSearchInputRef.current?.focus()}
-                  className="cursor-text min-h-[52px] px-3.5 py-2 rounded-xl border-2 border-[#CBD5E1] dark:border-[#1E293B] focus-within:border-[#1E40AF] bg-[#F8FAFC] dark:bg-[#0B111E] shadow-sm transition-all flex flex-wrap items-center gap-1.5"
-                >
-                  <Search className="w-5 h-5 text-[#1E40AF] dark:text-[#38BDF8] shrink-0 ml-1" />
+              onClick={() => heroSearchInputRef.current?.focus()}
+              className="cursor-text min-h-14 px-4 py-2 rounded-2xl border border-[var(--outline-variant)] bg-[var(--surface-container-lowest)]/90 backdrop-blur-md focus-within:border-[var(--primary)] focus-within:ring-2 focus-within:ring-[var(--primary)]/20 shadow-sm transition-colors duration-150 flex flex-wrap items-center gap-1.5"
+            >
+              <Search className="w-5 h-5 text-[var(--primary)] shrink-0 ms-1" />
 
                   {/* Fluent Inline Searchbox: Search words retain normal search words style, only operators have badge-style */}
                   {inlineSearchSplit.committedClauses.map((clause, idx) => (
@@ -1010,8 +1014,8 @@ export const GuestPostsIndexView: React.FC<GuestPostsIndexProps> = ({
                           title={t('posts.search.toggle_operator_tooltip')}
                           className={`px-2 py-0.5 rounded-md text-xs font-sans-ui font-bold transition-colors whitespace-nowrap shrink-0 shadow-xs cursor-pointer ${
                             clause.joinWithPrev === 'OR'
-                              ? 'bg-[#0284C7]/15 text-[#0284C7] dark:bg-[#38BDF8]/20 dark:text-[#38BDF8] border border-[#0284C7]/30 hover:bg-[#0284C7]/25'
-                              : 'bg-[#1E40AF]/15 text-[#1E40AF] dark:text-[#38BDF8] border border-[#1E40AF]/30 hover:bg-[#1E40AF]/25'
+                              ? 'bg-[var(--primary-hover)]/15 text-[var(--primary-hover)] dark:bg-[var(--primary)]/20 border border-[var(--primary-hover)]/30 hover:bg-[var(--primary-hover)]/25'
+                              : 'bg-[var(--primary)]/15 text-[var(--primary)] border border-[var(--primary)]/30 hover:bg-[var(--primary)]/25'
                           }`}
                         >
                           {clause.joinWithPrev === 'OR'
@@ -1029,14 +1033,14 @@ export const GuestPostsIndexView: React.FC<GuestPostsIndexProps> = ({
                             handleToggleClauseNegation(idx);
                           }}
                           title={t('posts.search.op_not')}
-                          className="px-2 py-0.5 rounded-md text-xs font-sans-ui font-bold bg-[#DC2626]/15 text-[#DC2626] dark:text-[#F87171] border border-[#DC2626]/30 whitespace-nowrap shrink-0 shadow-xs cursor-pointer select-none hover:bg-[#DC2626]/25"
+                          className="px-2 py-0.5 rounded-md text-xs font-sans-ui font-bold bg-[var(--error)]/15 text-[var(--error)] dark:text-[var(--error)] border border-[var(--error)]/30 whitespace-nowrap shrink-0 shadow-xs cursor-pointer select-none hover:bg-[var(--error)]/25"
                         >
                           {t('posts.search.op_not')}
                         </button>
                       )}
 
                       {/* Search words keep normal search words style (NOT converted to badge-style) */}
-                      <span className="text-sm sm:text-base font-sans-ui text-[#0F172A] dark:text-[#F8FAFC] px-1 select-text">
+                      <span className="text-sm sm:text-base font-sans-ui text-[var(--foreground)] px-1 select-text">
                         {clause.isExact ? `«${clause.text}»` : clause.text}
                       </span>
                     </React.Fragment>
@@ -1053,8 +1057,8 @@ export const GuestPostsIndexView: React.FC<GuestPostsIndexProps> = ({
                       title={t('posts.search.toggle_operator_tooltip')}
                       className={`px-2 py-0.5 rounded-md text-xs font-sans-ui font-bold whitespace-nowrap shrink-0 border transition-colors shadow-xs cursor-pointer ${
                         inlineSearchSplit.trailingJoinOp === 'OR'
-                          ? 'bg-[#0284C7]/15 text-[#0284C7] dark:bg-[#38BDF8]/20 dark:text-[#38BDF8] border-[#0284C7]/30 hover:bg-[#0284C7]/25'
-                          : 'bg-[#1E40AF]/15 text-[#1E40AF] dark:text-[#38BDF8] border-[#1E40AF]/30 hover:bg-[#1E40AF]/25'
+                          ? 'bg-[var(--primary-hover)]/15 text-[var(--primary-hover)] dark:bg-[var(--primary)]/20 border-[var(--primary-hover)]/30 hover:bg-[var(--primary-hover)]/25'
+                          : 'bg-[var(--primary)]/15 text-[var(--primary)] border-[var(--primary)]/30 hover:bg-[var(--primary)]/25'
                       }`}
                     >
                       {inlineSearchSplit.trailingJoinOp === 'OR'
@@ -1063,7 +1067,7 @@ export const GuestPostsIndexView: React.FC<GuestPostsIndexProps> = ({
                     </button>
                   )}
                   {inlineSearchSplit.trailingNegation && (
-                    <span className="px-2 py-0.5 rounded-md text-xs font-sans-ui font-bold bg-[#DC2626]/15 text-[#DC2626] dark:text-[#F87171] border border-[#DC2626]/30 whitespace-nowrap shrink-0 shadow-xs">
+                    <span className="px-2 py-0.5 rounded-md text-xs font-sans-ui font-bold bg-[var(--error)]/15 text-[var(--error)] dark:text-[var(--error)] border border-[var(--error)]/30 whitespace-nowrap shrink-0 shadow-xs">
                       {t('posts.search.op_not')}
                     </span>
                   )}
@@ -1101,7 +1105,7 @@ export const GuestPostsIndexView: React.FC<GuestPostsIndexProps> = ({
                         ? t('posts.search.placeholder')
                         : t('posts.search.placeholder_continue')
                     }
-                    className="flex-1 min-w-[180px] py-1.5 px-1 bg-transparent text-sm sm:text-base font-sans-ui text-[#0F172A] dark:text-[#F8FAFC] placeholder:text-[#64748B] focus:outline-none"
+                    className="flex-1 min-w-[180px] py-1.5 px-1 bg-transparent text-sm sm:text-base font-sans-ui text-[var(--foreground)] placeholder:text-[var(--text-muted)] focus:outline-none"
                     aria-label={t('posts.search.aria_label')}
                   />
 
@@ -1112,7 +1116,7 @@ export const GuestPostsIndexView: React.FC<GuestPostsIndexProps> = ({
                   >
                     {isHeroSearchActive && (
                       <>
-                        <span className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#1E40AF]/12 dark:bg-[#38BDF8]/15 text-[#1E40AF] dark:text-[#38BDF8] text-xs  font-semibold whitespace-nowrap">
+                        <span className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[var(--primary)]/12 dark:bg-[var(--primary)]/15 text-[var(--primary)] text-xs  font-semibold whitespace-nowrap">
                           {t('posts.search.results_count', {
                             count: realtimeSearchResults.totalCount,
                           })}
@@ -1124,7 +1128,7 @@ export const GuestPostsIndexView: React.FC<GuestPostsIndexProps> = ({
                             heroSearchInputRef.current?.focus();
                           }}
                           title={t('posts.search.clear_tooltip')}
-                          className="p-1 rounded-lg text-[#64748B] hover:text-[#0F172A] dark:hover:text-white hover:bg-[#E2E8F0] dark:hover:bg-[#1E293B] transition-colors"
+                          className="p-1 rounded-lg text-[var(--text-muted)] hover:text-[var(--foreground)] dark:hover:text-white hover:bg-[var(--outline-variant)] dark:hover:bg-[var(--outline-variant)] transition-colors"
                         >
                           <X className="w-4 h-4" />
                         </button>
@@ -1136,7 +1140,7 @@ export const GuestPostsIndexView: React.FC<GuestPostsIndexProps> = ({
                       onClick={() => setIsSearchHelpDialogOpen(true)}
                       title={t('posts.search.help_title')}
                       aria-label={t('posts.search.help_title')}
-                      className="w-7 h-7 rounded-lg border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F1F5F9] dark:bg-[#111A2E] hover:border-[#1E40AF] text-[#475569] dark:text-[#94A3B8] hover:text-[#1E40AF] dark:hover:text-[#38BDF8] inline-flex items-center justify-center transition-colors shrink-0"
+                      className="w-7 h-7 rounded-lg border border-[var(--outline-variant)] bg-[var(--surface-container-low)] hover:border-[var(--primary)] text-[var(--text-secondary)] hover:text-[var(--primary)] inline-flex items-center justify-center transition-colors shrink-0"
                     >
                       <HelpCircle className="w-4 h-4" />
                     </button>
@@ -1151,7 +1155,7 @@ export const GuestPostsIndexView: React.FC<GuestPostsIndexProps> = ({
                   <DialogContent className="max-w-lg p-0">
                     <DialogHeader>
                       <DialogTitle className="flex items-center gap-2 text-sm sm:text-base">
-                        <HelpCircle className="w-4 h-4 text-[#1E40AF] dark:text-[#38BDF8]" />
+                        <HelpCircle className="w-4 h-4 text-[var(--primary)]" />
                         <span>{t('posts.search.help_title')}</span>
                       </DialogTitle>
                     </DialogHeader>
@@ -1164,7 +1168,7 @@ export const GuestPostsIndexView: React.FC<GuestPostsIndexProps> = ({
                       <div className="space-y-2">
                         <div className="p-3 rounded-xl border border-border bg-surface/65 flex items-center justify-between gap-3">
                           <div className="space-y-0.5">
-                            <div className="font-bold text-[#1E40AF] dark:text-[#38BDF8]">
+                            <div className="font-bold text-[var(--primary)]">
                               {t('posts.search.rule_exact_title')}
                             </div>
                             <div className="text-text-secondary">
@@ -1210,7 +1214,7 @@ export const GuestPostsIndexView: React.FC<GuestPostsIndexProps> = ({
 
                         <div className="p-3 rounded-xl border border-border bg-surface/65 flex items-center justify-between gap-3">
                           <div className="space-y-0.5">
-                            <div className="font-bold text-[#0284C7] dark:text-[#38BDF8]">
+                            <div className="font-bold text-[var(--primary-hover)]">
                               {t('posts.search.rule_or_title')}
                             </div>
                             <div className="text-text-secondary">
@@ -1233,7 +1237,7 @@ export const GuestPostsIndexView: React.FC<GuestPostsIndexProps> = ({
 
                         <div className="p-3 rounded-xl border border-border bg-surface/65 flex items-center justify-between gap-3">
                           <div className="space-y-0.5">
-                            <div className="font-bold text-destructive dark:text-[#F87171]">
+                            <div className="font-bold text-destructive dark:text-[var(--error)]">
                               {t('posts.search.rule_not_title')}
                             </div>
                             <div className="text-text-secondary">
@@ -1272,8 +1276,8 @@ export const GuestPostsIndexView: React.FC<GuestPostsIndexProps> = ({
                 {/* Quick Interactive Search Prompts OR Active Realtime Breakdown Strip */}
                 <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-sans-ui">
                   {!isHeroSearchActive ? (
-                    <div className="flex flex-wrap items-center gap-2 text-[#475569] dark:text-[#94A3B8]">
-                      <span className="text-[11px] text-[#64748B]">
+                    <div className="flex flex-wrap items-center justify-center gap-2 text-[var(--text-secondary)]">
+                      <span className="text-[11px] uppercase tracking-wider text-[var(--text-muted)]">
                         {t('posts.search.quick_explore')}
                       </span>
                       {facetTypes.slice(0, 2).map((tp) => (
@@ -1281,7 +1285,7 @@ export const GuestPostsIndexView: React.FC<GuestPostsIndexProps> = ({
                           key={`suggest-type-${tp.name}`}
                           type="button"
                           onClick={() => setHeroSearchQuery(`${tp.name} `)}
-                          className="px-2.5 py-0.5 rounded-md border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC]/80 dark:bg-[#0B111E]/80 hover:border-[#1E40AF] hover:text-[#1E40AF] dark:hover:text-[#38BDF8] transition-colors whitespace-nowrap shrink-0"
+                          className="px-2.5 py-1 rounded-full border border-[var(--outline-variant)] bg-[var(--surface-container-lowest)]/80 text-[var(--text-secondary)] hover:border-[var(--primary)] hover:text-[var(--primary)] transition-colors whitespace-nowrap shrink-0"
                         >
                           {t('posts.search.type_prefix', { name: tp.name })}
                         </button>
@@ -1293,16 +1297,16 @@ export const GuestPostsIndexView: React.FC<GuestPostsIndexProps> = ({
                           onClick={() =>
                             onOpenTag ? onOpenTag(tg.name) : setHeroSearchQuery(`${tg.name} `)
                           }
-                          className="px-2.5 py-0.5 rounded-md border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC]/80 dark:bg-[#0B111E]/80 hover:border-[#1E40AF] hover:text-[#1E40AF] dark:hover:text-[#38BDF8] transition-colors  whitespace-nowrap shrink-0"
+                          className="px-2.5 py-1 rounded-full border border-[var(--outline-variant)] bg-[var(--surface-container-lowest)]/80 text-[var(--text-secondary)] hover:border-[var(--primary)] hover:text-[var(--primary)] transition-colors whitespace-nowrap shrink-0"
                         >
-                          #{tg.name}
+                          <bdi>#{tg.name}</bdi>
                         </button>
                       ))}
                       {onOpenTagsDirectory && (
                         <button
                           type="button"
                           onClick={onOpenTagsDirectory}
-                          className="px-2.5 py-0.5 rounded-md border border-[#1E40AF]/35 bg-[#1E40AF]/10 text-[#1E40AF] dark:text-[#38BDF8] hover:bg-[#1E40AF] hover:text-white transition-colors font-medium whitespace-nowrap shrink-0 inline-flex items-center gap-1"
+                          className="px-2.5 py-1 rounded-full border border-[var(--primary)]/35 bg-[var(--primary)]/10 text-[var(--primary)] hover:bg-[var(--primary)] hover:text-[var(--primary-foreground)] transition-colors font-medium whitespace-nowrap shrink-0 inline-flex items-center gap-1"
                         >
                           <Hash className="w-3 h-3" />
                           <span>{t('posts.search.tags_glossary')}</span>
@@ -1311,10 +1315,10 @@ export const GuestPostsIndexView: React.FC<GuestPostsIndexProps> = ({
                     </div>
                   ) : (
                     <div className="w-full flex flex-wrap items-center justify-between gap-3 pt-0.5">
-                      <div className="flex flex-wrap items-center gap-3 text-xs text-[#475569] dark:text-[#94A3B8]">
+                      <div className="flex flex-wrap items-center gap-3 text-xs text-[var(--text-secondary)]">
                         <span>
                           {t('posts.search.breakdown_for')}{' '}
-                          <strong className="text-[#1E40AF] dark:text-[#38BDF8]">
+                          <strong className="text-[var(--primary)]">
                             «{heroSearchQuery}»
                           </strong>
                           :
@@ -1347,7 +1351,7 @@ export const GuestPostsIndexView: React.FC<GuestPostsIndexProps> = ({
                       <button
                         type="button"
                         onClick={() => setHeroSearchQuery('')}
-                        className="inline-flex items-center gap-1 text-xs font-semibold text-[#1E40AF] dark:text-[#38BDF8] hover:underline whitespace-nowrap shrink-0"
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--primary)] hover:underline whitespace-nowrap shrink-0"
                       >
                         <span>{t('posts.search.back_to_list')}</span>
                         <ArrowLeft className="w-3.5 h-3.5" />
@@ -1356,33 +1360,34 @@ export const GuestPostsIndexView: React.FC<GuestPostsIndexProps> = ({
                   )}
                 </div>
               </div>
-            </div>
-          </section>
+          </div>
+      </section>
 
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
           {/* ==========================================================================
               CONDITIONAL VIEWPORT BELOW HERO SEARCH
              ========================================================================== */}
           {isHeroSearchActive ? (
-            <section className="space-y-8 pt-1 pb-12 font-sans-ui">
+            <section className="max-w-6xl mx-auto space-y-8 pt-1 pb-12 font-sans-ui">
               {searchLoading ? (
-                <div className="py-16 text-center text-xs text-[#64748B] dark:text-[#94A3B8]">
+                <div className="py-16 text-center text-xs text-[var(--text-muted)]">
                   {t('common.loading')}
                 </div>
               ) : realtimeSearchResults.totalCount === 0 ? (
-                <div className="py-16 px-6 text-center rounded-xl border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F1F5F9]/60 dark:bg-[#111A2E]/60 space-y-4">
-                  <Search className="w-8 h-8 text-[#1E40AF] dark:text-[#38BDF8] mx-auto opacity-75" />
+                <div className="py-16 px-6 text-center rounded-xl border border-[var(--outline-variant)] bg-[var(--surface-container-low)]/60/60 space-y-4">
+                  <Search className="w-8 h-8 text-[var(--primary)] mx-auto opacity-75" />
                   <div className="space-y-1">
-                    <h2 className="text-lg font-serif-display font-bold text-[#0F172A] dark:text-[#F8FAFC]">
+                    <h2 className="text-lg font-serif-display font-bold text-[var(--foreground)]">
                       {t('posts.search.no_results_title', { query: heroSearchQuery })}
                     </h2>
-                    <p className="text-xs text-[#64748B] max-w-md mx-auto">
+                    <p className="text-xs text-[var(--text-muted)] max-w-md mx-auto">
                       {t('posts.search.no_results_desc')}
                     </p>
                   </div>
                   <button
                     type="button"
                     onClick={() => setHeroSearchQuery('')}
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#1E40AF] text-white text-xs font-medium hover:bg-[#1E3A8A] transition-colors"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[var(--primary)] text-white text-xs font-medium hover:bg-[var(--primary-hover)] transition-colors"
                   >
                     <ArrowRight className="w-3.5 h-3.5" />
                     <span>{t('posts.search.back_home')}</span>
@@ -1391,15 +1396,15 @@ export const GuestPostsIndexView: React.FC<GuestPostsIndexProps> = ({
               ) : (
                 <div className="space-y-8">
                   {/* CATEGORY 1: TAGS */}
-                  <div className="rounded-xl border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F1F5F9]/65 dark:bg-[#111A2E] p-5 space-y-4">
-                    <div className="flex items-center justify-between border-b border-[#E2E8F0] dark:border-[#1E293B] pb-3">
+                  <div className="rounded-xl border border-[var(--outline-variant)] bg-[var(--surface-container-low)]/65 p-5 space-y-4">
+                    <div className="flex items-center justify-between border-b border-[var(--outline-variant)] pb-3">
                       <div className="flex items-center gap-2">
-                        <Hash className="w-4 h-4 text-[#1E40AF] dark:text-[#38BDF8]" />
-                        <h2 className="text-sm font-serif-display font-bold text-[#0F172A] dark:text-[#F8FAFC]">
+                        <Hash className="w-4 h-4 text-[var(--primary)]" />
+                        <h2 className="text-sm font-serif-display font-bold text-[var(--foreground)]">
                           {t('posts.search.cat_tags')}
                         </h2>
                       </div>
-                      <span className="text-xs  text-[#64748B]">
+                      <span className="text-xs  text-[var(--text-muted)]">
                         {t('posts.search.tags_count_badge', {
                           count: realtimeSearchResults.matchedTags.length,
                         })}
@@ -1407,7 +1412,7 @@ export const GuestPostsIndexView: React.FC<GuestPostsIndexProps> = ({
                     </div>
 
                     {realtimeSearchResults.matchedTags.length === 0 ? (
-                      <p className="text-xs text-[#64748B]">
+                      <p className="text-xs text-[var(--text-muted)]">
                         {t('posts.search.no_tag_match', { query: heroSearchQuery })}
                       </p>
                     ) : (
@@ -1415,25 +1420,25 @@ export const GuestPostsIndexView: React.FC<GuestPostsIndexProps> = ({
                         {searchTagPagination.visibleItems.map((tagItem) => (
                           <div
                             key={tagItem.name}
-                            className="p-3.5 rounded-lg border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#0B111E] hover:border-[#1E40AF] transition-colors flex flex-col justify-between gap-2.5"
+                            className="p-3.5 rounded-lg border border-[var(--outline-variant)] bg-[var(--surface-container-lowest)] hover:border-[var(--primary)] transition-colors flex flex-col justify-between gap-2.5"
                           >
                             <div className="flex items-center justify-between gap-2">
-                              <span className="text-sm  font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
+                              <span className="text-sm  font-semibold text-[var(--foreground)]">
                                 #{highlightMatchedTerms(tagItem.name, parsedHeroQuery.positiveTerms)}
                               </span>
-                              <span className="text-[11px]  text-[#64748B]">
+                              <span className="text-[11px]  text-[var(--text-muted)]">
                                 {t('posts.count.monographs', { count: tagItem.count })}
                               </span>
                             </div>
 
                             {tagItem.posts.length > 0 && (
-                              <div className="space-y-1 border-t border-[#E2E8F0]/70 dark:border-[#1E293B] pt-2">
+                              <div className="space-y-1 border-t border-[var(--outline-variant)]/70 pt-2">
                                 {tagItem.posts.slice(0, 2).map((p) => (
                                   <button
                                     key={p.id}
                                     type="button"
                                     onClick={() => onOpenPost(p.id)}
-                                    className="w-full text-right text-xs text-[#475569] dark:text-[#94A3B8] hover:text-[#1E40AF] dark:hover:text-[#38BDF8] truncate block"
+                                    className="w-full text-right text-xs text-[var(--text-secondary)] hover:text-[var(--primary)] truncate block"
                                   >
                                     • {p.title}
                                   </button>
@@ -1446,7 +1451,7 @@ export const GuestPostsIndexView: React.FC<GuestPostsIndexProps> = ({
                                 <button
                                   type="button"
                                   onClick={() => onOpenTag(tagItem.name)}
-                                  className="text-xs font-semibold text-[#1E40AF] dark:text-[#38BDF8] inline-flex items-center gap-1 hover:underline"
+                                  className="text-xs font-semibold text-[var(--primary)] inline-flex items-center gap-1 hover:underline"
                                 >
                                   <span>
                                     {t('posts.search.open_tag_article', { tag: tagItem.name })}
@@ -1457,7 +1462,7 @@ export const GuestPostsIndexView: React.FC<GuestPostsIndexProps> = ({
                               <button
                                 type="button"
                                 onClick={() => handleSelectTagFromHeroSearch(tagItem.name)}
-                                className="text-[11px] font-medium text-[#475569] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-white hover:underline"
+                                className="text-[11px] font-medium text-[var(--text-secondary)] hover:text-[var(--foreground)] dark:hover:text-white hover:underline"
                               >
                                 {t('posts.search.filter_in_archive')}
                               </button>
@@ -1474,15 +1479,15 @@ export const GuestPostsIndexView: React.FC<GuestPostsIndexProps> = ({
                   </div>
 
                   {/* CATEGORY 2: TYPES */}
-                  <div className="rounded-xl border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F1F5F9]/65 dark:bg-[#111A2E] p-5 space-y-4">
-                    <div className="flex items-center justify-between border-b border-[#E2E8F0] dark:border-[#1E293B] pb-3">
+                  <div className="rounded-xl border border-[var(--outline-variant)] bg-[var(--surface-container-low)]/65 p-5 space-y-4">
+                    <div className="flex items-center justify-between border-b border-[var(--outline-variant)] pb-3">
                       <div className="flex items-center gap-2">
-                        <Layers className="w-4 h-4 text-[#1E40AF] dark:text-[#38BDF8]" />
-                        <h2 className="text-sm font-serif-display font-bold text-[#0F172A] dark:text-[#F8FAFC]">
+                        <Layers className="w-4 h-4 text-[var(--primary)]" />
+                        <h2 className="text-sm font-serif-display font-bold text-[var(--foreground)]">
                           {t('posts.search.cat_types')}
                         </h2>
                       </div>
-                      <span className="text-xs  text-[#64748B]">
+                      <span className="text-xs  text-[var(--text-muted)]">
                         {t('posts.search.types_count_badge', {
                           count: realtimeSearchResults.matchedTypes.length,
                         })}
@@ -1490,7 +1495,7 @@ export const GuestPostsIndexView: React.FC<GuestPostsIndexProps> = ({
                     </div>
 
                     {realtimeSearchResults.matchedTypes.length === 0 ? (
-                      <p className="text-xs text-[#64748B]">
+                      <p className="text-xs text-[var(--text-muted)]">
                         {t('posts.search.no_type_match', { query: heroSearchQuery })}
                       </p>
                     ) : (
@@ -1498,25 +1503,25 @@ export const GuestPostsIndexView: React.FC<GuestPostsIndexProps> = ({
                         {searchTypePagination.visibleItems.map((typeItem) => (
                           <div
                             key={typeItem.name}
-                            className="p-3.5 rounded-lg border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#0B111E] hover:border-[#1E40AF] transition-colors flex flex-col justify-between gap-2.5"
+                            className="p-3.5 rounded-lg border border-[var(--outline-variant)] bg-[var(--surface-container-lowest)] hover:border-[var(--primary)] transition-colors flex flex-col justify-between gap-2.5"
                           >
                             <div className="flex items-center justify-between gap-2">
-                              <span className="text-sm font-serif-display font-bold text-[#0F172A] dark:text-[#F8FAFC]">
+                              <span className="text-sm font-serif-display font-bold text-[var(--foreground)]">
                                 {highlightMatchedTerms(typeItem.name, parsedHeroQuery.positiveTerms)}
                               </span>
-                              <span className="text-[11px]  text-[#64748B]">
+                              <span className="text-[11px]  text-[var(--text-muted)]">
                                 {t('posts.count.monographs', { count: typeItem.count })}
                               </span>
                             </div>
 
                             {typeItem.posts.length > 0 && (
-                              <div className="space-y-1 border-t border-[#E2E8F0]/70 dark:border-[#1E293B] pt-2">
+                              <div className="space-y-1 border-t border-[var(--outline-variant)]/70 pt-2">
                                 {typeItem.posts.slice(0, 2).map((p) => (
                                   <button
                                     key={p.id}
                                     type="button"
                                     onClick={() => onOpenPost(p.id)}
-                                    className="w-full text-right text-xs text-[#475569] dark:text-[#94A3B8] hover:text-[#1E40AF] dark:hover:text-[#38BDF8] truncate block"
+                                    className="w-full text-right text-xs text-[var(--text-secondary)] hover:text-[var(--primary)] truncate block"
                                   >
                                     • {p.title}
                                   </button>
@@ -1527,7 +1532,7 @@ export const GuestPostsIndexView: React.FC<GuestPostsIndexProps> = ({
                             <button
                               type="button"
                               onClick={() => handleSelectTypeFromHeroSearch(typeItem.name)}
-                              className="pt-1 text-xs font-medium text-[#1E40AF] dark:text-[#38BDF8] inline-flex items-center gap-1 hover:underline self-start"
+                              className="pt-1 text-xs font-medium text-[var(--primary)] inline-flex items-center gap-1 hover:underline self-start"
                             >
                               <span>
                                 {t('posts.search.show_all_of_type', { type: typeItem.name })}
@@ -1546,15 +1551,15 @@ export const GuestPostsIndexView: React.FC<GuestPostsIndexProps> = ({
                   </div>
 
                   {/* CATEGORY 3: POST TITLES, SUBTITLES & SUB-SUBTITLES */}
-                  <div className="rounded-xl border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F1F5F9]/65 dark:bg-[#111A2E] p-5 space-y-4">
-                    <div className="flex items-center justify-between border-b border-[#E2E8F0] dark:border-[#1E293B] pb-3">
+                  <div className="rounded-xl border border-[var(--outline-variant)] bg-[var(--surface-container-low)]/65 p-5 space-y-4">
+                    <div className="flex items-center justify-between border-b border-[var(--outline-variant)] pb-3">
                       <div className="flex items-center gap-2">
-                        <BookOpen className="w-4 h-4 text-[#1E40AF] dark:text-[#38BDF8]" />
-                        <h2 className="text-sm font-serif-display font-bold text-[#0F172A] dark:text-[#F8FAFC]">
+                        <BookOpen className="w-4 h-4 text-[var(--primary)]" />
+                        <h2 className="text-sm font-serif-display font-bold text-[var(--foreground)]">
                           {t('posts.search.cat_titles')}
                         </h2>
                       </div>
-                      <span className="text-xs  text-[#64748B]">
+                      <span className="text-xs  text-[var(--text-muted)]">
                         {t('posts.count.monographs', {
                           count: realtimeSearchResults.matchedTitlePosts.length,
                         })}
@@ -1562,7 +1567,7 @@ export const GuestPostsIndexView: React.FC<GuestPostsIndexProps> = ({
                     </div>
 
                     {realtimeSearchResults.matchedTitlePosts.length === 0 ? (
-                      <p className="text-xs text-[#64748B]">
+                      <p className="text-xs text-[var(--text-muted)]">
                         {t('posts.search.no_title_match', { query: heroSearchQuery })}
                       </p>
                     ) : (
@@ -1572,9 +1577,9 @@ export const GuestPostsIndexView: React.FC<GuestPostsIndexProps> = ({
                             <article
                               key={post.id}
                               onClick={() => onOpenPost(post.id)}
-                              className="group cursor-pointer p-4 rounded-lg border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#0B111E] hover:border-[#1E40AF] transition-colors flex gap-4 items-start"
+                              className="group cursor-pointer p-4 rounded-lg border border-[var(--outline-variant)] bg-[var(--surface-container-lowest)] hover:border-[var(--primary)] transition-colors flex gap-4 items-start"
                             >
-                              <div className="w-20 h-20 rounded-md overflow-hidden border border-[#E2E8F0] dark:border-[#1E293B] bg-[#E2E8F0] dark:bg-[#1E293B] shrink-0">
+                              <div className="w-20 h-20 rounded-md overflow-hidden border border-[var(--outline-variant)] bg-[var(--outline-variant)] dark:bg-[var(--outline-variant)] shrink-0">
                                 <ImageWithFallback
                                   src={post.coverImage || ''}
                                   alt={post.title}
@@ -1583,8 +1588,8 @@ export const GuestPostsIndexView: React.FC<GuestPostsIndexProps> = ({
                               </div>
 
                               <div className="flex-1 min-w-0 space-y-1.5">
-                                <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-[#64748B]">
-                                  <span className="text-[#1E40AF] dark:text-[#38BDF8] font-semibold">
+                                <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-[var(--text-muted)]">
+                                  <span className="text-[var(--primary)] font-semibold">
                                     {String(
                                       post.fields.type ||
                                         post.tags[0] ||
@@ -1594,7 +1599,7 @@ export const GuestPostsIndexView: React.FC<GuestPostsIndexProps> = ({
                                   {inTitle && (
                                     <>
                                       <span aria-hidden="true">•</span>
-                                      <span className="text-[#0284C7] dark:text-[#38BDF8] font-medium">
+                                      <span className="text-[var(--primary-hover)] font-medium">
                                         {t('posts.search.match_in_title')}
                                       </span>
                                     </>
@@ -1602,7 +1607,7 @@ export const GuestPostsIndexView: React.FC<GuestPostsIndexProps> = ({
                                   {inSubtitle && (
                                     <>
                                       <span aria-hidden="true">•</span>
-                                      <span className="text-[#0284C7] dark:text-[#38BDF8] font-medium">
+                                      <span className="text-[var(--primary-hover)] font-medium">
                                         {t('posts.search.match_in_subtitle')}
                                       </span>
                                     </>
@@ -1610,7 +1615,7 @@ export const GuestPostsIndexView: React.FC<GuestPostsIndexProps> = ({
                                   {inSubSubtitle && (
                                     <>
                                       <span aria-hidden="true">•</span>
-                                      <span className="text-[#0284C7] dark:text-[#38BDF8] font-medium">
+                                      <span className="text-[var(--primary-hover)] font-medium">
                                         {t('posts.search.match_in_subsubtitle')}
                                       </span>
                                     </>
@@ -1618,7 +1623,7 @@ export const GuestPostsIndexView: React.FC<GuestPostsIndexProps> = ({
                                 </div>
 
                                 {post.fields.subSubtitle && (
-                                  <div className="text-xs font-serif-display font-semibold text-[#475569] dark:text-[#94A3B8]">
+                                  <div className="text-xs font-serif-display font-semibold text-[var(--text-secondary)]">
                                     {highlightMatchedTerms(
                                       String(post.fields.subSubtitle),
                                       parsedHeroQuery.positiveTerms
@@ -1626,7 +1631,7 @@ export const GuestPostsIndexView: React.FC<GuestPostsIndexProps> = ({
                                   </div>
                                 )}
 
-                                <h3 className="text-base font-serif-display font-bold text-[#0F172A] dark:text-[#F8FAFC] group-hover:text-[#1E40AF] dark:group-hover:text-[#38BDF8] transition-colors leading-snug">
+                                <h3 className="text-base font-serif-display font-bold text-[var(--foreground)] group-hover:text-[var(--primary)] dark:group-hover:text-[var(--primary)] transition-colors leading-snug">
                                   {highlightMatchedTerms(
                                     post.title,
                                     parsedHeroQuery.positiveTerms
@@ -1634,7 +1639,7 @@ export const GuestPostsIndexView: React.FC<GuestPostsIndexProps> = ({
                                 </h3>
 
                                 {post.fields.subtitle && (
-                                  <p className="text-xs font-serif-prose text-[#334155] dark:text-[#CBD5E1] leading-relaxed line-clamp-2">
+                                  <p className="text-xs font-serif-prose text-[var(--on-surface-variant)] leading-relaxed line-clamp-2">
                                     {highlightMatchedTerms(
                                       String(post.fields.subtitle),
                                       parsedHeroQuery.positiveTerms
@@ -1655,15 +1660,15 @@ export const GuestPostsIndexView: React.FC<GuestPostsIndexProps> = ({
                   </div>
 
                   {/* CATEGORY 4: POST CONTENT & ARCHIVAL BODY MATCHES */}
-                  <div className="rounded-xl border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F1F5F9]/65 dark:bg-[#111A2E] p-5 space-y-4">
-                    <div className="flex items-center justify-between border-b border-[#E2E8F0] dark:border-[#1E293B] pb-3">
+                  <div className="rounded-xl border border-[var(--outline-variant)] bg-[var(--surface-container-low)]/65 p-5 space-y-4">
+                    <div className="flex items-center justify-between border-b border-[var(--outline-variant)] pb-3">
                       <div className="flex items-center gap-2">
-                        <FileText className="w-4 h-4 text-[#1E40AF] dark:text-[#38BDF8]" />
-                        <h2 className="text-sm font-serif-display font-bold text-[#0F172A] dark:text-[#F8FAFC]">
+                        <FileText className="w-4 h-4 text-[var(--primary)]" />
+                        <h2 className="text-sm font-serif-display font-bold text-[var(--foreground)]">
                           {t('posts.search.cat_content')}
                         </h2>
                       </div>
-                      <span className="text-xs  text-[#64748B]">
+                      <span className="text-xs  text-[var(--text-muted)]">
                         {t('posts.count.monographs', {
                           count: realtimeSearchResults.matchedContentPosts.length,
                         })}
@@ -1671,7 +1676,7 @@ export const GuestPostsIndexView: React.FC<GuestPostsIndexProps> = ({
                     </div>
 
                     {realtimeSearchResults.matchedContentPosts.length === 0 ? (
-                      <p className="text-xs text-[#64748B]">
+                      <p className="text-xs text-[var(--text-muted)]">
                         {t('posts.search.no_content_match', { query: heroSearchQuery })}
                       </p>
                     ) : (
@@ -1680,19 +1685,19 @@ export const GuestPostsIndexView: React.FC<GuestPostsIndexProps> = ({
                           <article
                             key={post.id}
                             onClick={() => onOpenPost(post.id)}
-                            className="group cursor-pointer p-4 rounded-lg border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#0B111E] hover:border-[#1E40AF] transition-colors space-y-2.5"
+                            className="group cursor-pointer p-4 rounded-lg border border-[var(--outline-variant)] bg-[var(--surface-container-lowest)] hover:border-[var(--primary)] transition-colors space-y-2.5"
                           >
                             <div className="flex flex-wrap items-center justify-between gap-2">
                               <div className="flex flex-wrap items-center gap-2">
-                                <span className="text-xs font-semibold text-[#1E40AF] dark:text-[#38BDF8]">
+                                <span className="text-xs font-semibold text-[var(--primary)]">
                                   {String(
                                     post.fields.type ||
                                       post.tags[0] ||
                                       t('post.default_type')
                                   )}
                                 </span>
-                                <span aria-hidden="true" className="text-[#64748B]">•</span>
-                                <h3 className="text-base font-serif-display font-bold text-[#0F172A] dark:text-[#F8FAFC] group-hover:text-[#1E40AF] dark:group-hover:text-[#38BDF8] transition-colors">
+                                <span aria-hidden="true" className="text-[var(--text-muted)]">•</span>
+                                <h3 className="text-base font-serif-display font-bold text-[var(--foreground)] group-hover:text-[var(--primary)] dark:group-hover:text-[var(--primary)] transition-colors">
                                   {highlightMatchedTerms(
                                     post.title,
                                     parsedHeroQuery.positiveTerms
@@ -1700,7 +1705,7 @@ export const GuestPostsIndexView: React.FC<GuestPostsIndexProps> = ({
                                 </h3>
                               </div>
 
-                              <span className="text-xs text-[#1E40AF] dark:text-[#38BDF8] font-medium inline-flex items-center gap-1">
+                              <span className="text-xs text-[var(--primary)] font-medium inline-flex items-center gap-1">
                                 <span>{t('posts.card.read')}</span>
                                 <ArrowLeft className="w-3.5 h-3.5" />
                               </span>
@@ -1710,13 +1715,13 @@ export const GuestPostsIndexView: React.FC<GuestPostsIndexProps> = ({
                               {snippets.map((snip, idx) => (
                                 <div
                                   key={idx}
-                                  className="p-2.5 rounded-md border border-[#E2E8F0]/80 dark:border-[#1E293B] bg-[#F1F5F9]/60 dark:bg-[#111A2E] text-xs font-serif-prose text-[#1E293B] dark:text-[#E2E8F0] leading-relaxed"
+                                  className="p-2.5 rounded-md border border-[var(--outline-variant)]/80 bg-[var(--surface-container-low)]/60 text-xs font-serif-prose text-[var(--outline-variant)] leading-relaxed"
                                 >
-                                  <span className="font-sans-ui font-semibold text-[11px] text-[#64748B] dark:text-[#94A3B8] ml-2">
+                                  <span className="font-sans-ui font-semibold text-[11px] text-[var(--text-muted)] ml-2">
                                     [{snip.sourceLabel}]:
                                   </span>
                                   <span>{snip.excerptBefore}</span>
-                                  <mark className="bg-[#1E40AF]/15 dark:bg-[#38BDF8]/25 text-[#1E40AF] dark:text-[#38BDF8] px-1 rounded font-semibold">
+                                  <mark className="bg-[var(--primary)]/15 dark:bg-[var(--primary)]/25 text-[var(--primary)] px-1 rounded font-semibold">
                                     {snip.matchedText}
                                   </mark>
                                   <span>{snip.excerptAfter}</span>
@@ -1738,343 +1743,30 @@ export const GuestPostsIndexView: React.FC<GuestPostsIndexProps> = ({
             </section>
           ) : (
             /* ==========================================================================
-               SECTION 3 OF FIRST SCROLL (DEFAULT VIEW)
+               CENTERED TRI-PANE ARCHIVE CANVAS (3 cols / 6 cols / 3 cols on lg+)
+               Mid-size (md): 2 columns (Sidebar A 4 cols + Main 8 cols, Sidebar B below)
                ========================================================================== */
-            <section ref={archiveSectionRef} className="space-y-6 pb-10">
-              {/* CONTINUE READING & READ-LATER QUEUE SHELF */}
-              {(continueReadingItems.length > 0 || readLaterQueueItems.length > 0) && (
-                <div className="rounded-xl border border-[#CBD5E1] dark:border-[#1E293B] bg-[#F1F5F9]/85 dark:bg-[#111A2E] p-5 space-y-5 font-sans-ui">
-                  <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E2E8F0] dark:border-[#1E293B] pb-3">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <PlayCircle className="w-4 h-4 text-[#1E40AF] dark:text-[#38BDF8]" />
-                      <h2 className="text-sm sm:text-base font-serif-display font-bold text-[#0F172A] dark:text-[#F8FAFC]">
-                        {t('posts.shelf.title')}
-                      </h2>
-                      <span className="px-2 py-0.5 rounded-full bg-[#1E40AF]/12 text-[#1E40AF] dark:text-[#38BDF8] text-[11px]  font-semibold">
-                        {t('posts.shelf.summary_badge', {
-                          reading: continueReadingItems.length,
-                          readLater: readLaterQueueItems.length,
-                        })}
-                      </span>
-                    </div>
-
-                    {onOpenHistoryDrawer && (
-                      <button
-                        type="button"
-                        onClick={onOpenHistoryDrawer}
-                        className="inline-flex items-center gap-1.5 text-xs font-medium text-[#1E40AF] dark:text-[#38BDF8] hover:underline whitespace-nowrap shrink-0"
-                      >
-                        <Bookmark className="w-3.5 h-3.5" />
-                        <span>{t('posts.shelf.manage_library')}</span>
-                      </button>
-                    )}
-                  </div>
-
-                  {/* Part A: Continue Reading Cards */}
-                  {continueReadingItems.length > 0 && (
-                    <div className="space-y-2.5">
-                      <div className="text-xs font-semibold text-[#475569] dark:text-[#94A3B8] flex items-center gap-1.5">
-                        <PlayCircle className="w-3.5 h-3.5 text-[#1E40AF] dark:text-[#38BDF8]" />
-                        <span>{t('posts.section.continue_reading')}:</span>
-                      </div>
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-                        {continueReadingItems.map(({ entry, post }) => {
-                          const resumePct = Math.min(
-                            99,
-                            Math.max(5, Math.round(entry.lastScrollPct || entry.maxScrollPct || 10))
-                          );
-                          const isSavedReadLater = Boolean(
-                            entry.isReadLater || visitorProfile?.readLaterPostIds?.includes(post.id)
-                          );
-                          const dwellMinutes = Math.max(
-                            1,
-                            Math.round((entry.totalDwellSeconds || 0) / 60)
-                          );
-
-                          return (
-                            <div
-                              key={`cont-${post.id}`}
-                              className="p-3.5 rounded-lg border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#0B111E] hover:border-[#1E40AF] transition-colors flex flex-col justify-between gap-3"
-                            >
-                              <div className="flex items-start justify-between gap-2.5">
-                                <div className="space-y-1 min-w-0">
-                                  <div className="flex items-center gap-1.5 text-[11px] text-[#64748B]">
-                                    <span className="text-[#1E40AF] dark:text-[#38BDF8] font-semibold">
-                                      {String(
-                                        post.fields.type ||
-                                          post.tags[0] ||
-                                          t('post.default_type')
-                                      )}
-                                    </span>
-                                    <span aria-hidden="true">•</span>
-                                    <span className=" text-[#0284C7] dark:text-[#38BDF8] font-semibold">
-                                      {t('posts.section.reading_progress', {
-                                        percent: resumePct,
-                                      })}
-                                    </span>
-                                  </div>
-                                  <button
-                                    type="button"
-                                    onClick={() => onOpenPost(post.id, true)}
-                                    className="text-right text-sm sm:text-base font-serif-display font-bold text-[#0F172A] dark:text-[#F8FAFC] hover:text-[#1E40AF] dark:hover:text-[#38BDF8] transition-colors line-clamp-1"
-                                  >
-                                    {post.title}
-                                  </button>
-                                </div>
-
-                                <button
-                                  type="button"
-                                  onClick={(e) => {
-                                    e.stopPropagation();
-                                    onToggleReadLaterPost?.(post.id);
-                                  }}
-                                  title={
-                                    isSavedReadLater
-                                      ? t('post.action.saved_read_later')
-                                      : t('post.action.read_later')
-                                  }
-                                  className={`p-1.5 rounded border transition-colors shrink-0 ${
-                                    isSavedReadLater
-                                      ? 'border-[#CA8A04] bg-[#CA8A04]/12 text-[#A16207] dark:text-[#EAB308]'
-                                      : 'border-[#E2E8F0] dark:border-[#1E293B] text-[#64748B] hover:border-[#CA8A04] hover:text-[#A16207]'
-                                  }`}
-                                >
-                                  <Bookmark
-                                    className={`w-3.5 h-3.5 ${isSavedReadLater ? 'fill-current' : ''}`}
-                                  />
-                                </button>
-                              </div>
-
-                              {/* Progress Bar + Resume CTA */}
-                              <div className="space-y-2">
-                                <div className="h-1.5 w-full rounded-full bg-[#E2E8F0] dark:bg-[#1E293B] overflow-hidden">
-                                  <div
-                                    style={{ width: `${resumePct}%` }}
-                                    className="h-full rounded-full bg-[#1E40AF] dark:bg-[#38BDF8]"
-                                  />
-                                </div>
-                                <div className="flex items-center justify-between gap-2">
-                                  <span className="text-[11px]  text-[#64748B]">
-                                    {t('posts.shelf.dwell_minutes', { minutes: dwellMinutes })}
-                                  </span>
-                                  <button
-                                    type="button"
-                                    onClick={() => onOpenPost(post.id, true)}
-                                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-[#1E40AF] hover:bg-[#1E3A8A] text-white text-xs font-semibold transition-colors shadow-2xs"
-                                  >
-                                    <PlayCircle className="w-3.5 h-3.5" />
-                                    <span>
-                                      {t('posts.section.resume_from', { percent: resumePct })}
-                                    </span>
-                                  </button>
-                                </div>
-                              </div>
-                            </div>
-                          );
-                        })}
-                      </div>
-                    </div>
-                  )}
-
-                  {/* Part B: Read-Later Queue Cards */}
-                  {readLaterQueueItems.length > 0 && (
-                    <div className="space-y-2.5 pt-1">
-                      <div className="text-xs font-semibold text-[#475569] dark:text-[#94A3B8] flex items-center gap-1.5">
-                        <Bookmark className="w-3.5 h-3.5 text-[#CA8A04] dark:text-[#EAB308] fill-current" />
-                        <span>
-                          {t('posts.shelf.read_later_count', {
-                            count: readLaterQueueItems.length,
-                          })}
-                        </span>
-                      </div>
-                      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                        {readLaterQueueItems.map((post) => {
-                          const histEntry = visitorProfile?.readingHistory?.find(
-                            (h) => h.postId === post.id
-                          );
-                          const progressPct = Math.round(
-                            histEntry?.lastScrollPct || histEntry?.maxScrollPct || 0
-                          );
-                          return (
-                            <div
-                              key={`rl-${post.id}`}
-                              onClick={() => onOpenPost(post.id, progressPct >= 5)}
-                              className="group cursor-pointer p-3 rounded-lg border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#0B111E] hover:border-[#1E40AF] transition-colors flex items-center justify-between gap-3"
-                            >
-                              <div className="min-w-0 space-y-1">
-                                <div className="text-sm font-serif-display font-bold text-[#0F172A] dark:text-[#F8FAFC] group-hover:text-[#1E40AF] dark:group-hover:text-[#38BDF8] truncate">
-                                  {post.title}
-                                </div>
-                                <div className="flex items-center gap-2 text-[11px] text-[#64748B]">
-                                  <span>
-                                    {String(
-                                      post.fields.type ||
-                                        post.tags[0] ||
-                                        t('post.default_type')
-                                    )}
-                                  </span>
-                                  {progressPct > 0 && (
-                                    <>
-                                      <span aria-hidden="true">•</span>
-                                      <span className=" text-[#1E40AF] dark:text-[#38BDF8] font-semibold">
-                                        {t('posts.section.resume_from', {
-                                          percent: progressPct,
-                                        })}
-                                      </span>
-                                    </>
-                                  )}
-                                </div>
-                              </div>
-
-                              <div className="flex items-center gap-1.5 shrink-0">
-                                <button
-                                  type="button"
-                                  onClick={(e) => {
-                                    e.stopPropagation();
-                                    onToggleReadLaterPost?.(post.id);
-                                  }}
-                                  title={t('post.action.saved_read_later')}
-                                  className="p-1.5 rounded border border-[#CA8A04] bg-[#CA8A04]/12 text-[#A16207] dark:text-[#EAB308] hover:bg-[#CA8A04] hover:text-white transition-colors"
-                                >
-                                  <Bookmark className="w-3.5 h-3.5 fill-current" />
-                                </button>
-                              </div>
-                            </div>
-                          );
-                        })}
-                      </div>
-                    </div>
-                  )}
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-7 items-start">
+              {/* SIDEBAR A (Start / Left in LTR, Right in RTL): Filters, Types & Tags */}
+              <aside
+                aria-label={t('posts.filter.drawer_title')}
+                className="hidden md:block md:col-span-4 lg:col-span-3 md:sticky md:top-[84px]"
+              >
+                <div className="rounded-xl border border-[var(--outline-variant)] bg-[var(--surface-container-low)]/85 shadow-xs overflow-hidden font-sans-ui">
+                  {renderCollapsibleFilterMenuContent(false)}
                 </div>
-              )}
+              </aside>
 
-              {/* PERSONALIZED RECOMMENDATIONS SECTION ON /posts */}
-              {recommendedItems.length > 0 && (
-                <div className="rounded-xl border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F1F5F9]/70 dark:bg-[#111A2E]/85 p-5 space-y-4 font-sans-ui">
-                  <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E2E8F0] dark:border-[#1E293B] pb-3">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <Sparkles className="w-4 h-4 text-[#1E40AF] dark:text-[#38BDF8]" />
-                      <h2 className="text-sm sm:text-base font-serif-display font-bold text-[#0F172A] dark:text-[#F8FAFC]">
-                        {hasPersonalHistory
-                          ? t('posts.section.recommended')
-                          : t('posts.section.recommended_starter')}
-                      </h2>
-                    </div>
-
-                    {onOpenHistoryDrawer && (
-                      <button
-                        type="button"
-                        onClick={onOpenHistoryDrawer}
-                        className="inline-flex items-center gap-1.5 text-xs font-medium text-[#1E40AF] dark:text-[#38BDF8] hover:underline whitespace-nowrap shrink-0"
-                      >
-                        <BookOpen className="w-3.5 h-3.5" />
-                        <span>
-                          {t('posts.section.view_history_count', {
-                            count: visitorProfile?.readingHistory?.length || 0,
-                          })}
-                        </span>
-                      </button>
-                    )}
-                  </div>
-
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    {recommendedItems.map(({ post, reasons, maxScrollPct }) => {
-                      const isReadLater = Boolean(
-                        visitorProfile?.readLaterPostIds?.includes(post.id)
-                      );
-
-                      return (
-                        <article
-                          key={`rec-${post.id}`}
-                          onClick={() => {
-                            trackVisitorEvent({
-                              category: 'POST_ENGAGEMENT',
-                              action: 'post_recommendation_click',
-                              targetId: post.id,
-                              metadata: { source: 'posts_index_rail' },
-                            });
-                            onOpenPost(post.id, maxScrollPct >= 5);
-                          }}
-                          className="group cursor-pointer p-3.5 rounded-lg border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#0B111E] hover:border-[#1E40AF] transition-colors flex flex-col justify-between gap-3"
-                        >
-                          <div className="space-y-2">
-                            <div className="flex items-center justify-between gap-2 text-[11px]">
-                              <span className="text-[#0284C7] dark:text-[#38BDF8] font-medium truncate">
-                                {reasons[0]}
-                              </span>
-
-                              <button
-                                type="button"
-                                onClick={(e) => {
-                                  e.stopPropagation();
-                                  onToggleReadLaterPost?.(post.id);
-                                }}
-                                title={
-                                  isReadLater
-                                    ? t('post.action.saved_read_later')
-                                    : t('post.action.read_later')
-                                }
-                                className={`p-1 rounded border shrink-0 transition-colors ${
-                                  isReadLater
-                                    ? 'border-[#CA8A04] bg-[#CA8A04]/12 text-[#A16207] dark:text-[#EAB308]'
-                                    : 'border-[#E2E8F0] dark:border-[#1E293B] text-[#64748B] hover:border-[#CA8A04] hover:text-[#A16207]'
-                                }`}
-                              >
-                                <Bookmark
-                                  className={`w-3 h-3 ${isReadLater ? 'fill-current' : ''}`}
-                                />
-                              </button>
-                            </div>
-
-                            <h3 className="text-base font-serif-display font-bold text-[#0F172A] dark:text-[#F8FAFC] group-hover:text-[#1E40AF] dark:group-hover:text-[#38BDF8] transition-colors leading-snug">
-                              {post.title}
-                            </h3>
-
-                            <p className="text-xs font-serif-prose text-[#475569] dark:text-[#94A3B8] line-clamp-2 leading-relaxed">
-                              {String(post.fields.subtitle || post.fields.abstract || '')}
-                            </p>
-                          </div>
-
-                          <div className="pt-2 border-t border-[#E2E8F0]/70 dark:border-[#1E293B] flex items-center justify-between gap-2 text-[11px] text-[#64748B]">
-                            <div className="flex items-center gap-1.5 truncate">
-                              <span className="text-[#1E40AF] dark:text-[#38BDF8] font-medium">
-                                {String(
-                                  post.fields.type ||
-                                    post.tags[0] ||
-                                    t('post.default_type')
-                                )}
-                              </span>
-                              {maxScrollPct > 0 && (
-                                <>
-                                  <span aria-hidden="true">•</span>
-                                  <span className=" text-[#0284C7] dark:text-[#38BDF8]">
-                                    {t('posts.section.reading_progress', {
-                                      percent: maxScrollPct,
-                                    })}
-                                  </span>
-                                </>
-                              )}
-                            </div>
-                            <span className="text-[#1E40AF] dark:text-[#38BDF8] font-medium inline-flex items-center gap-1 shrink-0">
-                              <span>
-                                {maxScrollPct >= 5
-                                  ? t('posts.section.continue_reading')
-                                  : t('posts.card.read')}
-                              </span>
-                              <ArrowLeft className="w-3 h-3" />
-                            </span>
-                          </div>
-                        </article>
-                      );
-                    })}
-                  </div>
-                </div>
-              )}
+              {/* CENTER SINGLE-COLUMN MAIN CONTENT */}
+              <section
+                ref={archiveSectionRef}
+                className="md:col-span-8 lg:col-span-6 min-w-0 space-y-6 pb-10"
+              >
 
               {/* STICKY SECTION HEADER with Filter Trigger Button & Applied Filters Badge */}
-              <div className="sticky top-[68px] z-20 -mx-2 px-2 py-3 bg-[#F8FAFC]/95 dark:bg-[#0B111E]/95 backdrop-blur-md border-b border-[#E2E8F0] dark:border-[#1E293B] flex flex-wrap items-center justify-between gap-3">
+              <div className="sticky top-[68px] z-20 -mx-2 px-2 py-3 bg-[var(--surface-container-lowest)]/95/95 backdrop-blur-md border-b border-[var(--outline-variant)] flex flex-wrap items-center justify-between gap-3">
                 <div className="flex flex-wrap items-baseline gap-2.5">
-                  <h2 className="text-lg sm:text-xl font-serif-display font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
+                  <h2 className="text-lg sm:text-xl font-serif-display font-semibold text-[var(--foreground)]">
                     {hasActiveFilters
                       ? (archiveSearchQuery
                         ? t('posts.archive.search_results_count', { count: archiveTotal, query: archiveSearchQuery })
@@ -2082,11 +1774,11 @@ export const GuestPostsIndexView: React.FC<GuestPostsIndexProps> = ({
                       : t('posts.section.all_posts')}
                   </h2>
                   {archiveSearchQuery && (
-                    <div className="flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-[#E2E8F0]/50 dark:bg-[#1E293B]/50 text-xs text-[#64748B] dark:text-[#94A3B8] shrink-0">
+                    <div className="flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-[var(--outline-variant)]/50 dark:bg-[var(--outline-variant)]/50 text-xs text-[var(--text-muted)] shrink-0">
                       <span className="truncate max-w-[100px] sm:max-w-none">{archiveSearchQuery}</span>
                       <button 
                         onClick={() => setArchiveSearchInput('')}
-                        className="hover:text-[#1E40AF] transition-colors"
+                        className="hover:text-[var(--primary)] transition-colors"
                       >
                         <X className="w-3 h-3" />
                       </button>
@@ -2094,14 +1786,14 @@ export const GuestPostsIndexView: React.FC<GuestPostsIndexProps> = ({
                   )}
                 </div>
                 <div className="relative hidden sm:block">
-                  <Search className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#64748B]" />
+                  <Search className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--text-muted)]" />
                   <input
                     type="text"
                     value={archiveSearchInput}
                     onChange={(e) => setArchiveSearchInput(e.target.value)}
                     placeholder={t('posts.archive.search_placeholder')}
                     aria-label={t('posts.archive.search_aria_label')}
-                    className="w-40 lg:w-56 pr-9 pl-3 py-1.5 rounded-lg border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F1F5F9] dark:bg-[#111A2E] text-sm focus:outline-none focus:ring-2 focus:ring-[#1E40AF]/20 focus:border-[#1E40AF]"
+                    className="w-40 lg:w-56 pr-9 pl-3 py-1.5 rounded-lg border border-[var(--outline-variant)] bg-[var(--surface-container-low)] text-sm focus:outline-none focus:ring-2 focus:ring-[var(--primary)]/20 focus:border-[var(--primary)]"
                   />
                 </div>
 
@@ -2110,7 +1802,7 @@ export const GuestPostsIndexView: React.FC<GuestPostsIndexProps> = ({
                     <button
                       type="button"
                       onClick={resetAllFilters}
-                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium text-[#1E40AF] dark:text-[#38BDF8] hover:bg-[#1E40AF]/10 transition-colors whitespace-nowrap shrink-0"
+                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium text-[var(--primary)] hover:bg-[var(--primary)]/10 transition-colors whitespace-nowrap shrink-0"
                     >
                       <RotateCcw className="w-3.5 h-3.5" />
                       <span>{t('common.reset')}</span>
@@ -2123,8 +1815,8 @@ export const GuestPostsIndexView: React.FC<GuestPostsIndexProps> = ({
                     onClick={() => setShowGlobalGraph((v) => !v)}
                     className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
                       showGlobalGraph
-                        ? 'border-[#1E40AF] bg-[#1E40AF] text-white'
-                        : 'border-[#E2E8F0] dark:border-[#1E293B] bg-[#F1F5F9] dark:bg-[#111A2E] text-[#0F172A] dark:text-[#F1F5F9] hover:border-[#1E40AF]'
+                        ? 'border-[var(--primary)] bg-[var(--primary)] text-white'
+                        : 'border-[var(--outline-variant)] bg-[var(--surface-container-low)] text-[var(--foreground)] dark:text-[var(--surface-container-low)] hover:border-[var(--primary)]'
                     }`}
                   >
                     <Share2 className="w-3.5 h-3.5" />
@@ -2151,8 +1843,8 @@ export const GuestPostsIndexView: React.FC<GuestPostsIndexProps> = ({
                     }}
                     className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg border text-xs font-semibold transition-all whitespace-nowrap shrink-0 ${
                       isFilterMenuOpen || hasActiveFilters
-                        ? 'border-[#1E40AF] bg-[#1E40AF] text-white shadow-xs'
-                        : 'border-[#CBD5E1] dark:border-[#1E293B] bg-[#F1F5F9] dark:bg-[#111A2E] text-[#0F172A] dark:text-[#F1F5F9] hover:border-[#1E40AF]'
+                        ? 'border-[var(--primary)] bg-[var(--primary)] text-white shadow-xs'
+                        : 'border-[var(--outline-variant)] bg-[var(--surface-container-low)] text-[var(--foreground)] dark:text-[var(--surface-container-low)] hover:border-[var(--primary)]'
                     }`}
                   >
                     <SlidersHorizontal className="w-3.5 h-3.5" />
@@ -2161,8 +1853,8 @@ export const GuestPostsIndexView: React.FC<GuestPostsIndexProps> = ({
                       <span
                         className={`px-1.5 py-0.5 rounded-full text-[10px]  font-bold leading-none ${
                           isFilterMenuOpen || hasActiveFilters
-                            ? 'bg-white text-[#1E40AF]'
-                            : 'bg-[#1E40AF] text-white'
+                            ? 'bg-white text-[var(--primary)]'
+                            : 'bg-[var(--primary)] text-white'
                         }`}
                       >
                         {toPersianDigits(activeFilterCount)}
@@ -2177,7 +1869,7 @@ export const GuestPostsIndexView: React.FC<GuestPostsIndexProps> = ({
                 <div className="pt-1">
                   <Suspense
                     fallback={
-                      <div className="h-[460px] rounded-xl border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F1F5F9]/60 dark:bg-[#111A2E]/60 flex items-center justify-center text-xs text-[#64748B]">
+                      <div className="h-[460px] rounded-xl border border-[var(--outline-variant)] bg-[var(--surface-container-low)]/60/60 flex items-center justify-center text-xs text-[var(--text-muted)]">
                         {t('common.loading')}
                       </div>
                     }
@@ -2191,7 +1883,7 @@ export const GuestPostsIndexView: React.FC<GuestPostsIndexProps> = ({
                     />
                   </Suspense>
                   {graphLoading && (
-                    <p className="py-2 text-center text-[11px] text-[#64748B]">
+                    <p className="py-2 text-center text-[11px] text-[var(--text-muted)]">
                       {t('common.loading')}
                     </p>
                   )}
@@ -2200,7 +1892,7 @@ export const GuestPostsIndexView: React.FC<GuestPostsIndexProps> = ({
 
               {/* MONOGRAPH CARDS GRID */}
               {archiveLoading && archivePosts.length === 0 ? (
-                <div className="py-16 text-center text-xs text-[#64748B] dark:text-[#94A3B8] font-sans-ui">
+                <div className="py-16 text-center text-xs text-[var(--text-muted)] font-sans-ui">
                   {t('common.loading_archive')}
                 </div>
               ) : archiveTotal === 0 ? (
@@ -2209,51 +1901,51 @@ export const GuestPostsIndexView: React.FC<GuestPostsIndexProps> = ({
                 selectedType === 'ALL' &&
                 selectedTag === 'ALL' &&
                 Object.keys(dynamicFilters).length === 0 ? (
-                  <div className="py-16 px-6 text-center rounded-2xl border border-dashed border-[#CBD5E1] dark:border-[#1E293B] bg-[#F1F5F9]/50 dark:bg-[#111A2E]/50 space-y-4 font-sans-ui max-w-2xl mx-auto my-4">
-                    <div className="w-14 h-14 rounded-2xl bg-[#1E40AF]/10 dark:bg-[#38BDF8]/10 text-[#1E40AF] dark:text-[#38BDF8] flex items-center justify-center mx-auto shadow-xs">
+                  <div className="py-16 px-6 text-center rounded-2xl border border-dashed border-[var(--outline-variant)] bg-[var(--surface-container-low)]/50/50 space-y-4 font-sans-ui max-w-2xl mx-auto my-4">
+                    <div className="w-14 h-14 rounded-2xl bg-[var(--primary)]/10 dark:bg-[var(--primary)]/10 text-[var(--primary)] flex items-center justify-center mx-auto shadow-xs">
                       <BookOpen className="w-7 h-7" />
                     </div>
                     <div className="space-y-1.5">
-                      <h3 className="text-lg font-serif-display font-bold text-[#0F172A] dark:text-[#F8FAFC]">
+                      <h3 className="text-lg font-serif-display font-bold text-[var(--foreground)]">
                         {t('posts.empty_fresh.title')}
                       </h3>
-                      <p className="text-xs text-[#475569] dark:text-[#94A3B8] leading-relaxed max-w-lg mx-auto">
+                      <p className="text-xs text-[var(--text-secondary)] leading-relaxed max-w-lg mx-auto">
                         {t('posts.empty_fresh.desc')}
                       </p>
                     </div>
                     <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
                       <a
                         href="/editor"
-                        className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#1E40AF] text-white text-xs font-semibold hover:bg-[#1E3A8A] transition-colors shadow-xs"
+                        className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[var(--primary)] text-white text-xs font-semibold hover:bg-[var(--primary-hover)] transition-colors shadow-xs"
                       >
                         <PenTool className="w-3.5 h-3.5" />
                         <span>{t('posts.empty_fresh.cta_editor')}</span>
                       </a>
                       <a
                         href="/auth"
-                        className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-[#CBD5E1] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#0B111E] text-xs font-semibold text-[#0F172A] dark:text-[#F8FAFC] hover:border-[#1E40AF] transition-colors"
+                        className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-[var(--outline-variant)] bg-[var(--surface-container-lowest)] text-xs font-semibold text-[var(--foreground)] hover:border-[var(--primary)] transition-colors"
                       >
                         <Lock className="w-3.5 h-3.5" />
                         <span>{t('posts.empty_fresh.cta_login')}</span>
                       </a>
                     </div>
-                    <p className="text-[11px] text-[#64748B] dark:text-[#64748B] pt-2" dir="ltr">
-                      Tip: Run <code className="px-1.5 py-0.5 rounded bg-[#E2E8F0] dark:bg-[#1E293B] text-[#1E40AF] dark:text-[#38BDF8] font-mono">pnpm run dev:mock</code> or <code className="px-1.5 py-0.5 rounded bg-[#E2E8F0] dark:bg-[#1E293B] text-[#1E40AF] dark:text-[#38BDF8] font-mono">pnpm run seed</code> to populate test data.
+                    <p className="text-[11px] text-[var(--text-muted)] pt-2" dir="ltr">
+                      Tip: Run <code className="px-1.5 py-0.5 rounded bg-[var(--outline-variant)] dark:bg-[var(--outline-variant)] text-[var(--primary)] font-mono">pnpm run dev:mock</code> or <code className="px-1.5 py-0.5 rounded bg-[var(--outline-variant)] dark:bg-[var(--outline-variant)] text-[var(--primary)] font-mono">pnpm run seed</code> to populate test data.
                     </p>
                   </div>
                 ) : (
-                  <div className="py-16 text-center rounded-lg border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F1F5F9]/40 dark:bg-[#111A2E]/40 space-y-3 font-sans-ui">
-                    <BookOpen className="w-7 h-7 text-[#64748B] mx-auto opacity-60" />
+                  <div className="py-16 text-center rounded-lg border border-[var(--outline-variant)] bg-[var(--surface-container-low)]/40/40 space-y-3 font-sans-ui">
+                    <BookOpen className="w-7 h-7 text-[var(--text-muted)] mx-auto opacity-60" />
                     <div className="text-base font-serif-display font-medium">
                       {t('posts.empty.title')}
                     </div>
-                    <p className="text-xs text-[#64748B] max-w-md mx-auto">
+                    <p className="text-xs text-[var(--text-muted)] max-w-md mx-auto">
                       {t('posts.empty.desc')}
                     </p>
                     <button
                       type="button"
                       onClick={resetAllFilters}
-                      className="px-4 py-2 rounded-md bg-[#1E40AF] text-white text-xs font-medium hover:bg-[#1E3A8A]"
+                      className="px-4 py-2 rounded-md bg-[var(--primary)] text-white text-xs font-medium hover:bg-[var(--primary-hover)]"
                     >
                       {t('common.clear_all')}
                     </button>
@@ -2275,10 +1967,10 @@ export const GuestPostsIndexView: React.FC<GuestPostsIndexProps> = ({
                           key={post.id}
                           onClick={() => onOpenPost(post.id)}
                           style={itemMotion.style}
-                          className={`group cursor-pointer flex flex-col justify-between border-b border-[#E2E8F0] dark:border-[#1E293B] pb-6 ${itemMotion.className}`}
+                          className={`group cursor-pointer flex flex-col justify-between border-b border-[var(--outline-variant)] pb-6 ${itemMotion.className}`}
                         >
                         <div className="space-y-3 min-w-0">
-                          <div className="aspect-[16/10] w-full overflow-hidden rounded-md border border-[#E2E8F0] dark:border-[#1E293B] bg-[#E2E8F0] dark:bg-[#1E293B]">
+                          <div className="aspect-[16/10] w-full overflow-hidden rounded-md border border-[var(--outline-variant)] bg-[var(--outline-variant)] dark:bg-[var(--outline-variant)]">
                             <ImageWithFallback
                               src={post.coverImage || ''}
                               alt={post.title}
@@ -2286,8 +1978,8 @@ export const GuestPostsIndexView: React.FC<GuestPostsIndexProps> = ({
                             />
                           </div>
 
-                          <div className="flex flex-nowrap items-center gap-1.5 min-w-0 text-xs text-[#64748B] dark:text-[#94A3B8] font-sans-ui">
-                            <span className="shrink-0 text-[#1E40AF] dark:text-[#38BDF8] font-semibold">
+                          <div className="flex flex-nowrap items-center gap-1.5 min-w-0 text-xs text-[var(--text-muted)] font-sans-ui">
+                            <span className="shrink-0 text-[var(--primary)] font-semibold">
                               {String(
                                 post.fields.type ||
                                   post.tags[0] ||
@@ -2297,29 +1989,29 @@ export const GuestPostsIndexView: React.FC<GuestPostsIndexProps> = ({
                             {post.fields.subSubtitle && (
                               <span className="flex min-w-0 flex-1 items-center gap-1.5 overflow-hidden">
                                 <span aria-hidden="true" className="shrink-0">•</span>
-                                <span className="min-w-0 truncate font-serif-display font-semibold text-[#475569] dark:text-[#94A3B8]">
+                                <span className="min-w-0 truncate font-serif-display font-semibold text-[var(--text-secondary)]">
                                   {String(post.fields.subSubtitle)}
                                 </span>
                               </span>
                             )}
                           </div>
 
-                          <h3 className="text-xl sm:text-2xl font-serif-display font-bold text-[#0F172A] dark:text-[#F8FAFC] group-hover:text-[#1E40AF] dark:group-hover:text-[#38BDF8] transition-colors leading-snug">
+                          <h3 className="text-xl sm:text-2xl font-serif-display font-bold text-[var(--foreground)] group-hover:text-[var(--primary)] dark:group-hover:text-[var(--primary)] transition-colors leading-snug">
                             <bdi>{toPersianDigits(post.title)}</bdi>
                           </h3>
 
                           {post.fields.subtitle && (
-                            <p className="font-serif-display font-medium text-sm text-[#334155] dark:text-[#CBD5E1] line-clamp-3 leading-relaxed">
+                            <p className="font-serif-display font-medium text-sm text-[var(--on-surface-variant)] line-clamp-3 leading-relaxed">
                               <bdi>{toPersianDigits(String(post.fields.subtitle))}</bdi>
                             </p>
                           )}
 
-                          <p className="font-serif-prose text-sm text-[#475569] dark:text-[#94A3B8] line-clamp-3 leading-relaxed">
+                          <p className="font-serif-prose text-sm text-[var(--text-secondary)] line-clamp-3 leading-relaxed">
                             {String(post.fields.abstract || post.fields.description || '')}
                           </p>
 
                           {post.tags.length > 0 && (
-                            <div className="truncate pt-0.5 text-[11px] text-[#64748B]">
+                            <div className="truncate pt-0.5 text-[11px] text-[var(--text-muted)]">
                               {post.tags.slice(0, 4).map((tName) => (
                                 <button
                                   key={tName}
@@ -2330,7 +2022,7 @@ export const GuestPostsIndexView: React.FC<GuestPostsIndexProps> = ({
                                       onOpenTag(tName);
                                     }
                                   }}
-                                  className="inline whitespace-nowrap me-1.5 hover:text-[#1E40AF] dark:hover:text-[#38BDF8] hover:underline transition-colors"
+                                  className="inline whitespace-nowrap me-1.5 hover:text-[var(--primary)] hover:underline transition-colors"
                                 >
                                   <bdi>#{tName}</bdi>
                                 </button>
@@ -2339,7 +2031,7 @@ export const GuestPostsIndexView: React.FC<GuestPostsIndexProps> = ({
                           )}
                         </div>
 
-                        <div className="@container pt-3 flex flex-col gap-2 min-w-0 text-xs text-[#64748B] font-sans-ui">
+                        <div className="@container pt-3 flex flex-col gap-2 min-w-0 text-xs text-[var(--text-muted)] font-sans-ui">
                           <div className="flex min-w-0 items-center gap-2 overflow-hidden">
                             <span className="truncate">{post.authorName}</span>
                             <span aria-hidden="true" className="shrink-0">•</span>
@@ -2370,7 +2062,7 @@ export const GuestPostsIndexView: React.FC<GuestPostsIndexProps> = ({
                                     }}
                                     title={t('posts.section.continue_reading')}
                                     aria-label={t('posts.section.continue_reading')}
-                                    className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap px-2 py-1 rounded border border-[#1E40AF]/40 bg-[#1E40AF]/10 text-[#1E40AF] dark:text-[#38BDF8] hover:bg-[#1E40AF] hover:text-white text-[11px]  font-semibold transition-colors"
+                                    className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap px-2 py-1 rounded border border-[var(--primary)]/40 bg-[var(--primary)]/10 text-[var(--primary)] hover:bg-[var(--primary)] hover:text-white text-[11px]  font-semibold transition-colors"
                                   >
                                     <PlayCircle className="w-3 h-3 shrink-0" />
                                     <span className="hidden @min-[20rem]:inline">
@@ -2400,8 +2092,8 @@ export const GuestPostsIndexView: React.FC<GuestPostsIndexProps> = ({
                               }
                               className={`inline-flex shrink-0 items-center gap-1 whitespace-nowrap px-2 py-1 rounded border text-[11px] transition-colors ${
                                 visitorProfile?.readLaterPostIds?.includes(post.id)
-                                  ? 'border-[#CA8A04] bg-[#CA8A04]/12 text-[#A16207] dark:text-[#EAB308] font-semibold'
-                                  : 'border-[#E2E8F0] dark:border-[#1E293B] text-[#64748B] hover:border-[#CA8A04] hover:text-[#A16207]'
+                                  ? 'border-[var(--tertiary)] bg-[var(--tertiary)]/12 text-[var(--on-tertiary-container)] dark:text-[var(--tertiary)] font-semibold'
+                                  : 'border-[var(--outline-variant)] text-[var(--text-muted)] hover:border-[var(--tertiary)] hover:text-[var(--on-tertiary-container)]'
                               }`}
                             >
                               <Bookmark
@@ -2428,8 +2120,8 @@ export const GuestPostsIndexView: React.FC<GuestPostsIndexProps> = ({
                               aria-label={t('post.action.like')}
                               className={`inline-flex shrink-0 items-center gap-1 whitespace-nowrap px-2 py-1 rounded border text-[11px]  transition-colors ${
                                 visitorProfile?.likedPostIds?.includes(post.id)
-                                  ? 'border-[#1E40AF] bg-[#1E40AF]/12 text-[#1E40AF] dark:text-[#38BDF8] font-semibold'
-                                  : 'border-[#E2E8F0] dark:border-[#1E293B] text-[#64748B] hover:border-[#1E40AF] hover:text-[#1E40AF]'
+                                  ? 'border-[var(--primary)] bg-[var(--primary)]/12 text-[var(--primary)] font-semibold'
+                                  : 'border-[var(--outline-variant)] text-[var(--text-muted)] hover:border-[var(--primary)] hover:text-[var(--primary)]'
                               }`}
                             >
                               <Heart
@@ -2476,7 +2168,7 @@ export const GuestPostsIndexView: React.FC<GuestPostsIndexProps> = ({
         <AnimatedPresence
           present={isFilterMenuOpen && !isHeroSearchActive && isDesktopLg}
           variant="sidebar"
-          className="hidden lg:block w-80 xl:w-84 shrink-0 sticky top-[84px]"
+          className="hidden lg:block w-80 xl:w-84 shrink-0 sticky top-[116px]"
         >
           <aside className="rounded-xl border border-border bg-background shadow-sm overflow-hidden font-sans-ui">
             {renderCollapsibleFilterMenuContent(false)}
@@ -2497,8 +2189,9 @@ export const GuestPostsIndexView: React.FC<GuestPostsIndexProps> = ({
             {renderCollapsibleFilterMenuContent(false)}
           </SheetContent>
         </Sheet>
+        </div>
       </div>
-    </div>
+    </>
   );
 };
 
@@ -2882,7 +2575,7 @@ export const GuestPostDetailView: React.FC<GuestPostDetailProps> = ({
       <div className="fixed top-0 left-0 right-0 z-40 h-0.5 bg-transparent pointer-events-none">
         <div
           style={{ width: `${scrollProgress}%` }}
-          className="h-full bg-[#1E40AF] dark:bg-[#38BDF8] transition-all duration-75"
+          className="h-full bg-[var(--primary)] dark:bg-[var(--primary)] transition-all duration-75"
         />
       </div>
 
@@ -2918,9 +2611,9 @@ export const GuestPostDetailView: React.FC<GuestPostDetailProps> = ({
                   className="inline-flex items-center gap-1.5 px-2.5 h-8 text-xs font-medium text-text-secondary hover:text-foreground hover:bg-surface/60 transition-colors cursor-pointer"
                   title={t('post.action.notes')}
                 >
-                  <Highlighter className="w-3.5 h-3.5 text-[#CA8A04] dark:text-[#EAB308]" />
+                  <Highlighter className="w-3.5 h-3.5 text-[var(--tertiary)] dark:text-[var(--tertiary)]" />
                   <span>{t('post.action.notes')}</span>
-                  <span className="text-[11px] font-bold text-[#1E40AF] dark:text-[#38BDF8]">
+                  <span className="text-[11px] font-bold text-[var(--primary)]">
                     ({toPersianDigits(postReaderNotes.length)})
                   </span>
                 </button>
@@ -2931,7 +2624,7 @@ export const GuestPostDetailView: React.FC<GuestPostDetailProps> = ({
                   <DropdownMenuTrigger asChild>
                     <button
                       type="button"
-                      className="px-2 h-8 text-muted-foreground hover:text-[#1E40AF] dark:hover:text-[#38BDF8] hover:bg-surface/60 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                      className="px-2 h-8 text-muted-foreground hover:text-[var(--primary)] hover:bg-surface/60 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                       title={t('reader.notes.more_options')}
                       aria-label={t('reader.notes.more_options')}
                     >
@@ -2947,14 +2640,14 @@ export const GuestPostDetailView: React.FC<GuestPostDetailProps> = ({
                       disabled={postReaderNotes.length === 0}
                       onSelect={handleExportNotesPdf}
                     >
-                      <Printer className="w-3.5 h-3.5 text-[#1E40AF] dark:text-[#38BDF8] shrink-0" />
+                      <Printer className="w-3.5 h-3.5 text-[var(--primary)] shrink-0" />
                       <span>{t('reader.notes.export_pdf')}</span>
                     </DropdownMenuItem>
                     <DropdownMenuItem
                       disabled={postReaderNotes.length === 0}
                       onSelect={handleExportNotesMarkdown}
                     >
-                      <FileText className="w-3.5 h-3.5 text-[#CA8A04] dark:text-[#EAB308] shrink-0" />
+                      <FileText className="w-3.5 h-3.5 text-[var(--tertiary)] dark:text-[var(--tertiary)] shrink-0" />
                       <span>{t('reader.notes.export_markdown')}</span>
                     </DropdownMenuItem>
                   </DropdownMenuContent>
@@ -2970,7 +2663,7 @@ export const GuestPostDetailView: React.FC<GuestPostDetailProps> = ({
             >
               <Bookmark
                 className={`w-3.5 h-3.5 ${
-                  isPostReadLater ? 'fill-current' : 'text-[#CA8A04] dark:text-[#EAB308]'
+                  isPostReadLater ? 'fill-current' : 'text-[var(--tertiary)] dark:text-[var(--tertiary)]'
                 }`}
               />
               <span>
@@ -2988,7 +2681,7 @@ export const GuestPostDetailView: React.FC<GuestPostDetailProps> = ({
             >
               <Heart
                 className={`w-3.5 h-3.5 ${
-                  isPostLiked ? 'fill-current' : 'text-[#1E40AF] dark:text-[#38BDF8]'
+                  isPostLiked ? 'fill-current' : 'text-[var(--primary)]'
                 }`}
               />
               <span>
@@ -3004,7 +2697,7 @@ export const GuestPostDetailView: React.FC<GuestPostDetailProps> = ({
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button type="button" variant="outline" size="sm">
-                  <MoreHorizontal className="w-3.5 h-3.5 text-[#1E40AF] dark:text-[#38BDF8]" />
+                  <MoreHorizontal className="w-3.5 h-3.5 text-[var(--primary)]" />
                   <span>{t('post.reading_options.title')}</span>
                 </Button>
               </DropdownMenuTrigger>
@@ -3020,10 +2713,10 @@ export const GuestPostDetailView: React.FC<GuestPostDetailProps> = ({
                   className="justify-between"
                 >
                   <span className="flex items-center gap-2">
-                    <Languages className="w-3.5 h-3.5 text-[#1E40AF] dark:text-[#38BDF8]" />
+                    <Languages className="w-3.5 h-3.5 text-[var(--primary)]" />
                     <span>{t('tags.detail.text_direction')}</span>
                   </span>
-                  <span className="font-semibold text-[#1E40AF] dark:text-[#38BDF8]">
+                  <span className="font-semibold text-[var(--primary)]">
                     {readerDirection === 'RTL'
                       ? t('post.reading_options.rtl')
                       : t('post.reading_options.ltr')}
@@ -3040,7 +2733,7 @@ export const GuestPostDetailView: React.FC<GuestPostDetailProps> = ({
                 >
                   <span className="flex items-center gap-2">
                     {readerJustify ? (
-                      <AlignJustify className="w-3.5 h-3.5 text-[#1E40AF] dark:text-[#38BDF8]" />
+                      <AlignJustify className="w-3.5 h-3.5 text-[var(--primary)]" />
                     ) : (
                       <AlignLeft className="w-3.5 h-3.5 text-muted-foreground" />
                     )}
@@ -3059,14 +2752,14 @@ export const GuestPostDetailView: React.FC<GuestPostDetailProps> = ({
                   disabled={postReaderNotes.length === 0}
                   onSelect={handleExportNotesPdf}
                 >
-                  <Printer className="w-3.5 h-3.5 text-[#1E40AF] dark:text-[#38BDF8] shrink-0" />
+                  <Printer className="w-3.5 h-3.5 text-[var(--primary)] shrink-0" />
                   <span>{t('reader.notes.export_pdf')}</span>
                 </DropdownMenuItem>
                 <DropdownMenuItem
                   disabled={postReaderNotes.length === 0}
                   onSelect={handleExportNotesMarkdown}
                 >
-                  <FileText className="w-3.5 h-3.5 text-[#CA8A04] dark:text-[#EAB308] shrink-0" />
+                  <FileText className="w-3.5 h-3.5 text-[var(--tertiary)] dark:text-[var(--tertiary)] shrink-0" />
                   <span>{t('reader.notes.export_markdown')}</span>
                 </DropdownMenuItem>
               </DropdownMenuContent>
@@ -3089,16 +2782,16 @@ export const GuestPostDetailView: React.FC<GuestPostDetailProps> = ({
       <article className="max-w-3xl mx-auto px-6 pt-10 sm:pt-14">
         <header
           dir={readerDirection === 'RTL' ? 'rtl' : 'ltr'}
-          className="space-y-5 pb-8 border-b border-[#E2E8F0] dark:border-[#1E293B]"
+          className="space-y-5 pb-8 border-b border-[var(--outline-variant)]"
         >
-          <div className="flex flex-wrap items-center gap-2 text-xs text-[#64748B] dark:text-[#94A3B8] font-sans-ui">
-            <span className="px-2.5 py-0.5 rounded bg-[#1E40AF]/12 text-[#1E40AF] dark:text-[#38BDF8] font-semibold">
+          <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--text-muted)] font-sans-ui">
+            <span className="px-2.5 py-0.5 rounded bg-[var(--primary)]/12 text-[var(--primary)] font-semibold">
               {String(post.fields.type || post.tags[0] || t('post.default_type'))}
             </span>
             {post.fields.subSubtitle && (
               <>
                 <span aria-hidden="true">•</span>
-                <span className="font-serif-display font-semibold text-[#475569] dark:text-[#94A3B8]">
+                <span className="font-serif-display font-semibold text-[var(--text-secondary)]">
                   {String(post.fields.subSubtitle)}
                 </span>
               </>
@@ -3121,12 +2814,12 @@ export const GuestPostDetailView: React.FC<GuestPostDetailProps> = ({
             )}
           </div>
 
-          <h1 className="text-3xl sm:text-5xl lg:text-[52px] font-serif-display font-black text-[#0F172A] dark:text-[#F8FAFC] leading-[1.18] tracking-tight">
+          <h1 className="text-3xl sm:text-5xl lg:text-[52px] font-serif-display font-black text-[var(--foreground)] leading-[1.18] tracking-tight">
             <bdi>{toPersianDigits(post.title)}</bdi>
           </h1>
 
           {post.fields.subtitle && (
-            <p className="text-xl sm:text-2xl font-serif-display font-bold text-[#1E293B] dark:text-[#E2E8F0] leading-relaxed">
+            <p className="text-xl sm:text-2xl font-serif-display font-bold text-[var(--outline-variant)] leading-relaxed">
               <bdi>{toPersianDigits(String(post.fields.subtitle))}</bdi>
             </p>
           )}
@@ -3139,7 +2832,7 @@ export const GuestPostDetailView: React.FC<GuestPostDetailProps> = ({
                   type="button"
                   onClick={() => onOpenTag?.(tName)}
                   title={`#${tName}`}
-                  className="px-2.5 py-0.5 rounded bg-[#E2E8F0] dark:bg-[#1E293B] hover:bg-[#1E40AF] hover:text-white text-[11px]  text-[#475569] dark:text-[#94A3B8] transition-colors"
+                  className="px-2.5 py-0.5 rounded bg-[var(--outline-variant)] dark:bg-[var(--outline-variant)] hover:bg-[var(--primary)] hover:text-white text-[11px]  text-[var(--text-secondary)] transition-colors"
                 >
                   <bdi>#{tName}</bdi>
                 </button>
@@ -3148,20 +2841,20 @@ export const GuestPostDetailView: React.FC<GuestPostDetailProps> = ({
           )}
 
           {(post.fields.abstract || post.fields.description) && (
-            <div className="p-4 rounded-lg border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F1F5F9]/75 dark:bg-[#111A2E] space-y-1">
-              <div className="text-[10px]  uppercase tracking-wider text-[#1E40AF] dark:text-[#38BDF8] font-sans-ui">
+            <div className="p-4 rounded-lg border border-[var(--outline-variant)] bg-[var(--surface-container-low)]/75 space-y-1">
+              <div className="text-[10px]  uppercase tracking-wider text-[var(--primary)] font-sans-ui">
                 {t('post.abstract_label')}
               </div>
-              <p className="text-base sm:text-lg font-serif-prose text-[#1E293B] dark:text-[#E2E8F0] leading-relaxed">
+              <p className="text-base sm:text-lg font-serif-prose text-[var(--outline-variant)] leading-relaxed">
                 {String(post.fields.abstract || post.fields.description)}
               </p>
             </div>
           )}
 
-          <dl className="pt-4 grid grid-cols-2 sm:grid-cols-4 gap-4 border-t border-[#E2E8F0] dark:border-[#1E293B] font-sans-ui text-xs">
+          <dl className="pt-4 grid grid-cols-2 sm:grid-cols-4 gap-4 border-t border-[var(--outline-variant)] font-sans-ui text-xs">
             <div>
-              <dt className="text-[#64748B] dark:text-[#94A3B8]">{t('post.author')}</dt>
-              <dd className="font-medium text-[#0F172A] dark:text-[#F8FAFC] mt-0.5">
+              <dt className="text-[var(--text-muted)]">{t('post.author')}</dt>
+              <dd className="font-medium text-[var(--foreground)] mt-0.5">
                 {post.authorName}
               </dd>
             </div>
@@ -3181,8 +2874,8 @@ export const GuestPostDetailView: React.FC<GuestPostDetailProps> = ({
               )
               .map((fieldDef) => (
                 <div key={fieldDef.id}>
-                  <dt className="text-[#64748B] dark:text-[#94A3B8]">{fieldDef.label}</dt>
-                  <dd className="font-medium  text-[#0F172A] dark:text-[#F8FAFC] mt-0.5">
+                  <dt className="text-[var(--text-muted)]">{fieldDef.label}</dt>
+                  <dd className="font-medium  text-[var(--foreground)] mt-0.5">
                     {fieldDef.type === 'DATE'
                       ? formatDateShort(String(post.fields[fieldDef.name]))
                       : toPersianDigits(String(post.fields[fieldDef.name]))}
@@ -3194,7 +2887,7 @@ export const GuestPostDetailView: React.FC<GuestPostDetailProps> = ({
 
         {post.coverImage && (
           <figure className="my-10">
-            <div className="overflow-hidden rounded-lg border border-[#E2E8F0] dark:border-[#1E293B] bg-[#E2E8F0] dark:bg-[#1E293B]">
+            <div className="overflow-hidden rounded-lg border border-[var(--outline-variant)] bg-[var(--outline-variant)] dark:bg-[var(--outline-variant)]">
               <ImageWithFallback
                 src={post.coverImage}
                 alt={post.title}
@@ -3208,15 +2901,15 @@ export const GuestPostDetailView: React.FC<GuestPostDetailProps> = ({
         {/* Subtle Reader Annotation Tip Banner */}
         <div
           dir="rtl"
-          className="mt-4 px-3.5 py-2 rounded-lg border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F1F5F9]/60 dark:bg-[#111A2E]/60 flex flex-wrap items-center justify-between gap-2 font-sans-ui text-[11px] text-[#475569] dark:text-[#94A3B8]"
+          className="mt-4 px-3.5 py-2 rounded-lg border border-[var(--outline-variant)] bg-[var(--surface-container-low)]/60/60 flex flex-wrap items-center justify-between gap-2 font-sans-ui text-[11px] text-[var(--text-secondary)]"
         >
           <span className="inline-flex items-center gap-1.5">
-            <Highlighter className="w-3.5 h-3.5 text-[#CA8A04] dark:text-[#EAB308] shrink-0" />
+            <Highlighter className="w-3.5 h-3.5 text-[var(--tertiary)] dark:text-[var(--tertiary)] shrink-0" />
             <span>{t('post.annotation_tip')}</span>
           </span>
           {postReaderNotes.length > 0 && (
             <div className="flex items-center gap-2">
-              <span className="text-[#A16207] dark:text-[#FACC15] font-semibold">
+              <span className="text-[var(--on-tertiary-container)] dark:text-[var(--on-tertiary-container)] font-semibold">
                 {t('post.annotation_active_count', { count: postReaderNotes.length })}
               </span>
               <DropdownMenu>
@@ -3225,7 +2918,7 @@ export const GuestPostDetailView: React.FC<GuestPostDetailProps> = ({
                     type="button"
                     variant="outline"
                     size="xs"
-                    className="h-6 px-2 border-[#CA8A04]/40 bg-[#CA8A04]/10 hover:bg-[#CA8A04]/20 text-[#A16207] dark:text-[#FACC15]"
+                    className="h-6 px-2 border-[var(--tertiary)]/40 bg-[var(--tertiary)]/10 hover:bg-[var(--tertiary)]/20 text-[var(--on-tertiary-container)] dark:text-[var(--on-tertiary-container)]"
                     title={t('reader.notes.more_options')}
                   >
                     <MoreHorizontal className="w-3 h-3" />
@@ -3234,11 +2927,11 @@ export const GuestPostDetailView: React.FC<GuestPostDetailProps> = ({
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" className="w-52">
                   <DropdownMenuItem onSelect={handleExportNotesPdf}>
-                    <Printer className="w-3.5 h-3.5 text-[#1E40AF] dark:text-[#38BDF8]" />
+                    <Printer className="w-3.5 h-3.5 text-[var(--primary)]" />
                     <span>{t('reader.notes.export_pdf')}</span>
                   </DropdownMenuItem>
                   <DropdownMenuItem onSelect={handleExportNotesMarkdown}>
-                    <FileText className="w-3.5 h-3.5 text-[#CA8A04] dark:text-[#EAB308]" />
+                    <FileText className="w-3.5 h-3.5 text-[var(--tertiary)] dark:text-[var(--tertiary)]" />
                     <span>{t('reader.notes.export_markdown')}</span>
                   </DropdownMenuItem>
                 </DropdownMenuContent>
@@ -3261,7 +2954,7 @@ export const GuestPostDetailView: React.FC<GuestPostDetailProps> = ({
             className="fixed z-50 font-sans-ui"
           >
             {!selectionMenu.showNoteInput ? (
-              <div className="flex items-center gap-1 p-1.5 rounded-xl border border-[#CBD5E1] dark:border-[#1E293B] bg-[#0F172A] dark:bg-[#F8FAFC] text-[#F8FAFC] dark:text-[#0F172A] shadow-2xl">
+              <div className="flex items-center gap-1 p-1.5 rounded-xl border border-[var(--outline-variant)] bg-[var(--foreground)] text-[var(--surface-container-lowest)] shadow-2xl">
                 <button
                   type="button"
                   onClick={() => {
@@ -3271,7 +2964,7 @@ export const GuestPostDetailView: React.FC<GuestPostDetailProps> = ({
                   }}
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg hover:bg-white/15 dark:hover:bg-black/10 text-xs font-semibold transition-colors whitespace-nowrap"
                 >
-                  <Highlighter className="w-3.5 h-3.5 text-[#EAB308]" />
+                  <Highlighter className="w-3.5 h-3.5 text-[var(--tertiary)]" />
                   <span>{t('post.selection.highlight')}</span>
                 </button>
 
@@ -3284,7 +2977,7 @@ export const GuestPostDetailView: React.FC<GuestPostDetailProps> = ({
                       prev ? { ...prev, showNoteInput: true } : null
                     )
                   }
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#1E40AF] hover:bg-[#1E3A8A] text-white text-xs font-semibold transition-colors whitespace-nowrap"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--primary)] hover:bg-[var(--primary-hover)] text-white text-xs font-semibold transition-colors whitespace-nowrap"
                 >
                   <MessageSquareText className="w-3.5 h-3.5" />
                   <span>{t('post.selection.add_note')}</span>
@@ -3305,7 +2998,7 @@ export const GuestPostDetailView: React.FC<GuestPostDetailProps> = ({
             ) : (
               <div className="w-80 sm:w-96 p-3.5 rounded-xl border border-border bg-card text-foreground shadow-2xl space-y-2.5">
                 <div className="flex items-center justify-between gap-2 text-xs">
-                  <span className="font-bold text-[#1E40AF] dark:text-[#38BDF8] inline-flex items-center gap-1.5">
+                  <span className="font-bold text-[var(--primary)] inline-flex items-center gap-1.5">
                     <MessageSquareText className="w-3.5 h-3.5" />
                     <span>{t('post.selection.add_note')}</span>
                   </span>
@@ -3321,7 +3014,7 @@ export const GuestPostDetailView: React.FC<GuestPostDetailProps> = ({
                   </Button>
                 </div>
 
-                <div className="p-2 rounded border-r-2 border-[#CA8A04] bg-[#CA8A04]/12 text-[11px] font-serif-prose text-text-secondary line-clamp-2">
+                <div className="p-2 rounded border-r-2 border-[var(--tertiary)] bg-[var(--tertiary)]/12 text-[11px] font-serif-prose text-text-secondary line-clamp-2">
                   «{selectionMenu.text}»
                 </div>
 
@@ -3395,19 +3088,19 @@ export const GuestPostDetailView: React.FC<GuestPostDetailProps> = ({
         {post.fields.resources && (
           <section
             dir={readerDirection === 'RTL' ? 'rtl' : 'ltr'}
-            className="mt-14 pt-8 border-t border-[#E2E8F0] dark:border-[#1E293B] font-sans-ui"
+            className="mt-14 pt-8 border-t border-[var(--outline-variant)] font-sans-ui"
           >
-            <h2 className="text-xs  uppercase tracking-wider text-[#1E40AF] dark:text-[#38BDF8] mb-3">
+            <h2 className="text-xs  uppercase tracking-wider text-[var(--primary)] mb-3">
               {t('post.references_title')}
             </h2>
-            <ul className="space-y-2 text-xs text-[#475569] dark:text-[#94A3B8] bg-[#F1F5F9]/60 dark:bg-[#111A2E] p-4 rounded-lg border border-[#E2E8F0] dark:border-[#1E293B]">
+            <ul className="space-y-2 text-xs text-[var(--text-secondary)] bg-[var(--surface-container-low)]/60 p-4 rounded-lg border border-[var(--outline-variant)]">
               {String(post.fields.resources)
                 .split(/\n|[·•]/)
                 .map((r) => r.trim())
                 .filter(Boolean)
                 .map((item, idx) => (
                   <li key={idx} className="flex items-start gap-2.5">
-                    <span className=" text-[#1E40AF] dark:text-[#38BDF8] shrink-0">
+                    <span className=" text-[var(--primary)] shrink-0">
                       [{toPersianDigits(idx + 1)}]
                     </span>
                     <span className="leading-relaxed">
@@ -3433,10 +3126,10 @@ export const GuestPostDetailView: React.FC<GuestPostDetailProps> = ({
         />
 
         {/* INTERACTIVE LOCAL KNOWLEDGE GRAPH VIEW (Lazy-loaded Cytoscape chunk) */}
-        <section className="mt-14 pt-10 border-t border-[#E2E8F0] dark:border-[#1E293B]">
+        <section className="mt-14 pt-10 border-t border-[var(--outline-variant)]">
           <Suspense
             fallback={
-              <div className="h-[420px] rounded-xl border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F1F5F9]/60 dark:bg-[#111A2E]/60 flex items-center justify-center text-xs text-[#64748B]">
+              <div className="h-[420px] rounded-xl border border-[var(--outline-variant)] bg-[var(--surface-container-low)]/60/60 flex items-center justify-center text-xs text-[var(--text-muted)]">
                 {t('common.loading')}
               </div>
             }
@@ -3454,11 +3147,11 @@ export const GuestPostDetailView: React.FC<GuestPostDetailProps> = ({
 
         {/* PERSONALIZED ARTICLE FOOTER RECOMMENDATIONS */}
         {recommendedFooterItems.length > 0 && (
-          <section className="mt-14 pt-10 border-t border-[#E2E8F0] dark:border-[#1E293B] font-sans-ui space-y-5">
+          <section className="mt-14 pt-10 border-t border-[var(--outline-variant)] font-sans-ui space-y-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-[#1E40AF] dark:text-[#38BDF8]" />
-                <h2 className="text-lg font-serif-display font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
+                <Sparkles className="w-4 h-4 text-[var(--primary)]" />
+                <h2 className="text-lg font-serif-display font-semibold text-[var(--foreground)]">
                   {t('post.related_posts')}
                 </h2>
               </div>
@@ -3477,11 +3170,11 @@ export const GuestPostDetailView: React.FC<GuestPostDetailProps> = ({
                     });
                     onNavigatePost(rel.id);
                   }}
-                  className="group cursor-pointer p-4 rounded-lg border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F1F5F9]/55 dark:bg-[#111A2E] hover:border-[#1E40AF] transition-colors flex flex-col justify-between gap-3"
+                  className="group cursor-pointer p-4 rounded-lg border border-[var(--outline-variant)] bg-[var(--surface-container-low)]/55 hover:border-[var(--primary)] transition-colors flex flex-col justify-between gap-3"
                 >
                   <div className="space-y-1.5">
                     <div className="flex items-center justify-between gap-1 text-[11px]">
-                      <span className="text-[#0284C7] dark:text-[#38BDF8] font-medium truncate">
+                      <span className="text-[var(--primary-hover)] font-medium truncate">
                         {reasons[0]}
                       </span>
                       <div className="flex items-center gap-1 shrink-0">
@@ -3493,8 +3186,8 @@ export const GuestPostDetailView: React.FC<GuestPostDetailProps> = ({
                           }}
                           className={`p-1 rounded border transition-colors shrink-0 ${
                             visitorProfile?.readLaterPostIds?.includes(rel.id)
-                              ? 'border-[#CA8A04] bg-[#CA8A04]/12 text-[#A16207] dark:text-[#EAB308]'
-                              : 'border-[#E2E8F0] dark:border-[#1E293B] text-[#64748B] hover:text-[#CA8A04]'
+                              ? 'border-[var(--tertiary)] bg-[var(--tertiary)]/12 text-[var(--on-tertiary-container)] dark:text-[var(--tertiary)]'
+                              : 'border-[var(--outline-variant)] text-[var(--text-muted)] hover:text-[var(--tertiary)]'
                           }`}
                           title={t('post.action.read_later')}
                         >
@@ -3514,8 +3207,8 @@ export const GuestPostDetailView: React.FC<GuestPostDetailProps> = ({
                           }}
                           className={`p-1 rounded border transition-colors shrink-0 ${
                             isLiked
-                              ? 'border-[#1E40AF] bg-[#1E40AF]/12 text-[#1E40AF] dark:text-[#38BDF8]'
-                              : 'border-[#E2E8F0] dark:border-[#1E293B] text-[#64748B] hover:text-[#1E40AF]'
+                              ? 'border-[var(--primary)] bg-[var(--primary)]/12 text-[var(--primary)]'
+                              : 'border-[var(--outline-variant)] text-[var(--text-muted)] hover:text-[var(--primary)]'
                           }`}
                           title={t('post.action.like')}
                         >
@@ -3524,24 +3217,24 @@ export const GuestPostDetailView: React.FC<GuestPostDetailProps> = ({
                       </div>
                     </div>
 
-                    <div className="text-xs text-[#64748B]">
-                      <span className="text-[#1E40AF] dark:text-[#38BDF8] font-medium">
+                    <div className="text-xs text-[var(--text-muted)]">
+                      <span className="text-[var(--primary)] font-medium">
                         {String(rel.fields.type || rel.tags[0] || t('post.default_type'))}
                       </span>
                       <span aria-hidden="true"> • </span>
                       <span>{formatDateShort(rel.publishedAt || rel.updatedAt)}</span>
                     </div>
 
-                    <h3 className="text-base font-serif-display font-bold group-hover:text-[#1E40AF] dark:group-hover:text-[#38BDF8] transition-colors leading-snug">
+                    <h3 className="text-base font-serif-display font-bold group-hover:text-[var(--primary)] dark:group-hover:text-[var(--primary)] transition-colors leading-snug">
                       {rel.title}
                     </h3>
 
-                    <p className="text-xs text-[#475569] dark:text-[#94A3B8] line-clamp-2">
+                    <p className="text-xs text-[var(--text-secondary)] line-clamp-2">
                       {String(rel.fields.abstract || rel.fields.description || '')}
                     </p>
                   </div>
 
-                  <div className="pt-2 border-t border-[#E2E8F0]/70 dark:border-[#1E293B] text-xs font-medium text-[#1E40AF] dark:text-[#38BDF8] inline-flex items-center gap-1">
+                  <div className="pt-2 border-t border-[var(--outline-variant)]/70 text-xs font-medium text-[var(--primary)] inline-flex items-center gap-1">
                     <span>{t('posts.card.read')}</span>
                     <ArrowLeft className="w-3 h-3" />
                   </div>
@@ -3559,9 +3252,9 @@ export const GuestPostDetailView: React.FC<GuestPostDetailProps> = ({
         <aside
           dir="rtl"
           aria-label={t('post.outline.title')}
-          className="hidden lg:flex fixed right-5 xl:right-8 top-1/2 -translate-y-1/2 z-30 flex-col items-start gap-1 py-3 px-2.5 rounded-2xl border border-[#E2E8F0]/80 dark:border-[#1E293B]/80 bg-[#F8FAFC]/85 dark:bg-[#0B111E]/85 backdrop-blur-md shadow-sm font-sans-ui"
+          className="hidden lg:flex fixed right-5 xl:right-8 top-1/2 -translate-y-1/2 z-30 flex-col items-start gap-1 py-3 px-2.5 rounded-2xl border border-[var(--outline-variant)]/80/80 bg-[var(--surface-container-lowest)]/85/85 backdrop-blur-md shadow-sm font-sans-ui"
         >
-          <div className="text-[9px]  text-[#64748B] dark:text-[#94A3B8] pb-1 mb-0.5 border-b border-[#E2E8F0] dark:border-[#1E293B] w-full text-center select-none">
+          <div className="text-[9px]  text-[var(--text-muted)] pb-1 mb-0.5 border-b border-[var(--outline-variant)] w-full text-center select-none">
             {t('post.outline.title')}
           </div>
 
@@ -3583,10 +3276,10 @@ export const GuestPostDetailView: React.FC<GuestPostDetailProps> = ({
                 : 'w-3 h-[2px] mr-4';
 
             const lineColorClass = isActive
-              ? 'bg-[#1E40AF] dark:bg-[#38BDF8]'
+              ? 'bg-[var(--primary)] dark:bg-[var(--primary)]'
               : isHovered
-              ? 'bg-[#0F172A] dark:bg-[#F8FAFC]'
-              : 'bg-[#94A3B8]/75 dark:bg-[#475569]';
+              ? 'bg-[var(--foreground)]'
+              : 'bg-[var(--text-secondary)]/75 dark:bg-[var(--text-secondary)]';
 
             return (
               <div
@@ -3612,18 +3305,18 @@ export const GuestPostDetailView: React.FC<GuestPostDetailProps> = ({
                   <div
                     role="tooltip"
                     onClick={() => handleScrollToOutlineHeading(item.id)}
-                    className="cursor-pointer absolute right-full mr-3 top-1/2 -translate-y-1/2 z-50 w-max max-w-[260px] sm:max-w-[300px] px-3 py-2 rounded-xl border border-[#CBD5E1] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#111A2E] shadow-xl flex items-center gap-2 text-right"
+                    className="cursor-pointer absolute right-full mr-3 top-1/2 -translate-y-1/2 z-50 w-max max-w-[260px] sm:max-w-[300px] px-3 py-2 rounded-xl border border-[var(--outline-variant)] bg-[var(--surface-container-lowest)] shadow-xl flex items-center gap-2 text-right"
                   >
-                    <span className="px-1.5 py-0.5 rounded bg-[#1E40AF]/12 text-[#1E40AF] dark:text-[#38BDF8] text-[10px]  font-bold shrink-0">
+                    <span className="px-1.5 py-0.5 rounded bg-[var(--primary)]/12 text-[var(--primary)] text-[10px]  font-bold shrink-0">
                       {toPersianDigits(item.type.toUpperCase())}
                     </span>
                     <span
                       className={`text-xs leading-snug truncate ${
                         item.level === 1
-                          ? 'font-serif-display font-bold text-[#0F172A] dark:text-[#F8FAFC]'
+                          ? 'font-serif-display font-bold text-[var(--foreground)]'
                           : item.level === 2
-                          ? 'font-semibold text-[#1E293B] dark:text-[#E2E8F0]'
-                          : 'font-normal text-[#475569] dark:text-[#94A3B8]'
+                          ? 'font-semibold text-[var(--outline-variant)]'
+                          : 'font-normal text-[var(--text-secondary)]'
                       }`}
                     >
                       {item.text}
@@ -3647,10 +3340,10 @@ export const GuestPostDetailView: React.FC<GuestPostDetailProps> = ({
               e.stopPropagation();
               setOutlineSheetOpen(true);
             }}
-            className="lg:hidden fixed bottom-6 right-5 z-40 inline-flex items-center gap-2 px-3.5 py-2.5 rounded-full border border-[#CBD5E1] dark:border-[#1E293B] bg-[#0F172A] dark:bg-[#F8FAFC] text-[#F8FAFC] dark:text-[#0F172A] text-xs font-sans-ui font-semibold shadow-xl hover:bg-[#1E40AF] dark:hover:bg-[#38BDF8] dark:hover:text-[#0B111E] transition-colors"
+            className="lg:hidden fixed bottom-6 right-5 z-40 inline-flex items-center gap-2 px-3.5 py-2.5 rounded-full border border-[var(--outline-variant)] bg-[var(--foreground)] text-[var(--surface-container-lowest)] text-xs font-sans-ui font-semibold shadow-xl hover:bg-[var(--primary)] dark:hover:bg-[var(--primary)] dark:hover:text-[var(--surface-container-lowest)] transition-colors"
             title={t('post.outline.mobile_button')}
           >
-            <List className="w-4 h-4 text-[#38BDF8] dark:text-[#1E40AF]" />
+            <List className="w-4 h-4 text-[var(--primary)]" />
             <span>{t('post.outline.title')}</span>
             <span className="px-1.5 py-0.5 rounded-full bg-white/15 dark:bg-black/10 text-[10px] ">
               {toPersianDigits(outlineHeadings.length)}
@@ -3661,7 +3354,7 @@ export const GuestPostDetailView: React.FC<GuestPostDetailProps> = ({
             <SheetContent side="bottom" className="max-h-[75vh] p-0">
               <SheetHeader className="px-5 py-3.5">
                 <SheetTitle className="flex items-center gap-2 text-sm">
-                  <List className="w-4 h-4 text-[#1E40AF] dark:text-[#38BDF8]" />
+                  <List className="w-4 h-4 text-[var(--primary)]" />
                   <span>{t('post.outline.mobile_button')}</span>
                 </SheetTitle>
               </SheetHeader>
@@ -3683,7 +3376,7 @@ export const GuestPostDetailView: React.FC<GuestPostDetailProps> = ({
                       onClick={() => handleScrollToOutlineHeading(item.id)}
                       className={`w-full py-2.5 px-2 text-right flex items-center justify-between gap-3 rounded-lg transition-colors cursor-pointer ${indentClass} ${
                         isActive
-                          ? 'bg-[#1E40AF]/10 text-[#1E40AF] dark:text-[#38BDF8]'
+                          ? 'bg-[var(--primary)]/10 text-[var(--primary)]'
                           : 'text-foreground hover:bg-surface'
                       }`}
                     >
@@ -3691,7 +3384,7 @@ export const GuestPostDetailView: React.FC<GuestPostDetailProps> = ({
                         <span
                           className={`w-1.5 h-1.5 rounded-full shrink-0 ${
                             isActive
-                              ? 'bg-[#1E40AF] dark:bg-[#38BDF8]'
+                              ? 'bg-[var(--primary)] dark:bg-[var(--primary)]'
                               : 'bg-border'
                           }`}
                         />
@@ -3715,12 +3408,12 @@ export const GuestPostDetailView: React.FC<GuestPostDetailProps> = ({
       {savedScrollPct >= 5 && savedScrollPct < 95 && !resumeBannerDismissed && (
         <div
           dir="rtl"
-          className="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 flex items-center gap-1.5 p-1.5 pl-2.5 rounded-full border border-[#1E40AF]/45 bg-[#0F172A]/95 dark:bg-[#F8FAFC]/95 text-[#F8FAFC] dark:text-[#0F172A] shadow-[0_12px_32px_rgba(15,23,42,0.28)] backdrop-blur-md font-sans-ui"
+          className="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 flex items-center gap-1.5 p-1.5 pl-2.5 rounded-full border border-[var(--primary)]/45 bg-[var(--foreground)]/95/95 text-[var(--surface-container-lowest)] shadow-[0_12px_32px_rgba(15,23,42,0.28)] backdrop-blur-md font-sans-ui"
         >
           <button
             type="button"
             onClick={() => handleResumeReadingScroll(savedScrollPct)}
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#1E40AF] hover:bg-[#1E3A8A] text-white text-xs font-semibold transition-colors whitespace-nowrap"
+            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[var(--primary)] hover:bg-[var(--primary-hover)] text-white text-xs font-semibold transition-colors whitespace-nowrap"
           >
             <PlayCircle className="w-4 h-4 shrink-0" />
             <span>
@@ -3805,7 +3498,7 @@ export const GuestPostDetailLoader: React.FC<GuestPostDetailLoaderProps> = ({
 
   if (loading) {
     return (
-      <div className="max-w-4xl mx-auto px-6 py-16 text-center text-xs text-[#64748B] dark:text-[#94A3B8] font-sans-ui">
+      <div className="max-w-4xl mx-auto px-6 py-16 text-center text-xs text-[var(--text-muted)] font-sans-ui">
         {t('common.loading')}
       </div>
     );
@@ -3814,15 +3507,15 @@ export const GuestPostDetailLoader: React.FC<GuestPostDetailLoaderProps> = ({
   if (!post) {
     return (
       <div className="max-w-xl mx-auto px-6 py-20 text-center space-y-4 font-sans-ui">
-        <Search className="w-8 h-8 text-[#1E40AF] dark:text-[#38BDF8] mx-auto opacity-70" />
-        <h1 className="text-xl font-serif-display font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
+        <Search className="w-8 h-8 text-[var(--primary)] mx-auto opacity-70" />
+        <h1 className="text-xl font-serif-display font-semibold text-[var(--foreground)]">
           {t('posts.empty.title')}
         </h1>
-        <p className="text-xs text-[#64748B] dark:text-[#94A3B8]">{t('posts.empty.desc')}</p>
+        <p className="text-xs text-[var(--text-muted)]">{t('posts.empty.desc')}</p>
         <button
           type="button"
           onClick={onBack}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#1E40AF] text-white text-xs font-medium hover:bg-[#1E3A8A] transition-colors"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[var(--primary)] text-white text-xs font-medium hover:bg-[var(--primary-hover)] transition-colors"
         >
           <ArrowRight className="w-3.5 h-3.5" />
           <span>{t('post.back_to_posts')}</span>

@@ -33,8 +33,10 @@ import type {
 } from './types';
 
 export interface HeaderMoreMenuProps {
-  /** Primary nav items rendered inside the menu on narrow viewports (< 768px). */
+  /** Primary nav items rendered inside the menu on narrow viewports (< 768px), or always when tier-2 rail is hidden. */
   navItems: readonly HeaderNavItem[];
+  /** When true (e.g. reading mode), keeps navigation items visible inside the More menu on desktop too. */
+  showNavItemsOnDesktop?: boolean;
   auth: HeaderAuthState;
   onLogin?: () => void;
   onLogout?: () => void;
@@ -59,6 +61,7 @@ export interface HeaderMoreMenuProps {
  */
 export const HeaderMoreMenu: React.FC<HeaderMoreMenuProps> = ({
   navItems,
+  showNavItemsOnDesktop = false,
   auth,
   onLogin,
   onLogout,
@@ -88,7 +91,7 @@ export const HeaderMoreMenu: React.FC<HeaderMoreMenuProps> = ({
 
   return (
     <div className="ms-auto flex items-center shrink-0">
-      <DropdownMenu open={open} onOpenChange={setOpen} dir={dir}>
+      <DropdownMenu open={open} onOpenChange={setOpen} dir={dir} modal={false}>
         <DropdownMenuTrigger asChild>
           <button
             type="button"
@@ -108,9 +111,9 @@ export const HeaderMoreMenu: React.FC<HeaderMoreMenuProps> = ({
           className="w-60 max-w-[calc(100vw-2rem)]"
           data-testid="header-more-menu"
         >
-          {/* Narrow-viewport collapsed primary navigation (< 768px / md) */}
+          {/* Narrow-viewport collapsed primary navigation (< 768px / md), or always when tier-2 rail is hidden */}
           {navItems.length > 0 && (
-            <div className="md:hidden">
+            <div className={showNavItemsOnDesktop ? undefined : 'md:hidden'}>
               <DropdownMenuLabel>{labels.navigationGroupLabel}</DropdownMenuLabel>
               <DropdownMenuGroup>
                 {navItems.map((item) => (

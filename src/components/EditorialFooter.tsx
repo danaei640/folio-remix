@@ -84,22 +84,22 @@ export const EditorialFooter: React.FC<EditorialFooterProps> = ({
   return (
     <footer
       aria-label={t('app.footer.aria_label')}
-      className="border-t border-[#1E293B] dark:border-white/10 bg-[#0B111E] dark:bg-[#030712] text-[#94A3B8] font-sans-ui transition-colors duration-200"
+      className="border-t border-[var(--outline-variant)] bg-[var(--surface-container-lowest)] text-[var(--text-secondary)] font-sans-ui transition-colors duration-200"
     >
       <div className="max-w-6xl mx-auto px-6 sm:px-8 py-12 lg:py-14 space-y-10">
         {/* TOP BRAND & UTILITY ROW */}
-        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b border-[#1E293B]/80 dark:border-white/10">
+        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b border-[var(--outline-variant)]/80">
           <div className="space-y-2 max-w-xl">
             <div className="flex items-center gap-3">
               <span className="font-serif-display text-2xl font-bold text-white tracking-tight">
                 {t('app.brand.name')}
               </span>
               <span className="h-4 w-px bg-white/20" aria-hidden="true" />
-              <span className="text-xs font-medium text-[#CBD5E1]">
+              <span className="text-xs font-medium text-[var(--outline-variant)]">
                 {t('app.brand.tagline')}
               </span>
             </div>
-            <p className="text-xs text-[#94A3B8] leading-relaxed">
+            <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
               {t('app.brand.description')}
             </p>
           </div>
@@ -116,9 +116,9 @@ export const EditorialFooter: React.FC<EditorialFooterProps> = ({
                     ? t('app.footer.local_mode_badge')
                     : t('app.footer.online_mode_badge')
                 }
-                className="bg-white/5 border-white/15 hover:bg-white/10 hover:border-white/25 text-[#CBD5E1] hover:text-white"
+                className="bg-white/5 border-white/15 hover:bg-white/10 hover:border-white/25 text-[var(--outline-variant)] hover:text-white"
               >
-                <Database className="w-3.5 h-3.5 text-[#38BDF8]" />
+                <Database className="w-3.5 h-3.5 text-[var(--primary)]" />
                 <span>
                   {offlineModeActive
                     ? t('app.footer.local_mode_badge')
@@ -131,7 +131,7 @@ export const EditorialFooter: React.FC<EditorialFooterProps> = ({
               variant="outline"
               size="sm"
               onClick={onToggleDarkMode}
-              className="bg-white/5 border-white/15 hover:bg-white/10 hover:border-white/25 text-[#CBD5E1] hover:text-white"
+              className="bg-white/5 border-white/15 hover:bg-white/10 hover:border-white/25 text-[var(--outline-variant)] hover:text-white"
               title={darkMode ? t('app.theme.light') : t('app.theme.dark')}
               aria-label={darkMode ? t('app.theme.light') : t('app.theme.dark')}
             >
@@ -142,7 +142,7 @@ export const EditorialFooter: React.FC<EditorialFooterProps> = ({
                 </>
               ) : (
                 <>
-                  <Moon className="w-3.5 h-3.5 text-[#38BDF8]" />
+                  <Moon className="w-3.5 h-3.5 text-[var(--primary)]" />
                   <span>{t('app.theme.dark')}</span>
                 </>
               )}
@@ -155,7 +155,7 @@ export const EditorialFooter: React.FC<EditorialFooterProps> = ({
           {/* Column 1: Monographs & Taxonomy */}
           <div className="space-y-4">
             <h3 className="font-serif-display text-sm font-semibold text-white tracking-wide flex items-center gap-2">
-              <Compass className="w-4 h-4 text-[#38BDF8]" />
+              <Compass className="w-4 h-4 text-[var(--primary)]" />
               {t('app.footer.col_monographs')}
             </h3>
             <ul className="space-y-2 text-xs">
@@ -168,7 +168,7 @@ export const EditorialFooter: React.FC<EditorialFooterProps> = ({
                   }}
                   className="hover:text-white transition-colors duration-150 inline-flex items-center gap-2 py-0.5"
                 >
-                  <FileText className="w-3.5 h-3.5 text-[#64748B]" />
+                  <FileText className="w-3.5 h-3.5 text-[var(--text-muted)]" />
                   {t('app.footer.all_posts')}
                 </a>
               </li>
@@ -181,7 +181,7 @@ export const EditorialFooter: React.FC<EditorialFooterProps> = ({
                   }}
                   className="hover:text-white transition-colors duration-150 inline-flex items-center gap-2 py-0.5"
                 >
-                  <Tags className="w-3.5 h-3.5 text-[#64748B]" />
+                  <Tags className="w-3.5 h-3.5 text-[var(--text-muted)]" />
                   {t('app.footer.all_tags')}
                 </a>
               </li>
@@ -194,7 +194,7 @@ export const EditorialFooter: React.FC<EditorialFooterProps> = ({
                   }}
                   className="hover:text-white transition-colors duration-150 inline-flex items-center gap-2 py-0.5"
                 >
-                  <Network className="w-3.5 h-3.5 text-[#64748B]" />
+                  <Network className="w-3.5 h-3.5 text-[var(--text-muted)]" />
                   {t('app.footer.graph_view')}
                 </a>
               </li>
@@ -207,7 +207,7 @@ export const EditorialFooter: React.FC<EditorialFooterProps> = ({
                   }}
                   className="hover:text-white transition-colors duration-150 inline-flex items-center gap-2 py-0.5"
                 >
-                  <Sparkles className="w-3.5 h-3.5 text-[#64748B]" />
+                  <Sparkles className="w-3.5 h-3.5 text-[var(--text-muted)]" />
                   {t('app.footer.featured_posts')}
                 </a>
               </li>
@@ -217,7 +217,7 @@ export const EditorialFooter: React.FC<EditorialFooterProps> = ({
           {/* Column 2: Personal Library & Reader Desk */}
           <div className="space-y-4">
             <h3 className="font-serif-display text-sm font-semibold text-white tracking-wide flex items-center gap-2">
-              <BookOpen className="w-4 h-4 text-[#38BDF8]" />
+              <BookOpen className="w-4 h-4 text-[var(--primary)]" />
               {t('app.footer.col_library')}
             </h3>
             <ul className="space-y-2 text-xs">
@@ -227,10 +227,10 @@ export const EditorialFooter: React.FC<EditorialFooterProps> = ({
                   onClick={() => onOpenHistoryDrawer('history')}
                   className="hover:text-white transition-colors duration-150 inline-flex items-center gap-2 py-0.5 text-right w-full cursor-pointer"
                 >
-                  <BookOpen className="w-3.5 h-3.5 text-[#64748B]" />
+                  <BookOpen className="w-3.5 h-3.5 text-[var(--text-muted)]" />
                   <span className="flex-1">{t('app.footer.reading_history')}</span>
                   {readingHistoryCount > 0 && (
-                    <span className="text-[11px] text-[#94A3B8] tabular-nums">
+                    <span className="text-[11px] text-[var(--text-secondary)] tabular-nums">
                       {toPersianDigits(readingHistoryCount)}
                     </span>
                   )}
@@ -242,10 +242,10 @@ export const EditorialFooter: React.FC<EditorialFooterProps> = ({
                   onClick={() => onOpenHistoryDrawer('read-later')}
                   className="hover:text-white transition-colors duration-150 inline-flex items-center gap-2 py-0.5 text-right w-full cursor-pointer"
                 >
-                  <Bookmark className="w-3.5 h-3.5 text-[#64748B]" />
+                  <Bookmark className="w-3.5 h-3.5 text-[var(--text-muted)]" />
                   <span className="flex-1">{t('app.footer.read_later')}</span>
                   {readLaterCount > 0 && (
-                    <span className="text-[11px] text-[#94A3B8] tabular-nums">
+                    <span className="text-[11px] text-[var(--text-secondary)] tabular-nums">
                       {toPersianDigits(readLaterCount)}
                     </span>
                   )}
@@ -257,10 +257,10 @@ export const EditorialFooter: React.FC<EditorialFooterProps> = ({
                   onClick={() => onOpenHistoryDrawer('notes')}
                   className="hover:text-white transition-colors duration-150 inline-flex items-center gap-2 py-0.5 text-right w-full cursor-pointer"
                 >
-                  <FileText className="w-3.5 h-3.5 text-[#64748B]" />
+                  <FileText className="w-3.5 h-3.5 text-[var(--text-muted)]" />
                   <span className="flex-1">{t('app.footer.my_notes')}</span>
                   {notesCount > 0 && (
-                    <span className="text-[11px] text-[#94A3B8] tabular-nums">
+                    <span className="text-[11px] text-[var(--text-secondary)] tabular-nums">
                       {toPersianDigits(notesCount)}
                     </span>
                   )}
@@ -272,10 +272,10 @@ export const EditorialFooter: React.FC<EditorialFooterProps> = ({
                   onClick={() => onOpenHistoryDrawer('liked')}
                   className="hover:text-white transition-colors duration-150 inline-flex items-center gap-2 py-0.5 text-right w-full cursor-pointer"
                 >
-                  <Heart className="w-3.5 h-3.5 text-[#64748B]" />
+                  <Heart className="w-3.5 h-3.5 text-[var(--text-muted)]" />
                   <span className="flex-1">{t('app.footer.liked_posts')}</span>
                   {likedCount > 0 && (
-                    <span className="text-[11px] text-[#94A3B8] tabular-nums">
+                    <span className="text-[11px] text-[var(--text-secondary)] tabular-nums">
                       {toPersianDigits(likedCount)}
                     </span>
                   )}
@@ -287,7 +287,7 @@ export const EditorialFooter: React.FC<EditorialFooterProps> = ({
                   onClick={() => onOpenHistoryDrawer('preferences')}
                   className="hover:text-white transition-colors duration-150 inline-flex items-center gap-2 py-0.5 text-right w-full cursor-pointer"
                 >
-                  <Sliders className="w-3.5 h-3.5 text-[#64748B]" />
+                  <Sliders className="w-3.5 h-3.5 text-[var(--text-muted)]" />
                   <span>{t('app.footer.reader_preferences')}</span>
                 </button>
               </li>
@@ -297,7 +297,7 @@ export const EditorialFooter: React.FC<EditorialFooterProps> = ({
           {/* Column 3: Editorial Studio & Staff */}
           <div className="space-y-4">
             <h3 className="font-serif-display text-sm font-semibold text-white tracking-wide flex items-center gap-2">
-              <PenTool className="w-4 h-4 text-[#38BDF8]" />
+              <PenTool className="w-4 h-4 text-[var(--primary)]" />
               {t('app.footer.col_editorial')}
             </h3>
             <ul className="space-y-2 text-xs">
@@ -312,7 +312,7 @@ export const EditorialFooter: React.FC<EditorialFooterProps> = ({
                       }}
                       className="hover:text-white transition-colors duration-150 inline-flex items-center gap-2 py-0.5"
                     >
-                      <PenTool className="w-3.5 h-3.5 text-[#64748B]" />
+                      <PenTool className="w-3.5 h-3.5 text-[var(--text-muted)]" />
                       {t('app.footer.editor_studio')}
                     </a>
                   </li>
@@ -325,7 +325,7 @@ export const EditorialFooter: React.FC<EditorialFooterProps> = ({
                       }}
                       className="hover:text-white transition-colors duration-150 inline-flex items-center gap-2 py-0.5"
                     >
-                      <FolderKanban className="w-3.5 h-3.5 text-[#64748B]" />
+                      <FolderKanban className="w-3.5 h-3.5 text-[var(--text-muted)]" />
                       {t('app.footer.media_archive')}
                     </a>
                   </li>
@@ -340,9 +340,9 @@ export const EditorialFooter: React.FC<EditorialFooterProps> = ({
                       e.preventDefault();
                       navigate('/admin/users');
                     }}
-                    className="hover:text-white transition-colors duration-150 inline-flex items-center gap-2 py-0.5 text-[#38BDF8]"
+                    className="hover:text-white transition-colors duration-150 inline-flex items-center gap-2 py-0.5 text-[var(--primary)]"
                   >
-                    <Users className="w-3.5 h-3.5 text-[#38BDF8]" />
+                    <Users className="w-3.5 h-3.5 text-[var(--primary)]" />
                     {t('app.footer.admin_panel')}
                   </a>
                 </li>
@@ -355,7 +355,7 @@ export const EditorialFooter: React.FC<EditorialFooterProps> = ({
                     onClick={onOpenTeamSyncModal}
                     className="hover:text-white transition-colors duration-150 inline-flex items-center gap-2 py-0.5 text-right w-full cursor-pointer"
                   >
-                    <Cloud className="w-3.5 h-3.5 text-[#64748B]" />
+                    <Cloud className="w-3.5 h-3.5 text-[var(--text-muted)]" />
                     <span>{t('app.footer.team_sync')}</span>
                   </button>
                 </li>
@@ -369,7 +369,7 @@ export const EditorialFooter: React.FC<EditorialFooterProps> = ({
                       onClick={onOpenAccountModal}
                       className="hover:text-white transition-colors duration-150 inline-flex items-center gap-2 py-0.5 text-right w-full cursor-pointer"
                     >
-                      <Users className="w-3.5 h-3.5 text-[#64748B]" />
+                      <Users className="w-3.5 h-3.5 text-[var(--text-muted)]" />
                       <span>{t('app.footer.login')}</span>
                     </button>
                   </li>
@@ -382,13 +382,13 @@ export const EditorialFooter: React.FC<EditorialFooterProps> = ({
                       }}
                       className="hover:text-white transition-colors duration-150 inline-flex items-center gap-2 py-0.5"
                     >
-                      <PenTool className="w-3.5 h-3.5 text-[#64748B]" />
+                      <PenTool className="w-3.5 h-3.5 text-[var(--text-muted)]" />
                       {t('app.nav.staff_login')}
                     </a>
                   </li>
                 </>
               ) : (
-                <li className="pt-1 text-[11px] text-[#94A3B8]">
+                <li className="pt-1 text-[11px] text-[var(--text-secondary)]">
                   {currentUser.displayName || currentUser.username} ·{' '}
                   {currentUser.role === 'ADMIN'
                     ? t('app.role.admin')
@@ -403,7 +403,7 @@ export const EditorialFooter: React.FC<EditorialFooterProps> = ({
           {/* Column 4: Privacy & Reader Utilities */}
           <div className="space-y-4">
             <h3 className="font-serif-display text-sm font-semibold text-white tracking-wide flex items-center gap-2">
-              <Laptop className="w-4 h-4 text-[#38BDF8]" />
+              <Laptop className="w-4 h-4 text-[var(--primary)]" />
               {t('app.footer.col_platform')}
             </h3>
             <ul className="space-y-2 text-xs">
@@ -413,11 +413,11 @@ export const EditorialFooter: React.FC<EditorialFooterProps> = ({
                   onClick={onOpenTauriModal}
                   className="hover:text-white transition-colors duration-150 inline-flex items-center gap-2 py-0.5 text-right w-full cursor-pointer"
                 >
-                  <Laptop className="w-3.5 h-3.5 text-[#64748B]" />
+                  <Laptop className="w-3.5 h-3.5 text-[var(--text-muted)]" />
                   <span>{t('app.footer.desktop_export')}</span>
                 </button>
               </li>
-              <li className="inline-flex items-center gap-2 py-0.5 text-[#94A3B8]">
+              <li className="inline-flex items-center gap-2 py-0.5 text-[var(--text-secondary)]">
                 <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
                 <span>{t('app.footer.privacy_shield')}</span>
               </li>
@@ -427,7 +427,7 @@ export const EditorialFooter: React.FC<EditorialFooterProps> = ({
                     <AlertDialogTrigger asChild>
                       <button
                         type="button"
-                        className="hover:text-amber-400 transition-colors duration-150 inline-flex items-center gap-2 py-0.5 text-right w-full text-[#94A3B8] cursor-pointer"
+                        className="hover:text-amber-400 transition-colors duration-150 inline-flex items-center gap-2 py-0.5 text-right w-full text-[var(--text-secondary)] cursor-pointer"
                       >
                         <RotateCcw className="w-3.5 h-3.5" />
                         <span>{t('app.footer.reset_cache')}</span>
@@ -455,11 +455,11 @@ export const EditorialFooter: React.FC<EditorialFooterProps> = ({
         </div>
 
         {/* BOTTOM BAR & COLOPHON */}
-        <div className="pt-8 border-t border-[#1E293B]/80 dark:border-white/10 flex flex-col md:flex-row items-center justify-between gap-4 text-[11px] text-[#64748B]">
+        <div className="pt-8 border-t border-[var(--outline-variant)]/80 flex flex-col md:flex-row items-center justify-between gap-4 text-[11px] text-[var(--text-muted)]">
           <div className="space-y-1 text-center md:text-right">
             <div>
               {t('app.brand.name')} — {t('app.footer.colophon_rights')}{' '}
-              <span className="text-[#94A3B8]">{t('app.footer.colophon_license')}</span>
+              <span className="text-[var(--text-secondary)]">{t('app.footer.colophon_license')}</span>
             </div>
             <div>{t('app.footer.typography_credit')}</div>
           </div>
@@ -468,7 +468,7 @@ export const EditorialFooter: React.FC<EditorialFooterProps> = ({
             variant="outline"
             size="sm"
             onClick={scrollToTop}
-            className="bg-white/5 hover:bg-white/10 border-white/15 hover:border-white/25 text-[#CBD5E1] hover:text-white group"
+            className="bg-white/5 hover:bg-white/10 border-white/15 hover:border-white/25 text-[var(--outline-variant)] hover:text-white group"
             title={t('app.footer.back_to_top')}
           >
             <span>{t('app.footer.back_to_top')}</span>
