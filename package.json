@@ -31,7 +31,9 @@
     "tauri:build:linux": "tauri build --bundles deb,rpm,appimage",
     "tauri:build:macos": "tauri build --bundles dmg,app",
     "tauri:android:init": "tauri android init",
-    "tauri:build:android": "tauri android build --apk --aab"
+    "tauri:build:android": "tauri android build --apk --aab",
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build"
   },
   "pnpm": {
     "supportedArchitectures": {
@@ -91,8 +93,14 @@
     "esbuild": "^0.25.0",
     "tailwindcss": "^4.3.3",
     "tsx": "^4.21.0",
-    "typescript": "^7.0.2",
+    "@typescript/native": "npm:typescript@^7.0.2",
+    "typescript": "npm:@typescript/typescript6@^6.0.2",
     "vitest": "^5.1.1",
-    "wrangler": "^4.164.0"
+    "wrangler": "^4.164.0",
+    "react-docgen": "^8.0.2",
+    "storybook": "^11.0.7",
+    "@storybook/react-vite": "^11.0.7",
+    "@storybook/addon-a11y": "^11.0.7",
+    "@storybook/addon-docs": "^11.0.7"
   }
 }

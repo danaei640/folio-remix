@@ -12,3 +12,8 @@ data/minio-bucket/
 .playwright-cli/
 .aistudio/
 src-tauri/target/
+storybook-static/
+*storybook.log
+
+*storybook.log
+storybook-static
