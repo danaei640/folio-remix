@@ -1827,7 +1827,7 @@ export const GuestPostsIndexView: React.FC<GuestPostsIndexProps> = ({
                     </span>
                   </button>
 
-                  {/* Filter Trigger Button with Badge of Applied Filters */}
+                  {/* Mobile Filter Trigger Button with Badge of Applied Filters (Sidebar A is persistent on md+) */}
                   <button
                     type="button"
                     onClick={() => {
@@ -1841,7 +1841,7 @@ export const GuestPostsIndexView: React.FC<GuestPostsIndexProps> = ({
                         });
                       }
                     }}
-                    className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg border text-xs font-semibold transition-all whitespace-nowrap shrink-0 ${
+                    className={`md:hidden inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg border text-xs font-semibold transition-all whitespace-nowrap shrink-0 ${
                       isFilterMenuOpen || hasActiveFilters
                         ? 'border-[var(--primary)] bg-[var(--primary)] text-white shadow-xs'
                         : 'border-[var(--outline-variant)] bg-[var(--surface-container-low)] text-[var(--foreground)] dark:text-[var(--surface-container-low)] hover:border-[var(--primary)]'
@@ -1953,11 +1953,7 @@ export const GuestPostsIndexView: React.FC<GuestPostsIndexProps> = ({
                 )
               ) : (
                 <>
-                  <div
-                    className={`grid grid-cols-1 md:grid-cols-2 ${
-                      isFilterMenuOpen ? 'lg:grid-cols-2 xl:grid-cols-3' : 'lg:grid-cols-3'
-                    } gap-7`}
-                  >
+                  <div className="flex flex-col gap-6">
                     {archivePosts.map((post, idx) => {
                       const itemMotion = computeListItemMotionProps(idx, {
                         reducedMotion,
@@ -1967,7 +1963,7 @@ export const GuestPostsIndexView: React.FC<GuestPostsIndexProps> = ({
                           key={post.id}
                           onClick={() => onOpenPost(post.id)}
                           style={itemMotion.style}
-                          className={`group cursor-pointer flex flex-col justify-between border-b border-[var(--outline-variant)] pb-6 ${itemMotion.className}`}
+                          className={`group cursor-pointer flex flex-col justify-between rounded-xl border border-[var(--outline-variant)] bg-[var(--surface-container-lowest)] p-5 hover:border-[var(--primary)] transition-colors ${itemMotion.className}`}
                         >
                         <div className="space-y-3 min-w-0">
                           <div className="aspect-[16/10] w-full overflow-hidden rounded-md border border-[var(--outline-variant)] bg-[var(--outline-variant)] dark:bg-[var(--outline-variant)]">
@@ -2161,22 +2157,248 @@ export const GuestPostsIndexView: React.FC<GuestPostsIndexProps> = ({
                 </>
               )}
             </section>
+
+              {/* SIDEBAR B (End / Right in LTR, Left in RTL): Knowledge Graph Preview, Reading List & Status */}
+              <aside className="md:col-span-12 lg:col-span-3 lg:sticky lg:top-[84px] grid grid-cols-1 md:grid-cols-2 lg:flex lg:flex-col gap-5 font-sans-ui">
+                {/* 1. Knowledge Graph Preview Card */}
+                <article className="rounded-xl border border-[var(--outline-variant)] bg-[var(--surface-container-low)]/85 p-4 flex flex-col gap-3">
+                  <header className="flex items-start justify-between gap-2">
+                    <div className="space-y-0.5 min-w-0">
+                      <h2 className="text-sm font-serif-display font-bold text-[var(--foreground)]">
+                        {t('posts.filter.show_graph')}
+                      </h2>
+                      <p className="text-[11px] text-[var(--text-muted)] tabular-nums">
+                        {toPersianDigits(facets?.total ?? archiveTotal)} {t('posts.hero.stat_posts')} • {toPersianDigits(facetTags.length)} {t('posts.hero.stat_tags')}
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setShowGlobalGraph((prev) => {
+                          const next = !prev;
+                          if (next) {
+                            setTimeout(() => {
+                              archiveSectionRef.current?.scrollIntoView({
+                                behavior: 'smooth',
+                                block: 'start',
+                              });
+                            }, 60);
+                          }
+                          return next;
+                        });
+                      }}
+                      className="text-xs font-semibold text-[var(--primary)] hover:underline whitespace-nowrap shrink-0"
+                    >
+                      {showGlobalGraph ? t('posts.filter.hide_graph') : t('posts.filter.show_graph')}
+                    </button>
+                  </header>
+
+                  <div
+                    onClick={() => {
+                      setShowGlobalGraph(true);
+                      setTimeout(() => {
+                        archiveSectionRef.current?.scrollIntoView({
+                          behavior: 'smooth',
+                          block: 'start',
+                        });
+                      }, 60);
+                    }}
+                    className="cursor-pointer rounded-lg border border-[var(--outline-variant)] bg-[var(--surface-container-lowest)] p-2 hover:border-[var(--primary)] transition-colors"
+                  >
+                    <svg
+                      viewBox="0 0 320 170"
+                      className="w-full h-36"
+                      role="img"
+                      aria-label={t('posts.filter.show_graph')}
+                    >
+                      <g className="stroke-[var(--outline-variant)]" strokeWidth="1.25">
+                        <line x1="160" y1="85" x2="72" y2="48" />
+                        <line x1="160" y1="85" x2="248" y2="52" />
+                        <line x1="160" y1="85" x2="92" y2="136" />
+                        <line x1="160" y1="85" x2="236" y2="132" />
+                        <line x1="72" y1="48" x2="152" y2="26" />
+                        <line x1="248" y1="52" x2="152" y2="26" />
+                        <line x1="92" y1="136" x2="236" y2="132" />
+                      </g>
+                      <line
+                        x1="160"
+                        y1="85"
+                        x2="248"
+                        y2="52"
+                        className="stroke-[var(--primary)]"
+                        strokeWidth="1.75"
+                        strokeDasharray="4 3"
+                      />
+                      <circle cx="160" cy="85" r="16" className="fill-[var(--primary)]/15" />
+                      <circle cx="160" cy="85" r="7" className="fill-[var(--primary)]" />
+                      <circle cx="72" cy="48" r="5" className="fill-[var(--tertiary)]" />
+                      <circle cx="248" cy="52" r="5" className="fill-[var(--primary-hover)]" />
+                      <circle cx="92" cy="136" r="4.5" className="fill-[var(--text-secondary)]" />
+                      <circle cx="236" cy="132" r="4.5" className="fill-[var(--text-secondary)]" />
+                      <circle cx="152" cy="26" r="3.5" className="fill-[var(--outline)]" />
+                    </svg>
+                  </div>
+                </article>
+
+                {/* 2. Reading List & Continue Reading Card */}
+                {(continueReadingItems.length > 0 || readLaterQueueItems.length > 0) && (
+                  <section className="rounded-xl border border-[var(--outline-variant)] bg-[var(--surface-container-low)]/85 p-4 flex flex-col gap-3">
+                    <div className="flex items-center justify-between gap-2 border-b border-[var(--outline-variant)] pb-2.5">
+                      <div className="flex items-center gap-1.5 min-w-0">
+                        <PlayCircle className="w-4 h-4 text-[var(--primary)] shrink-0" />
+                        <h2 className="text-sm font-serif-display font-bold text-[var(--foreground)] truncate">
+                          {t('posts.shelf.title')}
+                        </h2>
+                      </div>
+                      {onOpenHistoryDrawer && (
+                        <button
+                          type="button"
+                          onClick={onOpenHistoryDrawer}
+                          className="text-[11px] font-medium text-[var(--primary)] hover:underline whitespace-nowrap shrink-0"
+                        >
+                          {t('posts.shelf.manage_library')}
+                        </button>
+                      )}
+                    </div>
+
+                    {continueReadingItems.length > 0 && (
+                      <div className="space-y-2">
+                        {continueReadingItems.slice(0, 2).map(({ entry, post }) => {
+                          const resumePct = Math.min(
+                            99,
+                            Math.max(5, Math.round(entry.lastScrollPct || entry.maxScrollPct || 10))
+                          );
+                          return (
+                            <div
+                              key={`side-cont-${post.id}`}
+                              onClick={() => onOpenPost(post.id, true)}
+                              className="cursor-pointer p-2.5 rounded-lg border border-[var(--outline-variant)] bg-[var(--surface-container-lowest)] hover:border-[var(--primary)] transition-colors space-y-2"
+                            >
+                              <div className="flex items-start justify-between gap-2">
+                                <span className="text-xs font-serif-display font-bold text-[var(--foreground)] line-clamp-1">
+                                  {post.title}
+                                </span>
+                                <span className="text-[10px] font-semibold text-[var(--primary)] whitespace-nowrap shrink-0 tabular-nums">
+                                  {toPersianDigits(resumePct)}٪
+                                </span>
+                              </div>
+                              <div className="h-1 w-full rounded-full bg-[var(--outline-variant)] overflow-hidden">
+                                <div
+                                  style={{ width: `${resumePct}%` }}
+                                  className="h-full rounded-full bg-[var(--primary)]"
+                                />
+                              </div>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    )}
+
+                    {readLaterQueueItems.length > 0 && (
+                      <div className="space-y-1.5">
+                        <div className="text-[11px] font-semibold text-[var(--text-secondary)] flex items-center gap-1">
+                          <Bookmark className="w-3 h-3 text-[var(--tertiary)] fill-current" />
+                          <span>
+                            {t('posts.shelf.read_later_count', {
+                              count: readLaterQueueItems.length,
+                            })}
+                          </span>
+                        </div>
+                        {readLaterQueueItems.slice(0, 3).map((post) => {
+                          const histEntry = visitorProfile?.readingHistory?.find(
+                            (h) => h.postId === post.id
+                          );
+                          const progressPct = Math.round(
+                            histEntry?.lastScrollPct || histEntry?.maxScrollPct || 0
+                          );
+                          return (
+                            <div
+                              key={`side-rl-${post.id}`}
+                              onClick={() => onOpenPost(post.id, progressPct >= 5)}
+                              className="cursor-pointer px-2.5 py-2 rounded-lg border border-[var(--outline-variant)] bg-[var(--surface-container-lowest)] hover:border-[var(--primary)] transition-colors flex items-center justify-between gap-2"
+                            >
+                              <span className="text-xs font-serif-display font-semibold text-[var(--foreground)] truncate">
+                                {post.title}
+                              </span>
+                              <button
+                                type="button"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  onToggleReadLaterPost?.(post.id);
+                                }}
+                                title={t('post.action.saved_read_later')}
+                                className="p-1 rounded text-[var(--tertiary)] hover:bg-[var(--tertiary)]/15 transition-colors shrink-0"
+                              >
+                                <Bookmark className="w-3 h-3 fill-current" />
+                              </button>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </section>
+                )}
+
+                {/* 3. Recommended Reading Card */}
+                {recommendedItems.length > 0 && (
+                  <section className="rounded-xl border border-[var(--outline-variant)] bg-[var(--surface-container-low)]/85 p-4 flex flex-col gap-3">
+                    <div className="flex items-center justify-between gap-2 border-b border-[var(--outline-variant)] pb-2.5">
+                      <div className="flex items-center gap-1.5 min-w-0">
+                        <Sparkles className="w-4 h-4 text-[var(--primary)] shrink-0" />
+                        <h2 className="text-sm font-serif-display font-bold text-[var(--foreground)] truncate">
+                          {hasPersonalHistory
+                            ? t('posts.section.recommended')
+                            : t('posts.section.recommended_starter')}
+                        </h2>
+                      </div>
+                    </div>
+
+                    <div className="flex flex-col gap-2">
+                      {recommendedItems.slice(0, 3).map(({ post, reasons, maxScrollPct }) => (
+                        <article
+                          key={`side-rec-${post.id}`}
+                          onClick={() => {
+                            trackVisitorEvent({
+                              category: 'POST_ENGAGEMENT',
+                              action: 'post_recommendation_click',
+                              targetId: post.id,
+                              metadata: { source: 'posts_index_rail' },
+                            });
+                            onOpenPost(post.id, maxScrollPct >= 5);
+                          }}
+                          className="group cursor-pointer p-2.5 rounded-lg border border-[var(--outline-variant)] bg-[var(--surface-container-lowest)] hover:border-[var(--primary)] transition-colors space-y-1"
+                        >
+                          <div className="text-[10px] font-medium text-[var(--primary-hover)] truncate">
+                            {reasons[0]}
+                          </div>
+                          <h3 className="text-xs font-serif-display font-bold text-[var(--foreground)] group-hover:text-[var(--primary)] transition-colors line-clamp-2">
+                            {post.title}
+                          </h3>
+                        </article>
+                      ))}
+                    </div>
+                  </section>
+                )}
+
+                {/* 4. Archive Status Card */}
+                <div className="rounded-xl border border-[var(--outline-variant)] bg-[var(--surface-container-low)]/85 px-4 py-3 flex items-center justify-between gap-3">
+                  <div className="min-w-0">
+                    <div className="text-xs font-semibold text-[var(--foreground)] truncate">
+                      {t('posts.hero.badge')}
+                    </div>
+                    <div className="text-[11px] text-[var(--text-muted)] tabular-nums">
+                      {toPersianDigits(facets?.total ?? archiveTotal)} {t('posts.hero.stat_posts')}
+                    </div>
+                  </div>
+                  <span className="w-2.5 h-2.5 rounded-full bg-[var(--primary)] shrink-0" />
+                </div>
+              </aside>
+            </div>
           )}
-        </div>
 
-        {/* RESPONSIVE FILTER MENU FORMS */}
-        <AnimatedPresence
-          present={isFilterMenuOpen && !isHeroSearchActive && isDesktopLg}
-          variant="sidebar"
-          className="hidden lg:block w-80 xl:w-84 shrink-0 sticky top-[116px]"
-        >
-          <aside className="rounded-xl border border-border bg-background shadow-sm overflow-hidden font-sans-ui">
-            {renderCollapsibleFilterMenuContent(false)}
-          </aside>
-        </AnimatedPresence>
-
+        {/* MOBILE FILTER SHEET (< md) */}
         <Sheet
-          open={isFilterMenuOpen && !isHeroSearchActive && !isDesktopLg}
+          open={isFilterMenuOpen && !isHeroSearchActive && !isDesktopMd}
           onOpenChange={(open) => setIsFilterMenuOpen(open)}
         >
           <SheetContent
@@ -2186,10 +2408,9 @@ export const GuestPostsIndexView: React.FC<GuestPostsIndexProps> = ({
             className="w-[min(88vw,340px)] p-0"
           >
             <SheetTitle className="sr-only">{t('posts.filter.drawer_title')}</SheetTitle>
-            {renderCollapsibleFilterMenuContent(false)}
+            {renderCollapsibleFilterMenuContent(true)}
           </SheetContent>
         </Sheet>
-        </div>
       </div>
     </>
   );
