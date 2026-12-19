@@ -3075,7 +3075,6 @@ export const GuestPostDetailView: React.FC<GuestPostDetailProps> = ({
             onNavigatePost={onNavigatePost}
             documentDirection={readerDirection}
             justifyParagraphs={readerJustify}
-            enableDropCap={true}
             vaultAssets={vaultAssets}
             readerNotes={postReaderNotes}
             highlightedBlockId={highlightedBlockId}

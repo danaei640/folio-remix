@@ -3405,7 +3405,6 @@ export const PlateEditorView: React.FC<PlateEditorViewProps> = ({
                           onNavigatePost={onNavigatePost}
                           documentDirection={direction}
                           justifyParagraphs={justifyParagraphs}
-                          enableDropCap={false}
                           vaultAssets={vaultAssets}
                         />
                         {isFocused && !isLockedByOther && (

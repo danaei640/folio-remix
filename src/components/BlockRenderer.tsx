@@ -35,7 +35,6 @@ interface BlockRendererProps {
   onNavigatePost: (postIdOrSlug: string) => void;
   documentDirection?: TextDirection;
   justifyParagraphs?: boolean;
-  enableDropCap?: boolean;
   vaultAssets?: MediaAssetRecord[];
   readerNotes?: ReaderNoteRecord[];
   highlightedBlockId?: string | null;
@@ -856,14 +855,12 @@ export const BlockRenderer: React.FC<BlockRendererProps> = ({
   onNavigatePost,
   documentDirection = 'LTR',
   justifyParagraphs = false,
-  enableDropCap = true,
   vaultAssets,
   readerNotes,
   highlightedBlockId,
   onUpdateReaderNote,
   onDeleteReaderNote,
 }) => {
-  let firstParagraphRendered = false;
   const renderContent = (content: string) =>
     renderInlineObsidianContent(
       content,
@@ -1155,14 +1152,10 @@ export const BlockRenderer: React.FC<BlockRendererProps> = ({
         );
 
       default: {
-        const isFirst = !firstParagraphRendered && enableDropCap && blockDir === 'ltr';
-        if (!firstParagraphRendered) {
-          firstParagraphRendered = true;
-        }
         return (
           <p
             dir={blockDir}
-            className={`${isFirst ? 'editorial-dropcap' : ''} ${alignClass}`}
+            className={alignClass}
           >
             {renderContent(block.content)}
           </p>

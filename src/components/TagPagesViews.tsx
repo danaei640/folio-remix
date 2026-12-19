@@ -743,13 +743,7 @@ export const TagSynthesizedArticleView: React.FC<TagSynthesizedArticleViewProps>
                       readerJustify ? 'text-justify' : ''
                     }`}
                   >
-                    <p
-                      className={`font-serif-prose text-base sm:text-[18px] text-[var(--foreground)] dark:text-[var(--outline-variant)] leading-[1.98] ${
-                        index === 0
-                          ? 'first-letter:text-3xl first-letter:font-serif-display first-letter:font-bold first-letter:text-[var(--primary)] dark:first-letter:text-[var(--primary)]'
-                          : ''
-                      }`}
-                    >
+                    <p className="font-serif-prose text-base sm:text-[18px] text-[var(--foreground)] dark:text-[var(--outline-variant)] leading-[1.98]">
                       {item.blockType === 'callout' && item.calloutTitle && (
                         <strong className="font-serif-display text-[var(--primary)] dark:text-[var(--primary)] ml-1.5">
                           [{toPersianDigits(item.calloutTitle)}]:
