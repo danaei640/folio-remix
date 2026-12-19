@@ -434,6 +434,14 @@
   }
 }
 
+/* Monospace Numbers with Stylistic Alternates (ss03) */
+.font-mono-numbers {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1, "ss03" 1;
+  font-size-adjust: from-font;
+}
+
 /* Custom Editorial Scrollbar */
 ::-webkit-scrollbar {
   display: none;
